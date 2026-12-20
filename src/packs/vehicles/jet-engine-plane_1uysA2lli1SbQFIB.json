@@ -10,7 +10,6 @@
       "die": 10,
       "multiplier": 2
     },
-    "legal": true,
     "category": "air",
     "speedClass": 5,
     "health": {
@@ -33,7 +32,8 @@
     "crew": {
       "driver": "",
       "passengers": []
-    }
+    },
+    "hardenedArmor": false
   },
   "effects": [],
   "folder": null,

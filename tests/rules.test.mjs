@@ -13,10 +13,17 @@ test("attribute ladder always totals 12", () => {
 test("wound counting matches the rulebook example (TN 7, roll 12)", () => {
   assert.equal(R.countWounds({ base: 0, increment: "odd", tn: 7, total: 12 }), 2);
   assert.equal(R.countWounds({ base: 0, increment: "even", tn: 7, total: 12 }), 3);
-  assert.equal(R.countWounds({ base: 0, increment: "every", tn: 7, total: 12 }), 5);
+  assert.equal(R.countWounds({ base: 0, increment: "every", tn: 7, total: 12 }), 4, "v0.12: +4 (maximum reached)");
   assert.equal(R.countWounds({ base: 1, increment: "odd", tn: 9, total: 9 }), 1, "meeting TN deals base");
   assert.equal(R.countWounds({ base: 1, increment: "odd", tn: 9, total: 8 }), 0, "miss");
   assert.equal(R.countWounds({ base: 4, increment: "odd", tn: 9, total: 10, heavy: true }), 8, "heavy doubles");
+  assert.equal(R.countWounds({ base: 4, increment: "every", tn: 9, total: 12, heavy: true }), 11, "heavy doubles the base, not success wounds");
+  assert.equal(R.countWounds({ base: 4, increment: "every", tn: 9, total: 12, heavy: true, bonus: 1 }), 12, "nor the Strength Class bonus");
+  assert.equal(R.countWounds({ base: 1, increment: "odd", tn: 9, total: 10, bonus: -1 }), 0, "a negative bonus can't go below 0");
+  assert.equal(R.countWounds({ base: 0, increment: "odd", tn: 9, total: 10, bonus: -1 }), 0);
+  assert.equal(R.hardenedBlocks({ hardened: true }), true, "hardened stops ordinary weapons");
+  assert.equal(R.hardenedBlocks({ hardened: true, breaching: true }), false, "breaching gets through");
+  assert.equal(R.hardenedBlocks({ breaching: true }), false);
 });
 
 test("usage die stepping", () => {
@@ -311,4 +318,70 @@ test("selling or a reward raises the Resource Die on its top faces, times the mu
   assert.equal(t(8, 1, 6), 5);   // worth the same or more: top two
   assert.equal(t(10, 2, 8), 5);  // worth more, x2: top four
   assert.equal(t(6, 6, 6), 1);   // more faces than the die has: any roll
+});
+
+/* ---------- Strength Class (core v0.10) ---------- */
+test("strengthClass: matches Size, an override replaces it, steps move it and stop at Tiny / Massive", () => {
+  assert.equal(R.strengthClass({ size: "small" }), "small");
+  assert.equal(R.strengthClass({ size: "medium", override: "large" }), "large");
+  assert.equal(R.strengthClass({ size: "medium", steps: 1 }), "large");
+  assert.equal(R.strengthClass({ size: "massive", steps: 2 }), "massive");
+  assert.equal(R.strengthClass({ size: "tiny", steps: -1 }), "tiny");
+});
+
+test("strengthWounds: Large +1, Huge +2, Massive +4, Tiny -1, Small and Medium 0", () => {
+  assert.deepEqual(["tiny", "small", "medium", "large", "huge", "massive"].map(R.strengthWounds), [-1, 0, 0, 1, 2, 4]);
+});
+
+test("strengthTierShift: easier per class above (max 3), a tier harder one below, impossible two below", () => {
+  assert.equal(R.strengthTierShift("medium", "medium"), 0);
+  assert.equal(R.strengthTierShift("large", "medium"), -1);
+  assert.equal(R.strengthTierShift("huge", "medium"), -2);
+  assert.equal(R.strengthTierShift("massive", "small"), -3);
+  assert.equal(R.strengthTierShift("massive", "tiny"), -3);
+  assert.equal(R.strengthTierShift("medium", "large"), 1);
+  assert.equal(R.strengthTierShift("medium", "huge"), null);
+  assert.equal(R.strengthTierShift("small", "massive"), null);
+});
+
+test("shiftDifficulty stays between Routine and Near Impossible", () => {
+  assert.equal(R.shiftDifficulty("challenging", -1), "stressed");
+  assert.equal(R.shiftDifficulty("stressed", -3), "routine");
+  assert.equal(R.shiftDifficulty("routine", 1), "stressed");
+  assert.equal(R.shiftDifficulty("nearImpossible", 1), "nearImpossible");
+});
+
+test("core v0.12: success wounds cap at +4", () => {
+  assert.equal(R.countWounds({ base: 1, increment: "every", tn: 7, total: 12 }), 5, "every: 5 successes capped to +4");
+  assert.equal(R.countWounds({ base: 2, increment: "every", tn: 7, total: 20, heavy: true }), 8, "heavy base 4 + 4");
+  assert.equal(R.countWounds({ base: 1, increment: "odd", tn: 7, total: 12 }), 3, "under the cap");
+});
+
+test("core v0.13: success wounds past the +4 cap become Armor Piercing", () => {
+  // The book's example: TN 7, a total of 12.
+  assert.equal(R.armorPiercing({ increment: "every", tn: 7, total: 12 }), 1, "every: 5 successes, +4 and 1 Armor Piercing");
+  assert.equal(R.armorPiercing({ increment: "even", tn: 7, total: 12 }), 0, "even: 3 successes");
+  assert.equal(R.armorPiercing({ increment: "odd", tn: 7, total: 12 }), 0, "odd: 2 successes");
+  assert.equal(R.armorPiercing({ increment: "every", tn: 7, total: 20 }), 9);
+  assert.equal(R.armorPiercing({ increment: "odd", tn: 6, total: 20 }), 3, "7 odd numbers in 7..20");
+  assert.equal(R.armorPiercing({ increment: "every", tn: 12, total: 11 }), 0, "a miss pierces nothing");
+  assert.equal(R.successCount({ increment: "every", tn: 7, total: 12 }), 5);
+  assert.equal(R.piercedArmor(5, 2), 3);
+  assert.equal(R.piercedArmor(2, 9), 0, "never below 0");
+  assert.equal(R.piercedArmor(3, 0), 3);
+});
+
+test("core v0.12: Huge and Massive reach farther in melee", () => {
+  assert.equal(R.meleeReach("melee", "medium"), "melee");
+  assert.equal(R.meleeReach("melee", "huge"), "veryClose");
+  assert.equal(R.meleeReach("melee", "massive"), "close");
+  assert.equal(R.meleeReach("close", "huge"), "close", "a longer weapon reach wins");
+  assert.ok(R.meleeReaches("veryClose", R.meleeReach("melee", "huge")));
+  assert.ok(!R.meleeReaches("close", R.meleeReach("melee", "huge")));
+});
+
+test("core v0.12: grapple drag and throw distances by size", () => {
+  assert.deepEqual(R.grappleBands("medium"), { drag: "veryClose", success: "close", failure: "veryClose" });
+  assert.deepEqual(R.grappleBands("huge"), { drag: "close", success: "far", failure: "close" });
+  assert.deepEqual(R.grappleBands("massive"), { drag: "far", success: "veryFar", failure: "far" });
 });

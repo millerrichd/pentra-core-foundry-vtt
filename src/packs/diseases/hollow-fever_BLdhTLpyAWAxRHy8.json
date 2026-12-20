@@ -1,0 +1,27 @@
+{
+  "_id": "BLdhTLpyAWAxRHy8",
+  "_key": "!items!BLdhTLpyAWAxRHy8",
+  "name": "Hollow Fever",
+  "type": "disease",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_disease_orange@512.webp",
+  "system": {
+    "description": "<p>A persistent chill that leaves you feeling empty no matter how much you rest. Drawing on your inner reserves wears you down faster than it should. Spread by the bites of infected ticks.</p><p><em>Resist with Fortitude on exposure and again each time you sleep; a success throws it off.</em></p>",
+    "effect": "trait",
+    "attribute": "",
+    "trait": "drainDie",
+    "penalty": -2,
+    "dieSteps": -1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.1.0"
+  }
+}

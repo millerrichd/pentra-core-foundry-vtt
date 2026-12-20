@@ -46,19 +46,51 @@ export function formatCost(die, multiplier = 1) {
 
 /**
  * Count the wounds an attack deals.
- * Every success-type number in (tn, total] adds one wound to the base. Heavy weapons double the result.
+ * Every success-type number in (tn, total] adds one wound to the base. A Heavy Weapon doubles its own base wounds
+ * only: not the success wounds and not `bonus` (Strength Class or other additions to the base). Never below 0.
  * @returns {number} 0 on a miss.
  */
-export function countWounds({ base, increment, tn, total, heavy = false }) {
+export function countWounds({ base, increment, tn, total, heavy = false, bonus = 0 }) {
   if (total < tn) return 0;
+  const extra = successCount({ increment, tn, total });
+  return Math.max(base * (heavy ? 2 : 1) + bonus, 0) + Math.min(extra, MAX_SUCCESS_WOUNDS);
+}
+
+/** Every success-type number (odd, even or every) in (tn, total]. 0 on a miss. */
+export function successCount({ increment, tn, total }) {
   let extra = 0;
   for (let n = tn + 1; n <= total; n++) {
     if (increment === "every") extra++;
     else if (increment === "odd" && n % 2 === 1) extra++;
     else if (increment === "even" && n % 2 === 0) extra++;
   }
-  const wounds = base + extra;
-  return heavy ? wounds * 2 : wounds;
+  return extra;
+}
+
+/**
+ * Armor Piercing (core v0.13): each success wound beyond the +4 cap lowers the target's effective Armor Rating
+ * by one for this attack only (to a minimum of 0). It doesn't change the durability check, and it doesn't get
+ * through hardened armor: that still needs Breaching. 0 on a miss.
+ */
+export function armorPiercing({ increment, tn, total }) {
+  if (total < tn) return 0;
+  return Math.max(successCount({ increment, tn, total }) - MAX_SUCCESS_WOUNDS, 0);
+}
+
+/** Effective Armor Rating after Armor Piercing, never below 0. */
+export function piercedArmor(ar, piercing = 0) {
+  return Math.max((Number(ar) || 0) - Math.max(Number(piercing) || 0, 0), 0);
+}
+
+/** Success wounds (the odd / even / every extras) are capped at +4 (core v0.12). */
+export const MAX_SUCCESS_WOUNDS = 4;
+
+/**
+ * Does hardened armor stop this hit? Hardened armor blocks everything from a weapon without the Breaching tag
+ * (and skips the durability check); a Breaching weapon treats it as ordinary armor.
+ */
+export function hardenedBlocks({ hardened = false, breaching = false } = {}) {
+  return !!hardened && !breaching;
 }
 
 /** Number of actions granted by an initiative result: one per 6 points, max 3. */
@@ -372,6 +404,26 @@ export function bandForDistance(yards) {
  * @param {string} band   The measured band to the target
  * @param {string} range  The weapon's range ("melee", "veryClose" …)
  */
+/**
+ * Grappling by size (core v0.12): how far a holder can drag a restrained creature (Very Close; Huge Close; Massive
+ * Far), and how far a throw goes (Close on a success, Very Close on a failure; Huge one band more, Massive two).
+ */
+const SIZE_BANDS_EXTRA = { huge: 1, massive: 2 };
+export function grappleBands(size = "medium") {
+  const extra = SIZE_BANDS_EXTRA[size] ?? 0;
+  const band = key => RANGE_BANDS[Math.min(RANGE_BANDS.indexOf(key) + extra, RANGE_BANDS.indexOf("veryFar"))];
+  return { drag: band("veryClose"), success: band("close"), failure: band("veryClose") };
+}
+
+/** Size reach (core v0.12): Huge creatures attack anything within Very Close as if in melee, Massive within Close. */
+export const SIZE_REACH = { huge: "veryClose", massive: "close" };
+
+/** The farther of a melee weapon's reach and the creature's size reach. */
+export function meleeReach(range = "melee", size = "medium") {
+  const bySize = SIZE_REACH[size] ?? "melee";
+  return RANGE_BANDS.indexOf(bySize) > RANGE_BANDS.indexOf(range) ? bySize : range;
+}
+
 export function meleeReaches(band, range = "melee") {
   const reach = Math.max(RANGE_BANDS.indexOf(range), 0);
   const i = RANGE_BANDS.indexOf(band);
@@ -410,6 +462,51 @@ export function sizeModifier(attackerSize, targetSize) {
   const diff = Math.abs(t - a);
   const value = diff >= 3 ? 4 : diff;
   return t > a ? value : -value;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Strength Class (core v0.10)                                               */
+/* -------------------------------------------------------------------------- */
+
+/** A size class moved `steps` up (or down), held to Tiny … Massive. Unknown classes count as Medium. */
+export function stepSizeClass(cls, steps = 0) {
+  const i = SIZE_ORDER.indexOf(cls);
+  return SIZE_ORDER[clamp((i < 0 ? 2 : i) + (Number(steps) || 0), 0, SIZE_ORDER.length - 1)];
+}
+
+/**
+ * A creature's Strength Class: its own (a stat block's or ancestry's) if set, otherwise its Size, then raised or
+ * lowered by `steps` (gear such as an exoskeleton).
+ */
+export function strengthClass({ size = "medium", override = "", steps = 0 } = {}) {
+  const base = SIZE_ORDER.includes(override) ? override : SIZE_ORDER.includes(size) ? size : "medium";
+  return stepSizeClass(base, steps);
+}
+
+/** Extra base wounds for melee weapons and Martial Arts: Large +1, Huge +2, Massive +4, Tiny −1. */
+export function strengthWounds(cls) {
+  return PENTRA.strengthWounds[cls] ?? 0;
+}
+
+/**
+ * How a Strength Class task's difficulty moves for this character: negative tiers are easier. Returns null when the
+ * task is two or more classes above the character (not possible through unaided strength).
+ */
+export function strengthTierShift(actorClass, taskClass) {
+  const a = SIZE_ORDER.indexOf(actorClass), t = SIZE_ORDER.indexOf(taskClass);
+  if (a < 0 || t < 0) return 0;
+  const rel = a - t;
+  const { maxEasier, harder, impossibleBelow } = PENTRA.strengthTierShift;
+  if (rel <= -impossibleBelow) return null;
+  if (rel < 0) return harder;
+  return rel === 0 ? 0 : -Math.min(rel, maxEasier);
+}
+
+/** The difficulty `shift` tiers from `key` (held to Routine … Near Impossible). */
+export function shiftDifficulty(key, shift) {
+  const keys = Object.keys(PENTRA.difficulties);
+  const i = keys.indexOf(key);
+  return keys[clamp((i < 0 ? 0 : i) + (Number(shift) || 0), 0, keys.length - 1)];
 }
 
 /* -------------------------------------------------------------------------- */

@@ -21,7 +21,8 @@
       "multiplier": 3
     },
     "slot": "stowed",
-    "underwater": "full"
+    "underwater": "full",
+    "breaching": true
   },
   "effects": [],
   "folder": "FlI0nj7g6sqU6jHg",

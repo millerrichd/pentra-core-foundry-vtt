@@ -31,6 +31,7 @@
             {{#if system.isBroken}}<span class="hint warning">{{localize "PENTRA.Broken"}}</span>{{/if}}
           </div>
           {{#if system.heavyArmor}}<span class="hint">{{localize "PENTRA.Armor.Heavy"}}</span>{{/if}}
+          {{#if system.hardenedArmor}}<span class="hint" data-tooltip="{{localize "PENTRA.Armor.HardenedHint"}}">{{localize "PENTRA.Armor.Hardened"}}</span>{{/if}}
         </div>
         <div class="resource">
           <label>{{localize "PENTRA.Vehicle.SpeedShort"}}</label>
@@ -58,7 +59,6 @@
         <span><strong>{{localize "PENTRA.Vehicle.DriverSkill"}}:</strong> {{skillLabel}}</span>
         <span><strong>{{localize "PENTRA.Cost"}}:</strong> {{system.costLabel}}</span>
         <span><strong>{{localize "PENTRA.Size.label"}}:</strong> {{sizeLabel}}</span>
-        <span>{{#if system.legal}}{{localize "PENTRA.Legal"}}{{else}}<span class="warning">{{localize "PENTRA.Illegal"}}</span>{{/if}}</span>
       </div>
       {{#if isGM}}
       <details class="base-model">
@@ -66,7 +66,6 @@
         <div class="form-group">
           <label>{{localize "PENTRA.Vehicle.Category"}}</label>
           <select name="system.category">{{selectOptions categories selected=source.category localize=true}}</select>
-          <label class="checkbox"><input type="checkbox" name="system.legal" {{checked source.legal}}> {{localize "PENTRA.Legal"}}</label>
         </div>
         <div class="form-group">
           <label>{{localize "PENTRA.Cost"}}</label>
@@ -88,8 +87,9 @@
         </div>
         <div class="form-group">
           <label>{{localize "PENTRA.Armor.ARShort"}}</label>
-          <input type="number" name="system.ar" value="{{source.ar}}" min="0" max="4">
+          <input type="number" name="system.ar" value="{{source.ar}}" min="0" max="10">
           <label class="checkbox"><input type="checkbox" name="system.heavyArmor" {{checked source.heavyArmor}}> {{localize "PENTRA.Armor.Heavy"}}</label>
+          <label class="checkbox"><input type="checkbox" name="system.hardenedArmor" {{checked source.hardenedArmor}}> {{localize "PENTRA.Armor.Hardened"}}</label>
           <label>{{localize "PENTRA.Trait.durabilityDie"}}</label>
           <select name="system.durability.max">{{selectOptions maxDice selected=source.durability.max}}</select>
         </div>

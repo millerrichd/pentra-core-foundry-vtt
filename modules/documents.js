@@ -5,7 +5,7 @@ import {
   weaponSlotProblem, autoWeaponSlot, vehicleModProblem, moveLimits
 } from "./rules.js";
 import { CREATION, creationBudget, creationViolations, raisesStats } from "./creation.js";
-import { purchase, lingeringDamage, diseaseCheck, syncDiseased, shiftTraitPool, rollCheck, defaultTN } from "./rolls.js";
+import { purchase, lingeringDamage, regenerate, diseaseCheck, syncDiseased, shiftTraitPool, rollCheck, defaultTN } from "./rolls.js";
 import { actorUnderwater, breathCheck } from "./underwater.js";
 
 /** Item types a character must buy with the Resource Die (or be gifted by the GM). */
@@ -32,7 +32,7 @@ export const PROTECTED_FIELDS = [
 const ICON = name => `systems/pentra-core-foundry-vtt/assets/noun_${name}_orange@512.webp`;
 const ITEM_ICONS = {
   ancestry: "ancestry", hindrance: "hindrance", talent: "talent", armor: "modern_armor", fieldkit: "field_kit",
-  vehiclemod: "vehicle_modifications", disease: "disease", vehicle: "vehicle_ground"
+  vehiclemod: "vehicle_modifications", disease: "disease", vehicle: "vehicle_ground", ability: "talent"
 };
 const WEAPON_ICONS = { melee: "melee_weapon", ranged: "range_weapons", vehicle: "vehicle_weapon" };
 const VEHICLE_ICONS = { air: "vehicle_air", land: "vehicle_ground", sea: "vehicle_water", mount: "vehicle_ground" };
@@ -60,6 +60,22 @@ export class PentraActor extends Actor {
         updates["system.languages"] = [{ name: loc("PENTRA.NativeLanguage"), value: PENTRA.nativeLanguageRank, native: true }];
       }
     }
+    // Items that arrive with the actor (a compendium import, a duplicate) skip Item#_preCreate, so armor durability
+    // and kit usage dice left blank would stay empty: start them at the owner's Durability Die here instead.
+    const die = this.system.durabilityDie?.value ?? 8;
+    let filled = false;
+    const items = this._source.items.map(item => {
+      if (item.type === "armor" && item.system?.durability == null) {
+        filled = true;
+        return foundry.utils.mergeObject(item, { "system.durability": die }, { inplace: false });
+      }
+      if (item.type === "fieldkit" && item.system?.usage == null) {
+        filled = true;
+        return foundry.utils.mergeObject(item, { "system.usage": die }, { inplace: false });
+      }
+      return item;
+    });
+    if (filled) updates.items = items;
     this.updateSource(updates);
   }
 
@@ -77,8 +93,8 @@ export class PentraActor extends Actor {
       || differs("durability.value") && next["durability.value"] > prev["durability.value"]) {
       return this.#rejectVehicle("PENTRA.Vehicle.RepairOnly");
     }
-    const LOCKED = ["category", "speedClass", "handling", "cost.die", "cost.multiplier", "ar", "heavyArmor",
-      "evasion.base", "health.max", "durability.max", "mounts", "legal", "owner"];
+    const LOCKED = ["category", "speedClass", "handling", "cost.die", "cost.multiplier", "ar", "heavyArmor", "hardenedArmor",
+      "evasion.base", "health.max", "durability.max", "mounts", "owner"];
     if (LOCKED.some(differs)) return this.#rejectVehicle("PENTRA.Vehicle.ModsOnly");
   }
 
@@ -897,6 +913,8 @@ export class PentraCombat extends Combat {
 
     // End-of-turn effects: burning and poison. Any Shaken they cause lasts until the end of the next turn.
     await lingeringDamage(actor);
+    // Creatures that regenerate heal at the end of their turn (never wounds from fire).
+    await regenerate(actor);
 
     // Underwater: holding their breath, then drowning.
     await breathCheck(actor, this);

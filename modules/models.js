@@ -1,5 +1,5 @@
 import { PENTRA } from "./config.js";
-import { attributeStep, formatAttribute, stepDie, formatCost, WEAPON_SLOTS, VEHICLE_MODS, vehicleModStats, UNDERWATER_MODES } from "./rules.js";
+import { attributeStep, formatAttribute, stepDie, formatCost, strengthClass, stepSizeClass, WEAPON_SLOTS, VEHICLE_MODS, vehicleModStats, UNDERWATER_MODES } from "./rules.js";
 
 const { fields } = foundry.data;
 
@@ -55,7 +55,9 @@ class PentraActorBase extends foundry.abstract.TypeDataModel {
         /** Granted by the setting (e.g. a trade tongue everyone learns): costs no creation points. */
         free: new fields.BooleanField({ initial: false })
       })),
-      size: new fields.StringField({ required: true, initial: "medium", choices: Object.keys(PENTRA.creatureSizes) })
+      size: new fields.StringField({ required: true, initial: "medium", choices: Object.keys(PENTRA.creatureSizes) }),
+      /** Strength Class from a stat block; blank means it matches Size (core v0.10). */
+      strengthClass: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(PENTRA.creatureSizes)] })
     };
   }
 
@@ -69,9 +71,35 @@ class PentraActorBase extends foundry.abstract.TypeDataModel {
     this._prepareArmor();
   }
 
-  /** Total armor rating per hit location from equipped, unbroken armor. Heavy armor doubles AR. */
+  /**
+   * Strength Class: the stat block's (or ancestry's) if set, otherwise Size. `system.strength.value` is the class to
+   * use; modules raise it with adjustStrength (e.g. an exoskeleton).
+   * @param {string} [override]  A Strength Class that replaces Size as the base
+   */
+  _prepareStrength(override = "") {
+    const base = strengthClass({ size: this.size, override: override || this.strengthClass });
+    this.strength = { base, value: base, steps: 0, sources: [] };
+  }
+
+  /**
+   * Raise (or lower) the Strength Class by whole classes, after the core derivations.
+   * @param {number} steps
+   * @param {string} [source]  What gives it, for the sheet
+   */
+  adjustStrength(steps, source) {
+    if (!this.strength) this._prepareStrength();
+    this.strength.steps += Number(steps) || 0;
+    if (source) this.strength.sources.push(source);
+    this.strength.value = stepSizeClass(this.strength.base, this.strength.steps);
+  }
+
+  /**
+   * Total armor rating per hit location from equipped, unbroken armor. Heavy armor doubles AR. A location covered by
+   * unbroken hardened armor is `hardened` (only Breaching weapons get through).
+   */
   _prepareArmor() {
     const armor = { torso: 0, arms: 0, legs: 0, head: 0 };
+    const hardened = { torso: false, arms: false, legs: false, head: false };
     let evasionPenalty = 0;
     let pieces = 0;
     for (const item of this.parent.items) {
@@ -80,11 +108,16 @@ class PentraActorBase extends foundry.abstract.TypeDataModel {
       evasionPenalty += item.system.evasion;
       if (item.system.isBroken) continue;
       const ar = item.system.ar * (item.system.heavy ? 2 : 1);
-      for (const loc of Object.keys(armor)) if (item.system.coverage[loc]) armor[loc] += ar;
+      for (const loc of Object.keys(armor)) {
+        if (!item.system.coverage[loc]) continue;
+        armor[loc] += ar;
+        if (item.system.hardened) hardened[loc] = true;
+      }
     }
     // Stacking three pieces costs an extra -1 Evasion.
     if (pieces >= 3) evasionPenalty -= 1;
     this.armor = armor;
+    this.hardened = hardened;
     this.armorEvasion = evasionPenalty;
   }
 }
@@ -182,6 +215,8 @@ export class PentraCharacterModel extends PentraActorBase {
     this.ancestry = this.parent.items.find(i => i.type === "ancestry") ?? null;
     // A character is the size of their ancestry (Human: Medium); without one, the stored size (Medium) is used.
     if (this.ancestry?.system.size) this.size = this.ancestry.system.size;
+    // Strength Class matches Size unless the ancestry gives its own.
+    this._prepareStrength(this.ancestry?.system.strengthClass);
   }
 }
 
@@ -202,13 +237,20 @@ export class PentraNPCModel extends PentraActorBase {
         max: int(6, { min: 0 })
       }),
       evasion: new fields.SchemaField({ base: int(PENTRA.traits.evasion.base) }),
-      initiativeDie: new fields.SchemaField({ value: dieField(6, { choices: [4, 6, 8, 10, 12] }) })
+      initiativeDie: new fields.SchemaField({ value: dieField(6, { choices: [4, 6, 8, 10, 12] }) }),
+      /** Drain Die (core v0.12): spent casting powers. The stat block sets the maximum (d8 unless it says otherwise). */
+      drainDie: new fields.SchemaField({
+        value: dieField(PENTRA.traits.drainDie.base),
+        max: dieField(PENTRA.traits.drainDie.base, { choices: PENTRA.usageDice.filter(d => d >= 4) })
+      })
     };
   }
 
   prepareDerivedData() {
     super.prepareDerivedData();
+    if (this.drainDie) this.drainDie.value = Math.min(this.drainDie.value, this.drainDie.max);
     this.evasion.value = restrained(this.parent, Math.max(this.evasion.base + this.armorEvasion, 0));
+    this._prepareStrength();
   }
 }
 
@@ -228,7 +270,9 @@ export class PentraAncestryModel extends PentraItemBase {
       ...super.defineSchema(),
       attributeBoost: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(PENTRA.attributes)] }),
       /** Characters of this ancestry are this size (it sets the size modifier on attacks). */
-      size: new fields.StringField({ required: true, initial: "medium", choices: Object.keys(PENTRA.creatureSizes) })
+      size: new fields.StringField({ required: true, initial: "medium", choices: Object.keys(PENTRA.creatureSizes) }),
+      /** Characters of this ancestry have this Strength Class; blank means it matches their Size (core v0.10). */
+      strengthClass: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(PENTRA.creatureSizes)] })
     };
   }
 }
@@ -260,7 +304,7 @@ export class PentraArmorModel extends PentraItemBase {
     return {
       ...super.defineSchema(),
       ...physicalFields("normal"),
-      ar: int(1, { min: 0, max: 4 }),
+      ar: int(1, { min: 0, max: 10 }),
       coverage: new fields.SchemaField({
         torso: new fields.BooleanField({ initial: true }),
         arms: new fields.BooleanField({ initial: false }),
@@ -270,6 +314,8 @@ export class PentraArmorModel extends PentraItemBase {
       evasion: int(0, { max: 0 }),
       layerable: new fields.BooleanField({ initial: false }),
       heavy: new fields.BooleanField({ initial: false }),
+      /** Hardened: blocks all damage from weapons without the Breaching tag. */
+      hardened: new fields.BooleanField({ initial: false }),
       /** Current durability usage die; null until owned, then starts at the wearer's Durability Die. */
       durability: new fields.NumberField({ required: true, nullable: true, integer: true, initial: null, choices: PENTRA.usageDice }),
       equipped: new fields.BooleanField({ initial: false })
@@ -301,8 +347,12 @@ export class PentraWeaponModel extends PentraItemBase {
       range: new fields.StringField({ required: true, initial: "melee", choices: Object.keys(PENTRA.rangeBands) }),
       hands: int(1, { min: 0, max: 2 }),
       heavy: new fields.BooleanField({ initial: false }),
+      /** Breaching: gets through hardened armor (no extra damage). */
+      breaching: new fields.BooleanField({ initial: false }),
       /** Burning (e.g. a flamethrower): a hit sets the target on fire. */
       burning: new fields.BooleanField({ initial: false }),
+      /** Poison: a hit makes the target resist (Routine Fortitude) or take 1–3 Wounds and become Poisoned. */
+      poison: int(0, { min: 0, max: 3 }),
       reloadActions: int(0, { min: 0 }),
       /** Underwater: range drops a band (reduced), also -2 for swinging weapons (swing), torpedoes (full), or fire-based (none). */
       underwater: new fields.StringField({ required: true, initial: "reduced", choices: UNDERWATER_MODES }),
@@ -325,7 +375,8 @@ export class PentraWeaponModel extends PentraItemBase {
   get damageLabel() {
     const n = this.wounds;
     const word = game.i18n.localize(n === 1 ? "PENTRA.Wound" : "PENTRA.Wounds");
-    return `${n} ${word} (${game.i18n.localize(PENTRA.increments[this.increment])})${this.heavy ? " ×2" : ""}`;
+    const tag = this.breaching ? ` · ${game.i18n.localize("PENTRA.Weapon.BreachingShort")}` : "";
+    return `${n}${this.heavy ? "×2" : ""} ${word} (${game.i18n.localize(PENTRA.increments[this.increment])})${tag}`;
   }
 
   get costLabel() {
@@ -364,8 +415,9 @@ export class PentraVehicleModel extends PentraItemBase {
       speedClass: int(2, { min: 0, max: 5 }),
       health: new fields.SchemaField({ value: int(5, { min: 0 }), max: int(5, { min: 0 }) }),
       evasion: int(8),
-      armor: int(1, { min: 0, max: 4 }),
+      armor: int(1, { min: 0, max: 10 }),
       heavyArmor: new fields.BooleanField({ initial: false }),
+      hardenedArmor: new fields.BooleanField({ initial: false }),
       durability: new fields.SchemaField({ value: dieField(6), max: dieField(6) }),
       handling: int(0, { min: -2, max: 2 }),
       mounts: int(0, { min: 0 }),
@@ -389,13 +441,14 @@ export class PentraVehicleActorModel extends foundry.abstract.TypeDataModel {
     return {
       description: new fields.HTMLField(),
       cost: costField(),
-      legal: new fields.BooleanField({ initial: true }),
       category: new fields.StringField({ required: true, initial: "land", choices: Object.keys(PENTRA.vehicleCategories) }),
       speedClass: int(2, { min: 0, max: 5 }),
       health: new fields.SchemaField({ value: int(10, { min: 0 }), max: int(10, { min: 0 }) }),
       evasion: new fields.SchemaField({ base: int(8) }),
-      ar: int(1, { min: 0, max: 4 }),
+      ar: int(1, { min: 0, max: 10 }),
       heavyArmor: new fields.BooleanField({ initial: false }),
+      /** Hardened armor: only Breaching weapons damage the vehicle. */
+      hardenedArmor: new fields.BooleanField({ initial: false }),
       durability: new fields.SchemaField({ value: dieField(6), max: dieField(6) }),
       handling: int(0, { min: -2, max: 2 }),
       mounts: int(0, { min: 0 }),
@@ -438,6 +491,7 @@ export class PentraVehicleActorModel extends foundry.abstract.TypeDataModel {
     // Vehicle armor covers the whole vehicle; broken armor gives no protection. Heavy armor doubles AR.
     const ar = this.isBroken ? 0 : this.ar * (this.heavyArmor ? 2 : 1);
     this.armor = Object.fromEntries(Object.keys(PENTRA.hitLocations).map(k => [k, ar]));
+    this.hardened = Object.fromEntries(Object.keys(PENTRA.hitLocations).map(k => [k, this.hardenedArmor && !this.isBroken]));
   }
 
   /** The driver's actor, if they still exist. */
@@ -474,6 +528,63 @@ export class PentraVehicleModModel extends PentraItemBase {
 
   get costLabel() {
     return formatCost(this.cost.die, this.cost.multiplier);
+  }
+}
+
+/**
+ * A creature ability. Resist abilities are used from the NPC sheet: the card asks each target for a resistance
+ * check, and a failure deals wounds (armor applies unless it ignores armor), can set the target Burning, and can
+ * call for a follow-up check (Stone Sight). Regeneration heals at the end of the creature's turn, except wounds from
+ * fire. Halve Wounds takes half of every physical hit (rounded down). Passive abilities are only described.
+ */
+export class PentraAbilityModel extends PentraItemBase {
+  static defineSchema() {
+    const resistance = initial => new fields.StringField({ required: true, blank: true, initial, choices: ["", ...Object.keys(PENTRA.resistances)] });
+    const difficulty = () => new fields.StringField({ required: true, initial: "routine", choices: PENTRA.resistanceDifficulties });
+    const text = () => new fields.StringField({ required: true, blank: true, initial: "" });
+    return {
+      ...super.defineSchema(),
+      kind: new fields.StringField({ required: true, initial: "resist", choices: Object.keys(PENTRA.abilityKinds) }),
+      /** Who it reaches, for the card ("Cone, Close"). */
+      area: text(),
+      resistance: resistance("reflex"),
+      difficulty: difficulty(),
+      /** Wounds on a failed check (0 for none). */
+      wounds: int(0, { min: 0 }),
+      ignoreArmor: new fields.BooleanField({ initial: false }),
+      /** Fire: sets targets Burning on a failure, and the wounds count as fire (they don't regenerate). */
+      fire: new fields.BooleanField({ initial: false }),
+      /** What happens on a failure, beyond wounds. */
+      failText: text(),
+      /** A second check made right after a failure (blank for none), and what a failure of that one means. */
+      followResistance: resistance(""),
+      followDifficulty: difficulty(),
+      followText: text(),
+      /** Regeneration: wounds healed at the end of each of the creature's turns. */
+      amount: int(0, { min: 0 })
+    };
+  }
+
+  get isActive() {
+    return this.kind === "resist";
+  }
+
+  /** "Cone, Close · Reflex (Routine) · 2 Wounds · Burning" */
+  get summary() {
+    const l = key => game.i18n.localize(key);
+    switch (this.kind) {
+      case "resist": {
+        const parts = [];
+        if (this.area) parts.push(this.area);
+        if (this.resistance) parts.push(`${l(PENTRA.resistances[this.resistance])} (${l(PENTRA.difficulties[this.difficulty].label)})`);
+        if (this.wounds) parts.push(`${this.wounds} ${l(this.wounds === 1 ? "PENTRA.Wound" : "PENTRA.Wounds")}`);
+        if (this.fire) parts.push(l("PENTRA.Status.burning"));
+        return parts.join(" · ");
+      }
+      case "regeneration": return game.i18n.format("PENTRA.Ability.RegenerationSummary", { amount: this.amount });
+      case "halveWounds": return l("PENTRA.Ability.HalveSummary");
+      default: return "";
+    }
   }
 }
 

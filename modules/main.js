@@ -5,6 +5,7 @@ import { PENTRA } from "./config.js";
 import * as models from "./models.js";
 import * as rules from "./rules.js";
 import * as Rolls from "./rolls.js";
+import * as Grapple from "./grapple.js";
 import {
   PentraActor, PentraItem, PentraCombat, PentraCombatant, PentraTokenDocument, onUpdateCombat, onDeleteCombat, onRenderCombatTracker
 } from "./documents.js";
@@ -29,6 +30,8 @@ Hooks.once("init", () => {
   console.log("Pentra | Initializing the Five-Dice Engine");
 
   CONFIG.PENTRA = PENTRA;
+  // Partials the setting modules reuse in their own tabs.
+  foundry.applications.handlebars.loadTemplates(["systems/pentra-core-foundry-vtt/templates/actor/npc-drain.hbs"]);
   game.pentra = { config: PENTRA, rules, rolls: Rolls, vehicles: Vehicles, party: () => PentraPartyApp.open(), counters: () => PentraCountersApp.open(), chase: () => PentraChaseApp.open(), clocks: () => PentraClocksApp.open(), underwater: Underwater };
 
   // Documents
@@ -54,12 +57,13 @@ Hooks.once("init", () => {
     fieldkit: models.PentraFieldKitModel,
     vehicle: models.PentraVehicleModel,
     vehiclemod: models.PentraVehicleModModel,
-    disease: models.PentraDiseaseModel
+    disease: models.PentraDiseaseModel,
+    ability: models.PentraAbilityModel
   });
 
   CONFIG.Actor.trackableAttributes = {
-    character: { bar: ["health"], value: ["edge.value", "karma.value"] },
-    npc: { bar: ["health"], value: [] },
+    character: { bar: ["health"], value: ["edge.value", "karma.value", "drainDie.value"] },
+    npc: { bar: ["health"], value: ["drainDie.value"] },
     vehicle: { bar: ["health"], value: [] }
   };
 
@@ -123,6 +127,10 @@ Hooks.on("preUpdateActor", (actor, changed, options) => {
 Hooks.on("updateActor", refreshVehicleOwners);
 
 Hooks.on("updateCombat", onUpdateCombat);
+// Grappling: a held creature's Restrained status or hold flag changed, so redraw whoever holds it.
+Hooks.on("updateActor", actor => Grapple.refreshGrappler(actor));
+Hooks.on("createActiveEffect", effect => Grapple.refreshGrappler(effect.parent));
+Hooks.on("deleteActiveEffect", effect => Grapple.refreshGrappler(effect.parent));
 Hooks.on("deleteCombat", onDeleteCombat);
 Hooks.on("renderCombatTracker", onRenderCombatTracker);
 Hooks.on("renderCombatTracker", onRenderCombatTrackerUnderwater);
@@ -158,11 +166,6 @@ function registerSettings() {
         if (app.document?.documentName === "Actor") app.render();
       }
     }
-  });
-  game.settings.register(SYSTEM, "showDrainDie", {
-    name: "PENTRA.Settings.Drain.Name",
-    hint: "PENTRA.Settings.Drain.Hint",
-    scope: "world", config: true, type: Boolean, default: false
   });
 }
 
@@ -209,14 +212,22 @@ function onRenderChatMessage(message, html) {
               ui.notifications.warn(game.i18n.format("PENTRA.Damage.NotOwner", { name: actor.name }));
               continue;
             }
-            await Rolls.applyWounds(actor, wounds, damage.location);
+            await Rolls.applyWounds(actor, wounds, damage.location, { breaching: !!damage.breaching, physical: true, fire: !!damage.burning, piercing: damage.piercing ?? 0 });
             // A burning weapon's hit sets the target on fire (1 wound at the end of each turn until put out).
             if (damage.burning && !actor.statuses.has("dead") && !actor.statuses.has("burning")) {
               await actor.toggleStatusEffect("burning", { active: true });
             }
+            // A poisoned weapon's hit: resist or be poisoned.
+            if (damage.poison) await Rolls.poisonCheck(actor, damage.poison, damage.weapon);
           }
           break;
         }
+        case "resist-ability":
+          await Rolls.resistAbility(message);
+          break;
+        case "apply-grapple":
+          await Grapple.onApplyButton(message, button);
+          break;
         case "take-scar": {
           const actor = fromUuidSync(message.getFlag(SYSTEM, "scarUuid"));
           await Rolls.chooseScar(actor);

@@ -50,13 +50,34 @@ PENTRA.attributes = {
   finesse: "PENTRA.Attribute.finesse",
   intellect: "PENTRA.Attribute.intellect",
   knowledge: "PENTRA.Attribute.knowledge",
-  might: "PENTRA.Attribute.might"
+  might: "PENTRA.Attribute.might",
+  /** Power (core v0.12): metaphysical power that fuels spells. Setting books supply its skills. */
+  power: "PENTRA.Attribute.power"
 };
 
 PENTRA.resistances = {
   fortitude: "PENTRA.Resistance.fortitude",
   mind: "PENTRA.Resistance.mind",
   reflex: "PENTRA.Resistance.reflex"
+};
+
+/** Poison strength (core: weak 1 Wound, moderate 2, deadly 3), resisted with a Routine Fortitude check. */
+PENTRA.poisons = {
+  0: "PENTRA.Poison.none",
+  1: "PENTRA.Poison.weak",
+  2: "PENTRA.Poison.moderate",
+  3: "PENTRA.Poison.deadly"
+};
+
+/**
+ * Creature abilities (an NPC's special attacks and traits). "resist": used from the sheet, every target makes a
+ * resistance check and suffers on a failure (breath weapons, gazes). The rest are passive and automatic.
+ */
+PENTRA.abilityKinds = {
+  resist: "PENTRA.Ability.Kind.resist",
+  regeneration: "PENTRA.Ability.Kind.regeneration",
+  halveWounds: "PENTRA.Ability.Kind.halveWounds",
+  passive: "PENTRA.Ability.Kind.passive"
 };
 
 /** Skills keyed by id, each mapped to its governing attribute. Languages are handled separately. */
@@ -95,6 +116,7 @@ PENTRA.skills = {
   // Knowledge
   academics: { attribute: "knowledge", label: "PENTRA.Skill.academics" },
   general_knowledge: { attribute: "knowledge", label: "PENTRA.Skill.general_knowledge" },
+  occult: { attribute: "knowledge", label: "PENTRA.Skill.occult" },
   research: { attribute: "knowledge", label: "PENTRA.Skill.research" },
   science: { attribute: "knowledge", label: "PENTRA.Skill.science" },
   streetwise: { attribute: "knowledge", label: "PENTRA.Skill.streetwise" },
@@ -193,6 +215,15 @@ PENTRA.sizes = {
   large: { label: "PENTRA.Size.large", slots: 2 }
 };
 PENTRA.carrySlots = 6;
+
+/**
+ * Strength Class (core v0.10): how much a creature can lift, push and hit with its body. It matches Size unless a
+ * stat block, ancestry or gear (an Edgeliner exoskeleton) says otherwise. Extra base wounds on melee weapons and
+ * Martial Arts by Strength Class; Small and Medium are the base.
+ */
+PENTRA.strengthWounds = { tiny: -1, small: 0, medium: 0, large: 1, huge: 2, massive: 4 };
+/** Strength Class tasks: a class above the task lowers the difficulty one tier each (to three); one below raises it a tier; two or more below can't be done by unaided strength. */
+PENTRA.strengthTierShift = { maxEasier: 3, harder: 1, impossibleBelow: 2 };
 
 /** Creature / vehicle size classes. */
 PENTRA.creatureSizes = {

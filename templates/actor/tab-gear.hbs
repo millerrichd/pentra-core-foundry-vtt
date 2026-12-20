@@ -53,7 +53,7 @@
       {{#each items.armor}}
       <li class="item-row draggable {{#unless system.equipped}}unequipped{{/unless}} {{#if system.isBroken}}broken{{/if}}" data-item-id="{{id}}">
         <a class="item-name" data-action="itemEdit"><img src="{{img}}" alt=""> {{name}}</a>
-        <span class="col narrow">{{system.ar}}{{#if system.heavy}}×2{{/if}}</span>
+        <span class="col narrow">{{system.ar}}{{#if system.heavy}}×2{{/if}}{{#if system.hardened}} <i class="fa-solid fa-shield-halved" data-tooltip="{{localize "PENTRA.Armor.Hardened"}}"></i>{{/if}}</span>
         <span class="col narrow">{{coverage}}</span>
         <span class="col">{{cost}}</span>
         <span class="controls">

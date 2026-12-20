@@ -1,0 +1,62 @@
+{
+  "_id": "u8bs4rlAc3cGc75n",
+  "_key": "!actors!u8bs4rlAc3cGc75n",
+  "name": "Battle Tank",
+  "type": "vehicle",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_ground_orange@512.webp",
+  "system": {
+    "description": "<p>This battle tank is adept at surviving damage and dishing out damage.</p><p>Hardened Armor: only Breaching weapons (missiles, rockets/torpedoes, heavy bombs) can damage it. Heavy Armor doubles its AR against those.</p>",
+    "cost": {
+      "die": 10,
+      "multiplier": 3
+    },
+    "category": "land",
+    "speedClass": 2,
+    "health": {
+      "value": 16,
+      "max": 16
+    },
+    "evasion": {
+      "base": 7
+    },
+    "ar": 5,
+    "heavyArmor": true,
+    "durability": {
+      "value": 10,
+      "max": 10
+    },
+    "handling": 0,
+    "mounts": 2,
+    "mountNotes": "2 omnidirectional",
+    "owner": "",
+    "crew": {
+      "driver": "",
+      "passengers": []
+    },
+    "hardenedArmor": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.1.0"
+  },
+  "items": [],
+  "prototypeToken": {
+    "name": "Battle Tank",
+    "actorLink": true,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_ground_orange@512.webp"
+    },
+    "disposition": 0
+  }
+}

@@ -6,6 +6,7 @@
     {{/each}}
     <div class="stat"><span class="label">{{localize "PENTRA.Trait.initiativeDie"}}</span><span class="value">{{pentraDie system.initiativeDie.value}}</span></div>
     <div class="stat" data-tooltip="{{localize 'PENTRA.Size.Hint'}}"><span class="label">{{localize "PENTRA.Size.label"}}</span><span class="value">{{sizeLabel}}</span>{{#if ancestry}}<span class="detail">{{ancestry.name}}</span>{{/if}}</div>
+    <div class="stat" data-tooltip="{{localize 'PENTRA.Strength.Hint'}}"><span class="label">{{localize "PENTRA.Strength.label"}}</span><span class="value">{{strength.label}}</span>{{#if strength.detail}}<span class="detail">{{strength.detail}}</span>{{/if}}</div>
     <div class="stat">
       <span class="label">{{localize "PENTRA.Status.running"}}</span>
       <button type="button" class="run-btn {{#if running}}active{{/if}}" data-action="run" data-tooltip="{{localize 'PENTRA.Run.Hint'}}"><i class="fa-solid fa-person-running"></i> {{#if running}}{{localize "PENTRA.Run.On"}}{{else}}{{localize "PENTRA.Run.Off"}}{{/if}}</button>
@@ -39,6 +40,32 @@
         <span class="col"></span>
         <span class="controls"></span>
       </li>
+      <li class="item-row grapple">
+        <a class="item-name rollable" data-action="grapple" data-mode="grab" data-tooltip="{{localize 'PENTRA.Grapple.GrabHint'}}"><i class="fa-solid fa-hands"></i> {{localize "PENTRA.Grapple.Grab"}}</a>
+        <span class="col">{{localize "PENTRA.Skill.athletics"}}</span>
+        <span class="col">{{localize "PENTRA.Grapple.VsEvasion"}}</span>
+        <span class="col">{{localize "PENTRA.Range.melee"}}</span>
+        <span class="col"></span>
+        <span class="controls"></span>
+      </li>
+      {{#if grapple.held}}
+      <li class="item-row grapple-state">
+        <span class="item-name"><i class="fa-solid fa-hand-back-fist"></i> {{localize "PENTRA.Grapple.Holding" name=grapple.held.name}}</span>
+        <span class="grapple-buttons">
+          <button type="button" data-action="grapple" data-mode="throw" data-tooltip="{{localize 'PENTRA.Grapple.ThrowHint'}}"><i class="fa-solid fa-person-falling"></i> {{localize "PENTRA.Grapple.Throw"}}</button>
+          <button type="button" data-action="grapple" data-mode="release"><i class="fa-solid fa-hand"></i> {{localize "PENTRA.Grapple.Release"}}</button>
+        </span>
+      </li>
+      {{/if}}
+      {{#if grapple.restrained}}
+      <li class="item-row grapple-state">
+        <span class="item-name"><i class="fa-solid fa-link"></i> {{#if grapple.by}}{{localize "PENTRA.Grapple.HeldBy" name=grapple.by.name}}{{else}}{{localize "PENTRA.Status.restrained"}}{{/if}}</span>
+        <span class="grapple-buttons">
+          <button type="button" data-action="grapple" data-mode="escape" data-skill="athletics" data-tooltip="{{localize 'PENTRA.Grapple.ForceHint'}}"><i class="fa-solid fa-hand-fist"></i> {{localize "PENTRA.Grapple.Force"}}</button>
+          <button type="button" data-action="grapple" data-mode="escape" data-skill="acrobatics" data-tooltip="{{localize 'PENTRA.Grapple.SlipHint'}}"><i class="fa-solid fa-person-running"></i> {{localize "PENTRA.Grapple.Slip"}}</button>
+        </span>
+      </li>
+      {{/if}}
       {{#each items.weapon}}
       <li class="item-row draggable {{#unless system.equipped}}unequipped{{/unless}}" data-item-id="{{id}}">
         <a class="item-name rollable" data-action="attack" data-tooltip="{{localize 'PENTRA.Roll.Attack'}}"><img src="{{img}}" alt=""> {{name}}</a>
@@ -76,7 +103,7 @@
       {{#each items.armor}}
       <li class="item-row draggable {{#unless system.equipped}}unequipped{{/unless}} {{#if system.isBroken}}broken{{/if}}" data-item-id="{{id}}">
         <a class="item-name" data-action="itemEdit"><img src="{{img}}" alt=""> {{name}}</a>
-        <span class="col narrow">{{system.ar}}{{#if system.heavy}}×2{{/if}}</span>
+        <span class="col narrow">{{system.ar}}{{#if system.heavy}}×2{{/if}}{{#if system.hardened}} <i class="fa-solid fa-shield-halved" data-tooltip="{{localize "PENTRA.Armor.Hardened"}}"></i>{{/if}}</span>
         <span class="col narrow">{{coverage}}</span>
         <span class="col narrow">{{system.evasion}}</span>
         <span class="col">

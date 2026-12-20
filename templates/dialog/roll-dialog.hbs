@@ -6,6 +6,13 @@
     <select name="difficulty">{{selectOptions difficulties selected=difficulty}}</select>
   </div>
   <p class="hint">{{#if isResistance}}{{localize "PENTRA.Difficulty.ResistanceHint"}}{{else}}{{localize "PENTRA.Difficulty.Hint"}}{{/if}}</p>
+  {{#if strength}}
+  <div class="form-group">
+    <label>{{localize "PENTRA.Strength.TaskLabel"}}</label>
+    <select name="strengthTask">{{selectOptions strength.choices selected=""}}</select>
+  </div>
+  <p class="hint">{{localize "PENTRA.Strength.TaskHint" cls=strength.label}}</p>
+  {{/if}}
   {{else}}
   <div class="form-group">
     <label>{{#if isAttack}}{{localize "PENTRA.Roll.TargetEvasion"}}{{else}}{{localize "PENTRA.Roll.TargetNumber"}}{{/if}}</label>
@@ -26,8 +33,8 @@
     <label>{{localize "PENTRA.Roll.AdvantageLabel"}}</label>
     <select name="advantage">
       <option value="0" selected>{{localize "PENTRA.Roll.Normal"}}</option>
-      <option value="1">{{localize "PENTRA.Roll.Advantage"}} (+½d6)</option>
-      <option value="-1">{{localize "PENTRA.Roll.Disadvantage"}} (−½d6)</option>
+      <option value="1">{{localize "PENTRA.Roll.Advantage"}} (+d6)</option>
+      <option value="-1">{{localize "PENTRA.Roll.Disadvantage"}} (−d6)</option>
     </select>
   </div>
   {{#if canSpendEdge}}

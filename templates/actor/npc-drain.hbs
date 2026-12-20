@@ -1,0 +1,22 @@
+{{! Power and the Drain Die on an NPC (core rules): shared by the core Powers tab and the setting modules' ones. }}
+<section class="panel power-panel npc-drain">
+  <div class="power-summary">
+    <div class="stat">
+      <label>{{localize "PENTRA.Attribute.power"}}</label>
+      <strong>{{npcPower.attribute}}</strong>
+      <span class="hint">{{localize "PENTRA.NpcPowers.PowerBonus"}} {{npcPower.bonus}}</span>
+    </div>
+    <div class="stat">
+      <label>{{localize "PENTRA.Trait.drainDie"}}</label>
+      <span class="drain-dice">
+        <select name="system.drainDie.value" data-dtype="Number" {{#unless editable}}disabled{{/unless}}>{{selectOptions npcPower.drainValues selected=system.drainDie.value}}</select>
+        <span class="sep">/</span>
+        <select name="system.drainDie.max" data-dtype="Number" data-tooltip="{{localize 'PENTRA.Max'}}" {{#unless editable}}disabled{{/unless}}>{{selectOptions npcPower.drainMaxes selected=system.drainDie.max}}</select>
+      </span>
+    </div>
+    <div class="stat buttons">
+      <button type="button" data-action="center" {{#if npcPower.drainFull}}disabled{{/if}} data-tooltip="{{localize 'PENTRA.Downtime.CenterHint'}}"><i class="fa-solid fa-spa"></i> {{localize "PENTRA.Downtime.Center"}}</button>
+      <button type="button" data-action="npcRest" {{#if npcPower.drainFull}}disabled{{/if}} data-tooltip="{{localize 'PENTRA.NpcPowers.RestHint'}}"><i class="fa-solid fa-bed"></i> {{localize "PENTRA.NpcPowers.Rest"}}</button>
+    </div>
+  </div>
+</section>

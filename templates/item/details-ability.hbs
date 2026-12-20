@@ -1,0 +1,49 @@
+<section class="item-details">
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.KindLabel"}}</label>
+    <select name="system.kind">{{selectOptions options.abilityKinds selected=system.kind localize=true}}</select>
+    <p class="hint">{{localize (concat "PENTRA.Ability.KindHint." system.kind)}}</p>
+  </div>
+  {{#if (eq system.kind "resist")}}
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.AreaLabel"}}</label>
+    <input type="text" name="system.area" value="{{system.area}}" placeholder="{{localize 'PENTRA.Ability.AreaPlaceholder'}}">
+  </div>
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.ResistLabel"}}</label>
+    <select name="system.resistance">{{selectOptions options.resistances selected=system.resistance localize=true}}</select>
+    <select name="system.difficulty">{{selectOptions options.resistDifficulties selected=system.difficulty localize=true}}</select>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.WoundsLabel"}}</label>
+    <input type="number" name="system.wounds" value="{{system.wounds}}" min="0">
+    <label class="checkbox"><input type="checkbox" name="system.ignoreArmor" {{checked system.ignoreArmor}}> {{localize "PENTRA.Ability.IgnoreArmor"}}</label>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.FireLabel"}}</label>
+    <input type="checkbox" name="system.fire" {{checked system.fire}}>
+    <p class="hint">{{localize "PENTRA.Ability.FireHint"}}</p>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.FailLabel"}}</label>
+    <input type="text" name="system.failText" value="{{system.failText}}">
+  </div>
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.FollowLabel"}}</label>
+    <select name="system.followResistance">{{selectOptions options.followResistances selected=system.followResistance localize=true}}</select>
+    <select name="system.followDifficulty">{{selectOptions options.resistDifficulties selected=system.followDifficulty localize=true}}</select>
+  </div>
+  {{#if system.followResistance}}
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.FollowFailLabel"}}</label>
+    <input type="text" name="system.followText" value="{{system.followText}}">
+  </div>
+  {{/if}}
+  {{/if}}
+  {{#if (eq system.kind "regeneration")}}
+  <div class="form-group">
+    <label>{{localize "PENTRA.Ability.AmountLabel"}}</label>
+    <input type="number" name="system.amount" value="{{system.amount}}" min="0">
+  </div>
+  {{/if}}
+</section>

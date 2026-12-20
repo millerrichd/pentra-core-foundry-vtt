@@ -8,8 +8,9 @@ import {
   attributeStep, countWounds, edgeFromDice, netAdvantage, stepDie, formatDie, martialArtsDamage,
   purchaseRange, saleValue, saleThreshold, formatCost, medicineHealing, reloadRange,
   RANGE_BANDS, bandForDistance, rangePenalty, allowedBands, sizeModifier, formatAttribute,
-  projectTarget, nextProjectProgress, projectRollAdvances, CHASE_BANDS, chaseReach, underwaterRange, meleeReaches,
-  skillBonus, difficultyUnlocked, assistanceBonus, ADVANTAGE_TERM, DISADVANTAGE_TERM
+  projectTarget, nextProjectProgress, projectRollAdvances, CHASE_BANDS, chaseReach, underwaterRange, meleeReaches, meleeReach,
+  skillBonus, difficultyUnlocked, assistanceBonus, ADVANTAGE_TERM, DISADVANTAGE_TERM,
+  SIZE_ORDER, strengthWounds, strengthTierShift, shiftDifficulty, hardenedBlocks, armorPiercing, piercedArmor
 } from "./rules.js";
 
 const SYSTEM = "pentra-core-foundry-vtt";
@@ -30,6 +31,26 @@ export function defaultTN() {
 function difficultyChoices(rank, resistance) {
   const keys = resistance ? PENTRA.resistanceDifficulties : Object.keys(PENTRA.difficulties);
   return Object.fromEntries(keys.map(k => [k, `${loc(PENTRA.difficulties[k].label)} (${PENTRA.difficulties[k].tn})`]));
+}
+
+/** A creature's Strength Class (core v0.10): matches Size unless something changes it. */
+export function strengthOf(actor) {
+  return actor?.system?.strength?.value ?? actor?.system?.size ?? "medium";
+}
+
+/** Extra base wounds a melee weapon or Martial Arts strike gets from the attacker's Strength Class. */
+function strengthDamage(actor, { unarmed, weapon } = {}) {
+  if (!unarmed && weapon?.system.category !== "melee") return { bonus: 0 };
+  const cls = strengthOf(actor);
+  return { bonus: strengthWounds(cls), cls };
+}
+
+/** Roll-dialog choices for a Strength Class task: none, or Tiny … Massive (marking the targeted creature's class). */
+function strengthTaskChoices(targetClass) {
+  return {
+    "": loc("PENTRA.Strength.NoTask"),
+    ...Object.fromEntries(SIZE_ORDER.map(k => [k, `${loc(PENTRA.creatureSizes[k])}${k === targetClass ? ` (${loc("PENTRA.Strength.TargetMark")})` : ""}`]))
+  };
 }
 
 /**
@@ -145,14 +166,15 @@ function meleeCrowd(myToken, target) {
  * fire at most one band past their preferred band. Only checked when both tokens are on the map.
  * @returns {string|null}  A warning to show, or null if the attack can go ahead.
  */
-function reachProblem(actor, { weapon, unarmed, target, fromToken = null }) {
+export function reachProblem(actor, { weapon, unarmed, target, fromToken = null }) {
   const myToken = fromToken ?? tokenFor(actor);
   if (!myToken || !target || myToken === target) return null;
   const ranged = !unarmed && weapon && weapon.system.category !== "melee";
   if (!ranged) {
     if (adjacent(myToken, target)) return null;
     // A melee weapon with reach (range set past Melee) strikes out to its band.
-    const reach = !unarmed && weapon ? weapon.system.range : "melee";
+    // Huge creatures reach Very Close, Massive reach Close (core v0.12).
+    const reach = meleeReach(!unarmed && weapon ? weapon.system.range : "melee", actor.system.size);
     const band = reach !== "melee" ? measuredBand(myToken, target) : null;
     if (band && meleeReaches(band, reach)) return null;
     return fmt("PENTRA.Roll.NotAdjacent", {
@@ -200,7 +222,7 @@ function chaseProblem(chase, spec, target) {
 }
 
 /** The single targeted token's actor, if exactly one token is targeted. */
-function singleTarget() {
+export function singleTarget() {
   const targets = Array.from(game.user.targets);
   return targets.length === 1 ? targets[0] : null;
 }
@@ -264,12 +286,13 @@ function describeCheck(actor, spec) {
  * Show the roll dialog. Returns null if cancelled.
  */
 async function promptCheck(actor, { label, tn, isAttack, canSpendEdge, penalty, weapon, preferred, modifier = 0, note, band, size, crowd,
-  useDifficulty = false, difficulty = "routine", skillRank = 0, isResistance = false }) {
+  useDifficulty = false, difficulty = "routine", skillRank = 0, isResistance = false, strength = null }) {
   preferred ??= weapon?.system.range;
   const signed = n => (n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "±0");
   const content = await renderTemplate(`${TEMPLATES}/dialog/roll-dialog.hbs`, {
     tn, isAttack, canSpendEdge, penalty, modifier, note,
     useDifficulty, difficulty, isResistance,
+    strength: strength ? { label: loc(PENTRA.creatureSizes[strength.value]), choices: strengthTaskChoices(strength.target) } : null,
     difficulties: useDifficulty ? difficultyChoices(skillRank, isResistance) : null,
     maxAssistance: PENTRA.maxAssistance,
     band: band ?? preferred ?? "melee",
@@ -289,6 +312,8 @@ async function promptCheck(actor, { label, tn, isAttack, canSpendEdge, penalty, 
   });
   return DialogV2.wait({
     window: { title: fmt("PENTRA.Roll.DialogTitle", { label }), icon: "fa-solid fa-dice-d12" },
+    // The whole dialog scrolls when an attack's options are taller than the screen.
+    classes: ["pentra-roll-window"],
     position: { width: 420 },
     content,
     rejectClose: false,
@@ -334,6 +359,8 @@ export async function rollCheck(actor, spec) {
   let tn = spec.tn ?? (Number.isNumeric(targetEvasion) ? targetEvasion : defaultTN());
   // Non-combat checks without a set target number pick a difficulty tier (Routine 9 … Near Impossible 21).
   const useDifficulty = !isAttack && spec.tn == null && !spec.collision;
+  // Might checks can be Strength Class tasks (lifting, grappling, breaking restraints): the GM sets the task's class.
+  const strengthTask = useDifficulty && !desc.isResistance && desc.attrKey === "might";
 
   // Always-on modifiers: those passed in, plus -1 for firing a ranged weapon from a vehicle.
   const extra = [...(spec.extraModifiers ?? [])];
@@ -383,7 +410,7 @@ export async function rollCheck(actor, spec) {
   }
 
   let opts = {
-    tn, difficulty: "routine", assist: 0, modifier: 0, advantage: 0, spendEdge: false, location: "torso", cover: 0, light: 0, aim: false, push: false,
+    tn, difficulty: "routine", strengthTask: "", assist: 0, modifier: 0, advantage: 0, spendEdge: false, location: "torso", cover: 0, light: 0, aim: false, push: false,
     band: autoBand, size: autoSize, allies: crowd?.allies ?? 0, foes: crowd?.foes ?? 0, surprise: false, smoke: false, drunk: false,
     ...(spec.options ?? {})
   };
@@ -393,7 +420,8 @@ export async function rollCheck(actor, spec) {
       modifier: opts.modifier, note: spec.note,
       canSpendEdge: isCharacter && actor.system.edge.value >= 2,
       weapon: spec.weapon, preferred, band: autoBand, size: autoSize, crowd,
-      useDifficulty, difficulty: opts.difficulty, skillRank: desc.skillValue, isResistance: desc.isResistance
+      useDifficulty, difficulty: opts.difficulty, skillRank: desc.skillValue, isResistance: desc.isResistance,
+      strength: strengthTask ? { value: strengthOf(actor), target: singleTarget()?.actor ? strengthOf(singleTarget().actor) : null } : null
     });
     if (!result) return null;
     opts = { ...opts, ...result };
@@ -467,6 +495,24 @@ export async function rollCheck(actor, spec) {
     }
     tn = d.tn;
     difficultyLabel = loc(d.label);
+    // Strength Class task: each class the character has over the task makes it a tier easier (up to three); one
+    // class under makes it a tier harder; two or more under can't be done by unaided strength.
+    if (strengthTask && SIZE_ORDER.includes(opts.strengthTask)) {
+      const mine = strengthOf(actor);
+      const shift = strengthTierShift(mine, opts.strengthTask);
+      const names = { mine: loc(PENTRA.creatureSizes[mine]), task: loc(PENTRA.creatureSizes[opts.strengthTask]) };
+      if (shift === null) {
+        ui.notifications.warn(fmt("PENTRA.Strength.Impossible", { name: actor.name, ...names }));
+        return null;
+      }
+      const shifted = PENTRA.difficulties[shiftDifficulty(key, shift)];
+      parts.push(fmt(shift < -1 ? "PENTRA.Strength.EasierN" : shift < 0 ? "PENTRA.Strength.Easier" : shift > 0 ? "PENTRA.Strength.Harder" : "PENTRA.Strength.Even",
+        { ...names, tiers: Math.abs(shift) }));
+      if (shifted !== d) {
+        tn = shifted.tn;
+        difficultyLabel = `${loc(d.label)} → ${loc(shifted.label)}`;
+      }
+    }
   } else {
     tn = Number(opts.tn) || tn;
   }
@@ -495,18 +541,28 @@ export async function rollCheck(actor, spec) {
   // Attack damage
   let damage = null;
   if (isAttack) {
-    const profile = spec.unarmed
-      ? { ...martialArtsDamage(desc.skillValue), heavy: false }
-      : { wounds: spec.weapon.system.wounds, increment: spec.weapon.system.increment, heavy: spec.weapon.system.heavy };
-    profile.wounds += Number(ctx.woundBonus) || 0;
-    const wounds = countWounds({ base: profile.wounds, increment: profile.increment, tn, total: roll.total, heavy: profile.heavy });
+    const profile = attackProfile(spec.weapon, desc.skillValue);
+    // Strength Class: Large +1, Huge +2, Massive +4, Tiny -1 base wounds on melee weapons and Martial Arts.
+    // Added after a Heavy Weapon doubles its base, as are other base-wound bonuses.
+    const strong = strengthDamage(actor, spec);
+    const bonus = (Number(ctx.woundBonus) || 0) + strong.bonus;
+    const wounds = countWounds({ base: profile.wounds, increment: profile.increment, tn, total: roll.total, heavy: profile.heavy, bonus });
     damage = {
       wounds,
+      // Armor Piercing (core v0.13): success wounds past the +4 cap lower the target's AR for this hit.
+      piercing: armorPiercing({ increment: profile.increment, tn, total: roll.total }),
       location: opts.location,
       locationLabel: loc(PENTRA.hitLocations[opts.location].label),
-      profile: `${profile.wounds} (${loc(PENTRA.increments[profile.increment])})${profile.heavy ? " ×2" : ""}`,
+      profile: profileLabel(profile, bonus)
+        + (strong.bonus ? ` · ${fmt("PENTRA.Strength.DamageNote", { cls: loc(PENTRA.creatureSizes[strong.cls]), bonus: `${strong.bonus > 0 ? "+" : ""}${strong.bonus}` })}` : ""),
       // Burning weapons (flamethrowers) set what they hit on fire.
-      burning: !!spec.weapon?.system.burning
+      burning: !!spec.weapon?.system.burning,
+      // Poisoned weapons (a venomous bite or tail): the target resists or is poisoned.
+      poison: spec.weapon?.system.poison ?? 0,
+      weapon: spec.weapon?.name ?? null,
+      // Breaching weapons get through hardened armor.
+      breaching: profile.breaching,
+      hardenedNote: hardenedNote(target?.actor ?? target, opts.location, profile.breaching)
     };
     if (isCharacter && spec.weapon && spec.weapon.system.category === "ranged") {
       await actor.update({ "system.roundsFired": actor.system.roundsFired + 1 });
@@ -518,6 +574,7 @@ export async function rollCheck(actor, spec) {
     damage = {
       collision: true,
       wounds: countWounds({ base: 0, increment: "every", tn, total: roll.total }),
+      piercing: armorPiercing({ increment: "every", tn, total: roll.total }),
       location: "torso",
       vehicleUuid: spec.collision.vehicleUuid
     };
@@ -548,6 +605,26 @@ export async function rollCheck(actor, spec) {
 /*  Damage                                                                    */
 /* -------------------------------------------------------------------------- */
 
+/** The damage profile of a weapon, or of Martial Arts when there is none. */
+function attackProfile(weapon, skillValue) {
+  if (!weapon) return { ...martialArtsDamage(skillValue), heavy: false, breaching: false };
+  const s = weapon.system;
+  return { wounds: s.wounds, increment: s.increment, heavy: !!s.heavy, breaching: !!s.breaching };
+}
+
+/** "5×2 +1 (Odd)": the base (Heavy doubled), any flat additions, then the success type. */
+function profileLabel(profile, bonus = 0) {
+  const add = bonus ? ` ${bonus > 0 ? "+" : "−"}${Math.abs(bonus)}` : "";
+  const tag = profile.breaching ? ` · ${loc("PENTRA.Weapon.BreachingShort")}` : "";
+  return `${profile.wounds}${profile.heavy ? "×2" : ""}${add} (${loc(PENTRA.increments[profile.increment])})${tag}`;
+}
+
+/** A warning for the attack card when the target's hardened armor will stop this weapon. */
+function hardenedNote(actor, location, breaching) {
+  if (!actor?.system?.hardened?.[location]) return null;
+  return loc(breaching ? "PENTRA.Damage.HardenedBreached" : "PENTRA.Damage.HardenedWarn");
+}
+
 /**
  * Apply incoming wounds to an actor: subtract the AR at the hit location, reduce Health, apply Shaken,
  * and make one collective Durability usage check for the worn armor covering the location.
@@ -558,16 +635,45 @@ export async function rollCheck(actor, spec) {
  * @param {boolean} [options.direct]  Lingering damage (burning, poison): no armor, no durability check,
  *                                    no hit-location effects
  * @param {string} [options.source]   What caused it, shown on the card
+ * @param {boolean} [options.breaching]  Gets through hardened armor
+ * @param {boolean} [options.physical]   A weapon or unarmed hit (a Halve Wounds creature takes half)
+ * @param {boolean} [options.fire]       Fire damage: a regenerating creature can't regrow these wounds
+ * @param {number} [options.piercing]    Armor Piercing: lowers the AR for this hit only (not hardened armor)
  */
-export async function applyWounds(actor, wounds, location = "torso", { direct = false, source = null } = {}) {
+export async function applyWounds(actor, wounds, location = "torso", { direct = false, source = null, breaching = false, physical = false, fire = false, piercing = 0 } = {}) {
   const sys = actor.system;
-  const ar = direct ? 0 : (sys.armor?.[location] ?? 0);
+  const notes = [];
+  // Halve Wounds (an ooze): every physical hit does half its wounds, rounded down.
+  const halver = physical && !direct ? abilityOf(actor, "halveWounds") : null;
+  if (halver && wounds > 0) {
+    const halved = Math.floor(wounds / 2);
+    notes.push(fmt("PENTRA.Ability.Halved", { name: actor.name, ability: halver.name, from: wounds, to: halved }));
+    wounds = halved;
+  }
+  // Hardened armor: a weapon without the Breaching tag does nothing at all, not even a durability check.
+  if (!direct && wounds > 0 && hardenedBlocks({ hardened: sys.hardened?.[location], breaching })) {
+    const content = await renderTemplate(`${TEMPLATES}/chat/damage.hbs`, {
+      name: actor.name, wounds, ar: sys.armor?.[location] ?? 0, taken: 0, health: sys.health.value, max: sys.health.max, source,
+      location: actor.type === "vehicle" ? null : loc(PENTRA.hitLocations[location].label),
+      lines: [fmt("PENTRA.Damage.HardenedBlocked", { name: actor.name })]
+    });
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content });
+  }
+  const fullAR = direct ? 0 : (sys.armor?.[location] ?? 0);
+  const ar = piercedArmor(fullAR, piercing);
   const taken = Math.max(wounds - ar, 0);
   const health = Math.max(sys.health.value - taken, 0);
-  const lines = [];
+  const lines = [...notes];
+  if (ar < fullAR) lines.push(fmt("PENTRA.Damage.Pierced", { n: piercing, from: fullAR, to: ar }));
+  // Wounds from fire don't regenerate: keep count on creatures that regenerate.
+  if (fire && taken > 0 && abilityOf(actor, "regeneration")) {
+    const fireWounds = (actor.getFlag(SYSTEM, "fireWounds") ?? 0) + taken;
+    await actor.setFlag(SYSTEM, "fireWounds", fireWounds);
+    lines.push(fmt("PENTRA.Ability.FireWounds", { name: actor.name, n: fireWounds }));
+  }
 
   await actor.update({ "system.health.value": health }, { pentraMechanic: true });
-  if (actor.type === "vehicle") return damageVehicle(actor, { wounds, ar, taken, health, direct, source });
+  if (actor.type === "vehicle") return damageVehicle(actor, { wounds, ar, taken, health, direct, source, notes: lines });
   if (taken > 0) {
     await actor.toggleStatusEffect("shaken", { active: true });
     // Shaken lasts until the end of this character's next turn: remember when it was (re)applied.
@@ -648,7 +754,7 @@ export async function lingeringDamage(actor) {
   // Nothing more to lose at 0 Health (the dying count is already running).
   if (!actor?.system.health || actor.system.health.value <= 0 || actor.statuses.has("dead")) return;
   if (actor.statuses.has("burning")) {
-    await applyWounds(actor, 1, "torso", { direct: true, source: loc("PENTRA.Status.burning") });
+    await applyWounds(actor, 1, "torso", { direct: true, fire: true, source: loc("PENTRA.Status.burning") });
   }
   if (actor.statuses.has("poisoned") && actor.system.resistances && !actor.statuses.has("dead")) {
     const msg = await rollCheck(actor, {
@@ -670,9 +776,9 @@ export async function lingeringDamage(actor) {
  * The vehicle half of applyWounds: its own Durability Die makes the usage check (1 to the wounds before
  * armor), and at 0 Health it's wrecked.
  */
-async function damageVehicle(vehicle, { wounds, ar, taken, health, direct = false, source = null }) {
+async function damageVehicle(vehicle, { wounds, ar, taken, health, direct = false, source = null, notes = [] }) {
   const sys = vehicle.system;
-  const lines = [];
+  const lines = [...notes];
   const rolls = [];
   const die = sys.durability.value;
   if (!direct && wounds > 0 && die > 0) {
@@ -707,11 +813,11 @@ export async function applyCollision(damage, targetActor) {
   const crew = new Set(vehicles.flatMap(v => v.system.aboard));
   const skipped = [];
   for (const v of vehicles) {
-    if (v.isOwner) await applyWounds(v, damage.wounds);
+    if (v.isOwner) await applyWounds(v, damage.wounds, "torso", { breaching: true, piercing: damage.piercing ?? 0 });
     else skipped.push(v.name);
   }
   if (half > 0) for (const person of crew) {
-    if (person.isOwner) await applyWounds(person, half);
+    if (person.isOwner) await applyWounds(person, half, "torso", { breaching: true, piercing: damage.piercing ?? 0 });
     else skipped.push(person.name);
   }
   if (skipped.length) ui.notifications.warn(fmt("PENTRA.Vehicle.CollisionSkipped", { names: skipped.join(", ") }));
@@ -1104,11 +1210,14 @@ export async function blazeOfGlory(actor, weapon) {
   const problem = reachProblem(actor, { weapon, unarmed: !weapon, target });
   if (problem) return ui.notifications.warn(problem);
   const tn = target?.actor?.system.evasion?.value ?? defaultTN();
-  const profile = weapon
-    ? { wounds: weapon.system.wounds, increment: weapon.system.increment, heavy: weapon.system.heavy }
-    : { ...martialArtsDamage(skill), heavy: false };
-  const wounds = 2 * countWounds({ base: profile.wounds, increment: profile.increment, tn, total, heavy: profile.heavy });
-  const damage = { wounds, location: "torso", locationLabel: loc(PENTRA.hitLocations.torso.label), profile: loc("PENTRA.Death.BlazeProfile") };
+  const profile = attackProfile(weapon, skill);
+  const bonus = strengthDamage(actor, { unarmed: !weapon, weapon }).bonus;
+  const wounds = 2 * countWounds({ base: profile.wounds, increment: profile.increment, tn, total, heavy: profile.heavy, bonus });
+  const damage = {
+    wounds, location: "torso", locationLabel: loc(PENTRA.hitLocations.torso.label), profile: loc("PENTRA.Death.BlazeProfile"),
+    piercing: armorPiercing({ increment: profile.increment, tn, total }),
+    breaching: profile.breaching, hardenedNote: hardenedNote(target?.actor, "torso", profile.breaching)
+  };
   const content = await renderTemplate(`${TEMPLATES}/chat/check.hbs`, {
     label: `${loc("PENTRA.Death.Blaze")}: ${weapon?.name ?? loc("PENTRA.Unarmed")}`,
     subtitle: `12 + ${skillBonus(skill)}`, total, tn, success: true, isAttack: true, targetName: target?.name, damage
@@ -1136,6 +1245,132 @@ function technicalKitUsage(actor, kit) {
     actor, label: kit.name, die: kit.system.usage, range: 2,
     onReduce: next => kit.update({ "system.usage": next })
   });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Creature abilities and poison                                             */
+/* -------------------------------------------------------------------------- */
+
+/** The actor's first ability item of a kind (regeneration, halveWounds …), or null. */
+export function abilityOf(actor, kind) {
+  return actor?.items?.find?.(i => i.type === "ability" && i.system.kind === kind) ?? null;
+}
+
+/** Actors an effect lands on: controlled tokens first, otherwise the user's targets. */
+export function recipients() {
+  let tokens = canvas?.tokens?.controlled ?? [];
+  if (!tokens.length) tokens = Array.from(game.user.targets);
+  return [...new Set(tokens.map(t => t.actor).filter(Boolean))];
+}
+
+/**
+ * A poisoned weapon's hit (core: weak 1, moderate 2, deadly 3 Wounds): a Routine Fortitude check, or take the
+ * wounds (no armor) and become Poisoned, which makes a check or deals 1 Wound at the end of each turn.
+ */
+export async function poisonCheck(actor, strength, source) {
+  if (!strength || !actor?.system.resistances || actor.statuses.has("dead")) return;
+  const label = `${source ? `${source}: ` : ""}${loc(PENTRA.poisons[strength])} · ${loc(PENTRA.resistances.fortitude)}`;
+  const msg = await rollCheck(actor, { type: "resistance", key: "fortitude", tn: PENTRA.difficulties.routine.tn, label });
+  if (!msg) return;
+  if (msg.getFlag(SYSTEM, "success")) return announce(actor, loc("PENTRA.Status.poisoned"), [fmt("PENTRA.Poison.Resisted", { name: actor.name })]);
+  await applyWounds(actor, strength, "torso", { direct: true, source: loc("PENTRA.Status.poisoned") });
+  if (!actor.statuses.has("dead") && !actor.statuses.has("poisoned")) await actor.toggleStatusEffect("poisoned", { active: true });
+}
+
+/** Use an active ability (breath, gaze …): a chat card asking everyone it reaches to resist. */
+export async function useAbility(actor, item) {
+  const sys = item.system;
+  if (!sys.isActive) return item.toMessage?.() ?? null;
+  const lines = [];
+  if (sys.area) lines.push(fmt("PENTRA.Ability.Area", { area: sys.area }));
+  if (sys.wounds) lines.push(fmt(sys.ignoreArmor ? "PENTRA.Ability.WoundsNoArmor" : "PENTRA.Ability.Wounds", { n: sys.wounds }));
+  if (sys.fire) lines.push(loc("PENTRA.Ability.SetsBurning"));
+  if (sys.failText) lines.push(fmt("PENTRA.Ability.OnFail", { text: sys.failText }));
+  if (sys.followResistance) {
+    lines.push(fmt("PENTRA.Ability.Follow", {
+      resistance: loc(PENTRA.resistances[sys.followResistance]), difficulty: loc(PENTRA.difficulties[sys.followDifficulty].label), text: sys.followText
+    }));
+  }
+  const resist = loc(PENTRA.resistances[sys.resistance] ?? "");
+  const content = await renderTemplate(`${TEMPLATES}/chat/simple.hbs`, {
+    title: item.name,
+    subtitle: sys.resistance ? `${resist} (${loc(PENTRA.difficulties[sys.difficulty].label)})` : null,
+    lines,
+    button: sys.resistance ? { action: "resist-ability", icon: "fa-solid fa-shield-halved", label: fmt("PENTRA.Ability.Resist", { resistance: resist }) } : null
+  });
+  return ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }), content,
+    flags: { [SYSTEM]: { ability: { name: item.name, source: actor.name, ...sys.toObject() } } }
+  });
+}
+
+/**
+ * The Resist button on an ability card: each selected or targeted actor the user owns makes the check, and a
+ * failure applies the ability (wounds, Burning, the follow-up check, the outcome).
+ */
+export async function resistAbility(message) {
+  const ability = message.getFlag(SYSTEM, "ability");
+  if (!ability) return;
+  const actors = recipients();
+  if (!actors.length) return ui.notifications.warn(loc("PENTRA.Damage.NoTarget"));
+  for (const actor of actors) {
+    if (!actor.isOwner) {
+      ui.notifications.warn(fmt("PENTRA.Damage.NotOwner", { name: actor.name }));
+      continue;
+    }
+    await resistOne(actor, ability);
+  }
+}
+
+async function resistOne(actor, ability) {
+  if (!actor.system.resistances) return;
+  const check = (key, difficulty) => rollCheck(actor, {
+    type: "resistance", key, tn: PENTRA.difficulties[difficulty].tn,
+    label: `${ability.name}: ${loc(PENTRA.resistances[key])} (${loc(PENTRA.difficulties[difficulty].label)})`
+  });
+  const msg = await check(ability.resistance, ability.difficulty);
+  if (!msg) return;
+  if (msg.getFlag(SYSTEM, "success")) return announce(actor, ability.name, [fmt("PENTRA.Ability.Resisted", { name: actor.name })]);
+
+  // Not a weapon: hardened armor doesn't stop it (only Breaching weapons get through hardened armor).
+  if (ability.wounds > 0) {
+    await applyWounds(actor, ability.wounds, "torso", { direct: ability.ignoreArmor, breaching: true, fire: ability.fire, source: ability.name });
+  }
+  const lines = [];
+  if (ability.fire && !actor.statuses.has("dead") && !actor.statuses.has("burning")) {
+    await actor.toggleStatusEffect("burning", { active: true });
+    lines.push(fmt("PENTRA.Ability.Burning", { name: actor.name }));
+  }
+  if (ability.failText) lines.push(`${actor.name}: ${ability.failText}`);
+  if (lines.length) await announce(actor, ability.name, lines);
+
+  if (!ability.followResistance || actor.statuses.has("dead")) return;
+  const follow = await check(ability.followResistance, ability.followDifficulty);
+  if (!follow) return;
+  if (follow.getFlag(SYSTEM, "success")) return announce(actor, ability.name, [fmt("PENTRA.Ability.Resisted", { name: actor.name })]);
+  if (ability.followText) return announce(actor, ability.name, [`${actor.name}: ${ability.followText}`]);
+}
+
+/**
+ * Regeneration, at the end of the creature's turn: heal its amount, but never the wounds fire dealt. It recovers
+ * "from any damage", so a creature dropped to 0 by anything but fire gets back up. Fire wounds are forgotten once
+ * it's back to full Health another way.
+ */
+export async function regenerate(actor) {
+  const ability = abilityOf(actor, "regeneration");
+  if (!ability) return;
+  const { value, max } = actor.system.health;
+  const fireWounds = actor.getFlag(SYSTEM, "fireWounds") ?? 0;
+  if (value >= max) {
+    if (fireWounds) await actor.unsetFlag(SYSTEM, "fireWounds");
+    return;
+  }
+  const cap = Math.max(max - fireWounds, 0);
+  const healed = Math.min(ability.system.amount, Math.max(cap - value, 0));
+  if (healed <= 0) return announce(actor, ability.name, [fmt("PENTRA.Ability.NoRegen", { name: actor.name, n: fireWounds })]);
+  const health = await healWounds(actor, healed);
+  if (health > 0 && actor.statuses.has("dead")) await actor.toggleStatusEffect("dead", { active: false, overlay: true });
+  return announce(actor, ability.name, [fmt("PENTRA.Ability.Regenerated", { name: actor.name, n: healed, health, max })]);
 }
 
 async function announce(actor, title, lines) {
@@ -1263,7 +1498,29 @@ export async function visitClinic(actor) {
   return announce(actor, loc("PENTRA.Downtime.Clinic"), [fmt("PENTRA.Downtime.ClinicResult", { from: formatDie(value), to: formatDie(next) })]);
 }
 
-/** City downtime: a day of rest heals 2 wounds (+1 with an Extreme Luxury lifestyle). Camp rest heals 1. */
+/** Short downtime: Centering, 10 minutes of meditation, recovers one size of the Drain Die. */
+export async function center(actor) {
+  const { value, max } = actor.system.drainDie ?? {};
+  if (!max) return;
+  if (value >= max) return ui.notifications.info(fmt("PENTRA.Downtime.DrainFull", { name: actor.name }));
+  const next = Math.min(stepDie(value, 1), max);
+  await actor.update({ "system.drainDie.value": next }, { pentraMechanic: true });
+  return announce(actor, loc("PENTRA.Downtime.Center"), [fmt("PENTRA.Downtime.Centered", { name: actor.name, from: value ? formatDie(value) : "0", to: formatDie(next) })]);
+}
+
+/** A night's sleep with nothing else (an NPC's rest): recover all lost Drain. */
+export async function restoreDrain(actor) {
+  const { value, max } = actor.system.drainDie ?? {};
+  if (!max) return;
+  if (value >= max) return ui.notifications.info(fmt("PENTRA.Downtime.DrainFull", { name: actor.name }));
+  await actor.update({ "system.drainDie.value": max }, { pentraMechanic: true });
+  return announce(actor, loc("PENTRA.NpcPowers.Rest"), [fmt("PENTRA.Downtime.DrainRested", { name: actor.name, die: formatDie(max) })]);
+}
+
+/**
+ * City downtime: a day of rest heals 2 wounds (+1 with an Extreme Luxury lifestyle). Camp rest heals 1.
+ * Either one is a night's sleep, which recovers all lost Drain.
+ */
 export async function rest(actor, kind) {
   let amount = kind === "camp" ? 1 : 2;
   const lines = [];
@@ -1273,6 +1530,11 @@ export async function rest(actor, kind) {
   }
   const health = await healWounds(actor, amount);
   lines.unshift(fmt("PENTRA.Rest.Healed", { name: actor.name, amount, value: health }));
+  const drain = actor.system.drainDie;
+  if (drain?.max && drain.value < drain.max) {
+    await actor.update({ "system.drainDie.value": drain.max }, { pentraMechanic: true });
+    lines.push(fmt("PENTRA.Downtime.DrainRested", { name: actor.name, die: formatDie(drain.max) }));
+  }
   await announce(actor, loc(kind === "camp" ? "PENTRA.Rest.Camp" : "PENTRA.Rest.Day"), lines);
   // Sleeping: each disease gets another Fortitude check.
   for (const disease of actor.items.filter(i => i.type === "disease")) await diseaseCheck(actor, disease, "sleep");

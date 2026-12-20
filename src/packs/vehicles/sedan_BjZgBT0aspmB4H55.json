@@ -10,7 +10,6 @@
       "die": 8,
       "multiplier": 2
     },
-    "legal": true,
     "category": "land",
     "speedClass": 2,
     "health": {
@@ -33,7 +32,8 @@
     "crew": {
       "driver": "",
       "passengers": []
-    }
+    },
+    "hardenedArmor": false
   },
   "effects": [],
   "folder": null,

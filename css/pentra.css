@@ -546,6 +546,9 @@
 .pentra .item-row:last-child { border-bottom: none; }
 .pentra .item-row.unequipped { opacity: 0.6; }
 .pentra .item-row.broken .item-name { text-decoration: line-through; }
+.pentra .item-row.grapple-state { background: rgba(0, 0, 0, 0.04); }
+.pentra .item-row.grapple-state .grapple-buttons { display: flex; gap: 0.25rem; flex: 0 0 auto; }
+.pentra .item-row.grapple-state .grapple-buttons button { width: auto; padding: 0 0.5rem; line-height: 1.6; }
 
 .pentra .item-name {
   flex: 1 1 0;
@@ -630,11 +633,25 @@
 
 /* ---------- NPC ---------- */
 
-.pentra.npc .npc-sheet {
+.pentra.npc .npc-body.tab.active,
+.pentra.npc .npc-powers.tab.active {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
+
+.pentra .npc-drain .power-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+.pentra .npc-drain .stat { display: flex; flex-direction: column; gap: 0.15rem; }
+.pentra .npc-drain .stat label { font-weight: bold; }
+.pentra .npc-drain .drain-dice { display: flex; align-items: center; gap: 0.25rem; }
+.pentra .npc-drain .drain-dice select { width: auto; }
+.pentra .npc-drain .stat.buttons { flex-direction: row; margin-left: auto; }
+.pentra .npc-drain .stat.buttons button { width: auto; }
 
 .pentra .npc-stats {
   display: flex;
@@ -780,6 +797,10 @@
   flex-direction: column;
   gap: 0.3rem;
 }
+
+/* Keep the roll dialog on screen: when it's taller than the window, the whole pane scrolls. */
+.application.pentra-roll-window { max-height: calc(100vh - 2rem); }
+.application.pentra-roll-window .window-content { min-height: 0; overflow-y: auto; }
 
 /* ---------- Vehicle health stepper ---------- */
 .pentra .vehicle-health .skill-value.warning { color: var(--pentra-failure); }
@@ -1007,3 +1028,14 @@
 .pentra-underwater.active { opacity: 1; background: rgba(40, 110, 170, 0.35); color: #cfe8ff; font-weight: bold; }
 .pentra .stat.breath.drowning .detail { color: var(--pentra-failure); font-weight: bold; }
 .pentra .stat.breath button { width: auto; }
+
+/* ---------- NPC abilities ---------- */
+.pentra .abilities .col.wide { flex: 2; text-align: left; }
+.pentra .abilities .tag {
+  font-size: var(--font-size-11, 11px);
+  color: var(--pentra-muted);
+  border: 1px solid var(--pentra-border);
+  border-radius: 4px;
+  padding: 0 0.25rem;
+  margin-left: 0.25rem;
+}

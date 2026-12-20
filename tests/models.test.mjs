@@ -16,7 +16,7 @@ globalThis.foundry = {
 };
 Math.clamp ??= (n, min, max) => Math.min(Math.max(n, min), max);
 
-const { PentraCharacterModel, PentraNPCModel, PentraVehicleActorModel } = await import("../modules/models.js");
+const { PentraCharacterModel, PentraNPCModel, PentraVehicleActorModel, PentraAbilityModel, PentraWeaponModel } = await import("../modules/models.js");
 
 const item = (type, system) => ({ type, system });
 const trait = (type, t, delta) => item(type, { trait: t, delta });
@@ -185,4 +185,45 @@ test("restrained halves Evasion, rounded up", () => {
   });
   m.prepareDerivedData();
   assert.equal(m.evasion.value, 6);
+});
+
+test("Strength Class matches Size unless the ancestry or a stat block sets it; gear raises it", () => {
+  assert.equal(character([], { size: "medium" }).strength.value, "medium");
+  assert.equal(character([item("ancestry", { size: "small", attributeBoost: "" })], { size: "medium" }).strength.value, "small");
+  const ogre = character([item("ancestry", { size: "medium", strengthClass: "large", attributeBoost: "" })], { size: "medium" });
+  assert.equal(ogre.strength.value, "large");
+  const suited = character([], { size: "medium" });
+  suited.adjustStrength(1, "Exoskeleton");
+  assert.equal(suited.strength.value, "large");
+  assert.deepEqual(suited.strength.sources, ["Exoskeleton"]);
+
+  const npc = Object.create(PentraNPCModel.prototype);
+  Object.assign(npc, {
+    attributes: { charm: { rank: 1 }, finesse: { rank: 1 }, intellect: { rank: 1 }, knowledge: { rank: 1 }, might: { rank: 1 } },
+    resistances: { fortitude: { rank: 0 }, mind: { rank: 0 }, reflex: { rank: 0 } },
+    evasion: { base: 9 }, size: "large", strengthClass: "",
+    parent: { items: [] }
+  });
+  npc.prepareDerivedData();
+  assert.equal(npc.strength.value, "large");
+  npc.strengthClass = "huge";
+  npc.prepareDerivedData();
+  assert.equal(npc.strength.value, "huge");
+});
+
+test("creature abilities: kinds, poison on weapons, and the summary line", () => {
+  globalThis.game = { i18n: { localize: k => k.split(".").pop(), format: (k, d) => `${k.split(".").pop()}:${JSON.stringify(d)}` } };
+  const schema = PentraAbilityModel.defineSchema();
+  for (const key of ["kind", "area", "resistance", "difficulty", "wounds", "ignoreArmor", "fire", "failText",
+    "followResistance", "followDifficulty", "followText", "amount"]) assert.ok(key in schema, key);
+  assert.ok("poison" in PentraWeaponModel.defineSchema());
+
+  const breath = Object.assign(Object.create(PentraAbilityModel.prototype),
+    { kind: "resist", area: "Cone, Close", resistance: "reflex", difficulty: "routine", wounds: 2, fire: true });
+  assert.ok(breath.isActive);
+  assert.equal(breath.summary, "Cone, Close · reflex (routine) · 2 Wounds · burning");
+  const regen = Object.assign(Object.create(PentraAbilityModel.prototype), { kind: "regeneration", amount: 3 });
+  assert.ok(!regen.isActive);
+  assert.match(regen.summary, /"amount":3/);
+  delete globalThis.game;
 });

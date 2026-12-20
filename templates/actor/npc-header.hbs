@@ -1,0 +1,40 @@
+<header class="sheet-header">
+  <img class="profile-img" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+  <div class="header-main">
+    <input class="actor-name" name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'PENTRA.Name'}}">
+    <div class="resource-strip">
+      <div class="resource health">
+        <label>{{localize "PENTRA.Trait.health"}}</label>
+        <div class="resource-value">
+          <input type="number" name="system.health.value" value="{{system.health.value}}" min="0">
+          <span class="sep">/</span>
+          <input type="number" name="system.health.max" value="{{system.health.max}}" min="0">
+        </div>
+      </div>
+      <div class="resource">
+        <label>{{localize "PENTRA.Trait.evasion"}}</label>
+        <div class="resource-value">
+          <input type="number" name="system.evasion.base" value="{{system.evasion.base}}">
+          {{#if system.armorEvasion}}<span class="hint">→ {{system.evasion.value}}</span>{{/if}}
+        </div>
+      </div>
+      <div class="resource die">
+        <label>{{localize "PENTRA.Trait.initiativeDie"}}</label>
+        <select name="system.initiativeDie.value">{{selectOptions initDice selected=system.initiativeDie.value}}</select>
+      </div>
+      <div class="resource">
+        <label>{{localize "PENTRA.Size.label"}}</label>
+        <select name="system.size">{{selectOptions sizeOptions selected=system.size localize=true}}</select>
+      </div>
+      <div class="resource" data-tooltip="{{localize 'PENTRA.Strength.Hint'}}">
+        <label>{{localize "PENTRA.Strength.label"}}</label>
+        <select name="system.strengthClass">{{selectOptions strengthOptions selected=source.strengthClass localize=true}}</select>
+        {{#if strength.changed}}<span class="detail">{{strength.label}} · {{strength.detail}}</span>{{/if}}
+      </div>
+      <div class="resource">
+        <label>{{localize "PENTRA.Armor.ARShort"}}</label>
+        <span class="armor-locs">{{#each armorByLocation}}<span data-tooltip="{{label}}">{{value}}</span>{{/each}}</span>
+      </div>
+    </div>
+  </div>
+</header>

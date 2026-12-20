@@ -29,9 +29,19 @@
     <p class="hint">{{localize "PENTRA.Weapon.HeavyHint"}}</p>
   </div>
   <div class="form-group">
+    <label>{{localize "PENTRA.Weapon.Breaching"}}</label>
+    <input type="checkbox" name="system.breaching" {{checked system.breaching}}>
+    <p class="hint">{{localize "PENTRA.Weapon.BreachingHint"}}</p>
+  </div>
+  <div class="form-group">
     <label>{{localize "PENTRA.Weapon.Burning"}}</label>
     <input type="checkbox" name="system.burning" {{checked system.burning}}>
     <p class="hint">{{localize "PENTRA.Weapon.BurningHint"}}</p>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PENTRA.Poison.Label"}}</label>
+    <select name="system.poison" data-dtype="Number">{{selectOptions options.poisons selected=system.poison localize=true}}</select>
+    <p class="hint">{{localize "PENTRA.Poison.Hint"}}</p>
   </div>
   <div class="form-group">
     <label>{{localize "PENTRA.Underwater.WeaponLabel"}}</label>

@@ -22,8 +22,9 @@
   <div class="form-group">
     <label>{{localize "PENTRA.Armor.AR"}}</label>
     <div class="form-fields">
-      <input type="number" name="system.armor" value="{{system.armor}}" min="0" max="4">
+      <input type="number" name="system.armor" value="{{system.armor}}" min="0" max="10">
       <label class="checkbox"><input type="checkbox" name="system.heavyArmor" {{checked system.heavyArmor}}> {{localize "PENTRA.Armor.Heavy"}}</label>
+      <label class="checkbox"><input type="checkbox" name="system.hardenedArmor" {{checked system.hardenedArmor}}> {{localize "PENTRA.Armor.Hardened"}}</label>
     </div>
   </div>
   <div class="form-group">

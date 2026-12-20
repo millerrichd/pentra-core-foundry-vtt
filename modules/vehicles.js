@@ -309,8 +309,8 @@ function actorDataFromItem(item) {
   return {
     name: item.name, type: "vehicle", img: item.img,
     system: {
-      description: s.description, cost: s.cost, legal: s.legal, category: s.category, speedClass: s.speedClass,
-      health: s.health, evasion: { base: s.evasion }, ar: s.armor, heavyArmor: s.heavyArmor,
+      description: s.description, cost: s.cost, category: s.category, speedClass: s.speedClass,
+      health: s.health, evasion: { base: s.evasion }, ar: s.armor, heavyArmor: s.heavyArmor, hardenedArmor: s.hardenedArmor,
       durability: s.durability, handling: s.handling, mounts: s.mounts, mountNotes: s.mountNotes
     }
   };

@@ -6,7 +6,7 @@
   "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_weapon_orange@512.webp",
   "system": {
     "description": "<p>This machine gun is designed to eat through armored people.</p><p>Takes 1 mount spot. Bought separately from the vehicle; reloads at a hangar or garage but still requires a Reloading Kit.</p>",
-    "heavy": false,
+    "heavy": true,
     "reloadActions": 0,
     "category": "vehicle",
     "skill": "heavy_weapons",
@@ -21,7 +21,8 @@
       "multiplier": 3
     },
     "slot": "stowed",
-    "underwater": "reduced"
+    "underwater": "reduced",
+    "breaching": false
   },
   "effects": [],
   "folder": "FlI0nj7g6sqU6jHg",

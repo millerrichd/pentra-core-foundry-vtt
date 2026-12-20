@@ -14,7 +14,8 @@
       "fieldkit": "Field Kit",
       "vehicle": "Vehicle",
       "vehiclemod": "Vehicle Modification",
-      "disease": "Disease"
+      "disease": "Disease",
+      "ability": "Ability"
     }
   },
   "PENTRA": {
@@ -65,7 +66,15 @@
       "gear": "Gear",
       "traits": "Traits",
       "biography": "Biography",
-      "downtime": "Downtime"
+      "downtime": "Downtime",
+      "stats": "Stats",
+      "powers": "Powers"
+    },
+    "NpcPowers": {
+      "PowerBonus": "Bonus",
+      "PowersHint": "Power and the Drain Die are core rules. A setting whose creatures cast (Sentius) adds casting to this tab; otherwise run the creature's powers from its notes and track Drain here.",
+      "Rest": "Night's Rest",
+      "RestHint": "A night's sleep recovers all lost Drain."
     },
     "Attribute": {
       "charm": "Charm",
@@ -73,6 +82,7 @@
       "intellect": "Intellect",
       "knowledge": "Knowledge",
       "might": "Might",
+      "power": "Power",
       "label": "Attribute"
     },
     "Resistance": {
@@ -116,6 +126,7 @@
       "research": "Research",
       "science": "Science",
       "streetwise": "Streetwise",
+      "occult": "Occult",
       "athletics": "Athletics",
       "martial_arts": "Martial Arts",
       "melee_weapons": "Melee Weapons",
@@ -303,7 +314,12 @@
       "ArmorHeld": "Armor ({names}): rolled {roll} on {die} (> {range}) — durability holds.",
       "DeathMove": "Down and dying! Rounds are counted until stabilized, healed, or combat ends — or choose Blaze of Glory.",
       "Defeated": "{name} is out of the fight.",
-      "ShakenNote": "Shaken: −2 to all checks until the end of your next turn."
+      "ShakenNote": "Shaken: −2 to all checks until the end of your next turn.",
+      "HardenedBlocked": "{name}'s hardened armor turns the hit aside: no damage, no durability check. Only Breaching weapons get through.",
+      "HardenedWarn": "The target's armor is hardened: without the Breaching tag this hit does nothing.",
+      "HardenedBreached": "Breaching: gets through the target's hardened armor.",
+      "Piercing": "Armor Piercing {n}: successes past the +4 cap lower the target's Armor Rating by {n} for this hit.",
+      "Pierced": "Armor Piercing {n}: Armor Rating {from} → {to} for this hit."
     },
     "Usage": {
       "Check": "Usage check",
@@ -390,7 +406,8 @@
       "ShowDetails": "Show ancestry details",
       "Remove": "Remove ancestry (reverses its attribute boost)",
       "BoostEffect": "+1 rank, applied when added",
-      "SizeHint": "Characters of this ancestry are this size. Size sets the attack modifier (smaller vs larger is easier to hit)."
+      "SizeHint": "Characters of this ancestry are this size. Size sets the attack modifier (smaller vs larger is easier to hit).",
+      "StrengthHint": "Leave on Matches Size unless the ancestry is stronger (or weaker) than its size."
     },
     "Hindrance": {
       "Hint": "Up to two at creation. Hindrances are permanent unless bought off with Karma."
@@ -407,6 +424,8 @@
       "DurabilityUnset": "Set from owner's Durability Die",
       "Layerable": "Can be worn under other armor",
       "Heavy": "Heavy armor (×2 AR)",
+      "Hardened": "Hardened armor",
+      "HardenedHint": "Only Breaching weapons can damage it; anything else is blocked outright, with no durability check.",
       "Repair": "Repair worn armor to full (Crafting check, Technical Kit, 10 minutes)",
       "Repaired": "Repaired: {names}.",
       "OneOuter": "Can't wear {name} while wearing {other}. Only one outer piece of armor at a time; take {other} off first.",
@@ -431,7 +450,10 @@
       "Range": "Preferred range",
       "Hands": "Hands",
       "Heavy": "Heavy weapon",
-      "HeavyHint": "Heavy weapons deal double wounds.",
+      "HeavyHint": "Heavy weapons double their base wounds (not success wounds or Strength Class).",
+      "Breaching": "Breaching weapon",
+      "BreachingShort": "Breaching",
+      "BreachingHint": "Gets through hardened armor. Doesn't change the damage; ordinary armor still counts.",
       "Reload": "Extra actions to reload",
       "Carried": "Carried as",
       "Slot": {
@@ -590,10 +612,6 @@
         "Name": "Disable the requirement for Lifestyle on City Downtime activities",
         "Hint": "City Downtime activities no longer need a lifestyle paid for that day first. A lifestyle can still be paid for its bonuses (Luxury Socialize, Extreme Luxury rest)."
       },
-      "Drain": {
-        "Name": "Show Drain Die",
-        "Hint": "Show the Drain Die trait used by genre books with powers or magic."
-      },
       "RangeRuler": {
         "Name": "Range bands on rulers",
         "Hint": "Label ruler and token-drag distances with their range band (Melee, Very Close, Close, Far...) and color the path: green for a normal move (up to Close), orange for a run (up to Far, −2 to actions), red for too far."
@@ -701,14 +719,19 @@
       "RestockHint": "Every 6 shots fired is one reload. For each reload, the Reloading Kit makes a usage check with a range equal to the number of reloads (2 reloads = two checks at 1–2).",
       "Camp": "Camp Downtime (a night)",
       "CampHint": "About 6 hours of sleep in the wilderness. You can also do any short downtime activity.",
-      "CampRestHint": "Recover 1 wound naturally.",
+      "CampRestHint": "Recover 1 wound naturally and all lost Drain.",
+      "Center": "Centering",
+      "CenterHint": "Meditate for 10 minutes: recover one size of the Drain Die.",
+      "Centered": "{name} centers themselves: Drain Die {from} → {to}.",
+      "DrainFull": "{name}'s Drain Die is already at its maximum.",
+      "DrainRested": "{name} recovers all lost Drain: Drain Die back to {die}.",
       "City": "City Downtime (a day each)",
       "CityHint": "Safe in town. Each day: pay for a lifestyle, then pick one activity (it uses the lifestyle up, pass or fail).",
       "CityHintOptional": "Safe in town. Each day, pick one activity. A lifestyle is optional: pay for one to get its bonuses (it's used up by the next activity).",
       "CityHintNoLifestyle": "Holed up somewhere safe. Each day, pick one activity.",
       "CurrentLifestyle": "Current lifestyle",
       "NeedLifestyle": "{name} needs to pay for today's lifestyle before a city activity.",
-      "DayRestHint": "Sleep all day: recover 2 wounds (+1 with Extreme Luxury).",
+      "DayRestHint": "Sleep all day: recover 2 wounds (+1 with Extreme Luxury) and all lost Drain.",
       "Clinic": "Visit a clinic",
       "ClinicHint": "Restore your Death Die one size toward its maximum.",
       "ClinicResult": "Death Die restored: {from} → {to}.",
@@ -822,7 +845,56 @@
       "NowRunning": "{name} is running: −2 to all actions until the end of their turn."
     },
     "Poison": {
-      "Cured": "{name} shakes off the poison."
+      "Cured": "{name} shakes off the poison.",
+      "Resisted": "{name} resists the poison.",
+      "Label": "Poison",
+      "Hint": "A hit makes the target resist with a Routine Fortitude check, or take these Wounds (no armor) and become Poisoned (a Fortitude check or 1 Wound at the end of each turn).",
+      "none": "None",
+      "weak": "Weak (1 Wound)",
+      "moderate": "Moderate (2 Wounds)",
+      "deadly": "Deadly (3 Wounds)"
+    },
+    "Ability": {
+      "None": "No special abilities.",
+      "KindLabel": "Kind",
+      "Kind": {
+        "resist": "Targets resist",
+        "regeneration": "Regeneration",
+        "halveWounds": "Halve physical wounds",
+        "passive": "Passive (described only)"
+      },
+      "KindHint": {
+        "resist": "Used from the NPC sheet (breath weapons, gazes). It always reaches its targets: each one makes the resistance check, and a failure applies what is set below.",
+        "regeneration": "Heals this many wounds at the end of each of the creature's turns, even from 0 Health, but never wounds dealt by fire.",
+        "halveWounds": "Every physical hit (weapons and unarmed) does half its wounds, rounded down, before armor.",
+        "passive": "Only described: the GM applies it."
+      },
+      "AreaLabel": "Reaches",
+      "AreaPlaceholder": "Cone, Close",
+      "ResistLabel": "Resisted with",
+      "WoundsLabel": "Wounds on a failure",
+      "IgnoreArmor": "Ignores armor",
+      "FireLabel": "Fire",
+      "FireHint": "A failure sets the target Burning, and the wounds count as fire (a regenerating creature can't regrow them).",
+      "FailLabel": "On a failure",
+      "FollowLabel": "Then a second check",
+      "FollowFailLabel": "If that fails",
+      "AmountLabel": "Wounds per turn",
+      "RegenerationSummary": "Heals {amount} at the end of its turn (not fire wounds)",
+      "HalveSummary": "Physical hits do half their wounds",
+      "Area": "Reaches: {area}",
+      "Wounds": "A failure takes {n} Wounds (armor applies).",
+      "WoundsNoArmor": "A failure takes {n} Wounds (armor doesn't help).",
+      "SetsBurning": "A failure sets the target Burning.",
+      "OnFail": "On a failure: {text}",
+      "Follow": "Then a {difficulty} {resistance} check, or: {text}",
+      "Resist": "Resist ({resistance})",
+      "Resisted": "{name} resists.",
+      "Burning": "{name} is on fire.",
+      "Halved": "{ability}: {name} takes half of the physical hit ({from} → {to} Wounds).",
+      "FireWounds": "{name} has {n} fire wounds it can't regenerate.",
+      "Regenerated": "{name} regenerates {n} (Health {health}/{max}).",
+      "NoRegen": "{name} can't regenerate: its remaining wounds are from fire ({n})."
     },
     "Project": {
       "Heading": "Projects",
@@ -1133,6 +1205,58 @@
       "BreathDie": "Breath die {die}",
       "Drowning": "Drowning!",
       "OnScuba": "Breathing from {kit} ({die})"
+    },
+    "Strength": {
+      "label": "Strength Class",
+      "Hint": "How much you can lift, push and hold. Matches Size unless an ancestry, stat block or gear changes it. Melee weapons and Martial Arts: Large +1 wound, Huge +2, Massive +4, Tiny −1. Strength tasks (Might checks): each class above the task is a tier easier (up to three); one below is a tier harder; two or more below can't be done by strength alone.",
+      "MatchesSize": "Matches Size",
+      "BaseNote": "{cls} base",
+      "MeleeNote": "melee {bonus} wound",
+      "NoTask": "— Not a strength task",
+      "TargetMark": "target",
+      "TaskLabel": "Strength Class of the task",
+      "TaskHint": "Yours is {cls}. Lifting, grappling or breaking free: pick the task's class (for a grapple, the other creature's). Each class you have over it lowers the difficulty a tier, up to three; one class under raises it a tier.",
+      "Easier": "Strength Class {mine} vs {task}: 1 tier easier",
+      "EasierN": "Strength Class {mine} vs {task}: {tiers} tiers easier",
+      "Harder": "Strength Class {mine} vs {task}: 1 tier harder",
+      "Even": "Strength Class {mine} vs {task}: no change",
+      "Impossible": "{name} ({mine}) can't do a {task} task through unaided strength: it's two or more classes above them. Use a tool, or get help.",
+      "DamageNote": "{cls} strength {bonus}"
+    },
+    "Grapple": {
+      "Grab": "Grapple",
+      "GrabHint": "Target one adjacent creature. Athletics against its Evasion, a tier (+3/−3) per Strength Class of difference. You need a hand free. On a success it is Restrained; holding it costs an action each round.",
+      "VsEvasion": "vs Evasion",
+      "GrabLabel": "Grapple: {target}",
+      "GrabNote": "Athletics against the target's Evasion. You need at least one hand free. Strength Class is already counted.",
+      "NeedTarget": "Target the one creature you want to grab.",
+      "NotSelf": "You can't grapple yourself.",
+      "NotAdjacent": "{target} is not adjacent: you can only grab a creature standing next to you.",
+      "Grabbed": "{actor} grabs {target}: Restrained (can't move on their own, Evasion halved; {actor} can drag them up to {drag}). Holding on costs {actor} an action each round.",
+      "StrengthLine": "Strength Class {mine} vs {task}",
+      "Holding": "Holding {name}",
+      "HeldBy": "Held by {name}",
+      "NotHolding": "You aren't holding anyone.",
+      "NotRestrained": "{name} isn't restrained.",
+      "Throw": "Throw",
+      "ThrowHint": "Athletics vs Stressed (12), shifted by Strength Class. Success: within Close range, your direction. Failure: Very Close, their direction (Huge throw one band farther, Massive two). The hold ends either way.",
+      "ThrowLabel": "Throw {target}",
+      "ThrowNote": "Athletics vs Stressed (12). Success: you throw them within {success}, in a direction you choose. Failure: only {failure}, and they choose.",
+      "Thrown": "{actor} throws {target} within {success}, in a direction {actor} chooses. The hold ends.",
+      "ThrownShort": "{actor} throws {target} only {failure}; {target} chooses the direction. The hold ends.",
+      "Release": "Let go",
+      "Released": "{actor} lets go of {target}.",
+      "Force": "Break free",
+      "ForceHint": "Athletics against the grappler's Evasion, shifted by Strength Class.",
+      "Slip": "Slip free",
+      "SlipHint": "Acrobatics against the grappler's Evasion. Strength Class doesn't matter.",
+      "EscapeForce": "Break free from {grappler}",
+      "EscapeSlip": "Slip free from {grappler}",
+      "EscapeNote": "Against the grappler's Evasion. Takes an action.",
+      "EscapeUnknown": "Nobody known is holding you (Restrained set by hand): the GM sets the target number.",
+      "Escaped": "{actor} breaks free.",
+      "ApplyRestrain": "Apply Restrained",
+      "ApplyFree": "Remove Restrained"
     }
   }
 }

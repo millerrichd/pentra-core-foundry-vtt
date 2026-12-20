@@ -10,7 +10,6 @@
       "die": 8,
       "multiplier": 4
     },
-    "legal": true,
     "category": "sea",
     "speedClass": 2,
     "health": {
@@ -33,7 +32,8 @@
     "crew": {
       "driver": "",
       "passengers": []
-    }
+    },
+    "hardenedArmor": false
   },
   "effects": [],
   "folder": null,

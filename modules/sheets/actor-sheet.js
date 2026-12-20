@@ -1,6 +1,7 @@
 import { PENTRA } from "../config.js";
 import { formatDie, formatAttribute, karmaCostAttribute, karmaCostSkill, karmaCostTalent, reloadsUsed, projectTarget, skillBonus, formatCost } from "../rules.js";
 import * as Rolls from "../rolls.js";
+import * as Grapple from "../grapple.js";
 import { CREATION, nativeIndex } from "../creation.js";
 import { PURCHASED_TYPES } from "../documents.js";
 import { KARMA_SESSION, KARMA_ARCS } from "../apps/party.js";
@@ -14,6 +15,21 @@ const { TextEditor } = foundry.applications.ux;
 const SYSTEM = "pentra-core-foundry-vtt";
 const TEMPLATES = `systems/${SYSTEM}/templates/actor`;
 const loc = key => game.i18n.localize(key);
+
+/** Strength Class for the sheet: the class, and what moved it off Size (an ancestry, a stat block, gear). */
+function strengthContext(sys) {
+  const st = sys.strength;
+  if (!st) return null;
+  const label = loc(PENTRA.creatureSizes[st.value] ?? "PENTRA.CreatureSize.medium");
+  const notes = [];
+  if (st.base !== sys.size) notes.push(game.i18n.format("PENTRA.Strength.BaseNote", { cls: loc(PENTRA.creatureSizes[st.base]) }));
+  if (st.steps) notes.push(`${st.sources.join(", ") || loc("PENTRA.Strength.label")} ${st.steps > 0 ? "+" : ""}${st.steps}`);
+  const changed = notes.length > 0;
+  if (!changed) notes.push(loc("PENTRA.Strength.MatchesSize"));
+  const wounds = PENTRA.strengthWounds[st.value] ?? 0;
+  if (wounds) notes.push(game.i18n.format("PENTRA.Strength.MeleeNote", { bonus: `${wounds > 0 ? "+" : ""}${wounds}` }));
+  return { label, changed, detail: notes.join(" · ") };
+}
 
 /**
  * Downtime dropdowns (`select[data-remember]`) keep their last choice per character, in this browser, so a re-render
@@ -45,6 +61,7 @@ class PentraActorSheetBase extends HandlebarsApplicationMixin(ActorSheetV2) {
     actions: {
       roll: PentraActorSheetBase.#onRoll,
       attack: PentraActorSheetBase.#onAttack,
+      grapple: PentraActorSheetBase.#onGrapple,
       itemCreate: PentraActorSheetBase.#onItemCreate,
       itemEdit: PentraActorSheetBase.#onItemEdit,
       itemDelete: PentraActorSheetBase.#onItemDelete,
@@ -82,7 +99,10 @@ class PentraActorSheetBase extends HandlebarsApplicationMixin(ActorSheetV2) {
       isCharacter: actor.type === "character",
       rankOptions: rankOptions(),
       dice: { usage: { 0: loc("PENTRA.Depleted"), ...dieOptions(PENTRA.usageDice) } },
-      sizeOptions: Object.fromEntries(Object.entries(PENTRA.creatureSizes).map(([k, v]) => [k, v]))
+      sizeOptions: Object.fromEntries(Object.entries(PENTRA.creatureSizes).map(([k, v]) => [k, v])),
+      strengthOptions: { "": "PENTRA.Strength.MatchesSize", ...PENTRA.creatureSizes },
+      strength: strengthContext(sys),
+      grapple: Grapple.grappleContext(actor)
     });
 
     context.attributes = Object.entries(sys.attributes).map(([key, a]) => ({
@@ -116,6 +136,13 @@ class PentraActorSheetBase extends HandlebarsApplicationMixin(ActorSheetV2) {
       label: `${unarmed.wounds} ${woundWord} (${game.i18n.localize(PENTRA.increments[unarmed.increment])})`
     };
     if (actor.type === "character") context.vehicles = this._prepareVehicles();
+    return context;
+  }
+
+  /** Each tab part gets its own tab state (character and NPC sheets). @override */
+  async _preparePartContext(partId, context, options) {
+    context = await super._preparePartContext(partId, context, options);
+    if (context.tabs?.[partId]) context.tab = context.tabs[partId];
     return context;
   }
 
@@ -155,7 +182,7 @@ class PentraActorSheetBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   }
 
   _prepareItems() {
-    const groups = { ancestry: [], hindrance: [], talent: [], armor: [], weapon: [], fieldkit: [], disease: [] };
+    const groups = { ancestry: [], hindrance: [], talent: [], armor: [], weapon: [], fieldkit: [], disease: [], ability: [] };
     const items = [...this.actor.items].sort((a, b) => (a.sort || 0) - (b.sort || 0));
     for (const item of items) {
       const entry = { item, id: item.id, name: item.name, img: item.img, system: item.system };
@@ -180,6 +207,11 @@ class PentraActorSheetBase extends HandlebarsApplicationMixin(ActorSheetV2) {
         case "talent":
         case "disease":
           entry.summary = item.system.summary;
+          break;
+        case "ability":
+          entry.summary = item.system.summary;
+          entry.kindLabel = loc(PENTRA.abilityKinds[item.system.kind]);
+          entry.tooltip = String(item.system.description ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
           break;
       }
       groups[item.type]?.push(entry);
@@ -220,6 +252,17 @@ class PentraActorSheetBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   static async #onRoll(event, target) {
     const { type, key } = target.dataset;
     return Rolls.rollCheck(this.actor, { type, key: type === "language" ? Number(key) : key, skipDialog: event.shiftKey });
+  }
+
+  /** Grapple buttons: grab, throw, release, escape (Athletics or Acrobatics). */
+  static async #onGrapple(event, target) {
+    const skipDialog = event.shiftKey;
+    switch (target.dataset.mode) {
+      case "grab": return Grapple.grab(this.actor, { skipDialog });
+      case "throw": return Grapple.throwHeld(this.actor, { skipDialog });
+      case "release": return Grapple.release(this.actor);
+      case "escape": return Grapple.escape(this.actor, target.dataset.skill || "athletics", { skipDialog });
+    }
   }
 
   static async #onAttack(event, target) {
@@ -379,6 +422,7 @@ export class PentraCharacterSheet extends PentraActorSheetBase {
       blaze: PentraCharacterSheet.#onBlaze,
       rest: PentraCharacterSheet.#onRest,
       restockAmmo: PentraCharacterSheet.#onRestockAmmo,
+      center: PentraCharacterSheet.#onCenter,
       resetRoundsFired: PentraCharacterSheet.#onResetRoundsFired,
       reward: PentraCharacterSheet.#onReward,
       earnKarma: PentraCharacterSheet.#onEarnKarma,
@@ -478,7 +522,9 @@ export class PentraCharacterSheet extends PentraActorSheetBase {
     context.projectDice = { 0: "—", 4: "d4", 6: "d6", 8: "d8", 10: "d10", 12: "d12" };
     context.projectMultipliers = Object.fromEntries([1, 2, 3, 4, 5, 6].map(m => [m, `x${m}`]));
     context.sizeLabel = loc(PENTRA.creatureSizes[sys.size] ?? "PENTRA.CreatureSize.medium");
-    context.showDrain = game.settings.get(SYSTEM, "showDrainDie");
+    // Power and the Drain Die are core rules since v0.12. A setting can hide them for a creature that has none.
+    context.showDrain = !sys.noPowers;
+    context.drainFull = (sys.drainDie?.value ?? 0) >= (sys.drainDie?.max ?? 0);
     context.nextTalentCost = karmaCostTalent(sys.talentCount);
     this._prepareCreation(context);
     context.lifestyles = Object.fromEntries(Object.entries(PENTRA.lifestyles).map(([k, v]) => [k, `${loc(v.label)} (${formatDie(v.die)})`]));
@@ -585,13 +631,6 @@ export class PentraCharacterSheet extends PentraActorSheetBase {
     return parts.length > 1 ? parts.join(" ") : null;
   }
 
-  /** @override */
-  async _preparePartContext(partId, context, options) {
-    context = await super._preparePartContext(partId, context, options);
-    if (context.tabs?.[partId]) context.tab = context.tabs[partId];
-    return context;
-  }
-
   static #onImproveRank(event, target) {
     return this.actor.improveRank(target.dataset.group, target.dataset.key);
   }
@@ -691,6 +730,11 @@ export class PentraCharacterSheet extends PentraActorSheetBase {
 
   static #onRestockAmmo() {
     return Rolls.restockAmmo(this.actor);
+  }
+
+  /** Centering: recover one size of the Drain Die (10-minute short downtime). */
+  static #onCenter() {
+    return Rolls.center(this.actor);
   }
 
   /** Clear the rounds-fired count without a Reloading Kit check (e.g. ammo restocked some other way). */
@@ -811,18 +855,66 @@ export class PentraCharacterSheet extends PentraActorSheetBase {
 export class PentraNPCSheet extends PentraActorSheetBase {
   static DEFAULT_OPTIONS = {
     classes: ["npc"],
-    position: { width: 600, height: 700 }
+    position: { width: 600, height: 700 },
+    actions: {
+      center: PentraNPCSheet.#onCenter,
+      npcRest: PentraNPCSheet.#onRest,
+      useAbility: PentraNPCSheet.#onUseAbility
+    }
   };
 
+  /**
+   * Stats and Powers (Power and the Drain Die are core rules). A setting module that has spells swaps the powers
+   * part for its own casting tab; it can include the drain panel with {{> "systems/pentra-core-foundry-vtt/templates/actor/npc-drain.hbs"}}.
+   */
   static PARTS = {
-    body: { template: `${TEMPLATES}/npc-sheet.hbs`, scrollable: [".npc-body"] }
+    header: { template: `${TEMPLATES}/npc-header.hbs` },
+    tabs: { template: "templates/generic/tab-navigation.hbs" },
+    stats: { template: `${TEMPLATES}/npc-sheet.hbs`, scrollable: [""] },
+    powers: { template: `${TEMPLATES}/npc-powers.hbs`, scrollable: [""] }
+  };
+
+  static TABS = {
+    primary: {
+      tabs: [
+        { id: "stats", icon: "fa-solid fa-dice-d12" },
+        { id: "powers", icon: "fa-solid fa-hand-sparkles" }
+      ],
+      initial: "stats",
+      labelPrefix: "PENTRA.Tab"
+    }
   };
 
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    const sys = this.actor.system;
     context.initDice = dieOptions([4, 6, 8, 10, 12]);
-    context.enrichedNotes = await TextEditor.implementation.enrichHTML(this.actor.system.notes, { relativeTo: this.actor, secrets: this.actor.isOwner });
+    context.enrichedNotes = await TextEditor.implementation.enrichHTML(sys.notes, { relativeTo: this.actor, secrets: this.actor.isOwner });
+    const drain = sys.drainDie ?? { value: 0, max: 0 };
+    context.npcPower = {
+      attribute: sys.attributes.power?.formatted ?? "—",
+      bonus: sys.attributes.power?.bonus ?? 0,
+      drainValues: dieOptions(PENTRA.usageDice.filter(d => d <= drain.max), { zero: true }),
+      drainMaxes: dieOptions(PENTRA.usageDice.filter(d => d >= 4)),
+      drainFull: drain.value >= drain.max
+    };
     return context;
+  }
+
+  /** Centering: 10 minutes of meditation recovers one size of the Drain Die. */
+  static #onCenter() {
+    return Rolls.center(this.actor);
+  }
+
+  /** A creature's special attack (breath, gaze …): the card asks the targets to resist. */
+  static #onUseAbility(event, target) {
+    const item = this._getItem(target);
+    if (item) return Rolls.useAbility(this.actor, item);
+  }
+
+  /** A night's sleep recovers all lost Drain. */
+  static #onRest() {
+    return Rolls.restoreDrain(this.actor);
   }
 }

@@ -18,6 +18,12 @@
       <button type="button" data-action="restockAmmo"><i class="fa-solid fa-box"></i> {{localize "PENTRA.Downtime.Restock"}}</button>
       <span class="hint">{{localize "PENTRA.Downtime.RestockHint"}} ({{localize "PENTRA.Combat.RoundsFired"}}: {{system.roundsFired}}, {{localize "PENTRA.Combat.ReloadsUsed"}}: {{reloadsUsed}}) {{#unless kits.reloading}}<span class="warning">{{localize "PENTRA.Downtime.NoReloadingKit"}}</span>{{/unless}}</span>
     </div>
+    {{#if showDrain}}
+    <div class="activity">
+      <button type="button" data-action="center" {{#if drainFull}}disabled{{/if}}><i class="fa-solid fa-spa"></i> {{localize "PENTRA.Downtime.Center"}}</button>
+      <span class="hint">{{localize "PENTRA.Downtime.CenterHint"}} ({{localize "PENTRA.Trait.drainDie"}} {{pentraDie system.drainDie.value}} / {{pentraDie system.drainDie.max}})</span>
+    </div>
+    {{/if}}
   </section>
 
   {{! Camp downtime }}

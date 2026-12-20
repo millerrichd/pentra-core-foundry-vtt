@@ -23,7 +23,8 @@
     "layerable": true,
     "heavy": false,
     "durability": null,
-    "equipped": false
+    "equipped": false,
+    "hardened": false
   },
   "effects": [],
   "folder": "m5GXvxr9YYAJeMvU",

@@ -51,8 +51,8 @@ export class PentraItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         multipliers: Object.fromEntries([1, 2, 3, 4, 5, 6].map(m => [m, `x${m}`])),
         sizes: labelMap(PENTRA.sizes),
         creatureSizes: PENTRA.creatureSizes,
+        strengthClasses: { "": "PENTRA.Strength.MatchesSize", ...PENTRA.creatureSizes },
         diseaseTraits: { "": "PENTRA.None", ...Object.fromEntries(PentraDiseaseModel.TRAITS
-          .filter(k => k !== "drainDie" || game.settings.get(SYSTEM, "showDrainDie") || item.system.trait === k)
           .map(k => [k, PENTRA.traits[k].label])) },
         diseaseEffects: { checks: "PENTRA.Disease.Effect.checks", attribute: "PENTRA.Disease.Effect.attribute", trait: "PENTRA.Disease.Effect.trait" },
         attributes: { "": "PENTRA.None", ...PENTRA.attributes },
@@ -64,6 +64,11 @@ export class PentraItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         vehicleCategories: PENTRA.vehicleCategories,
         vehicleMods: Object.fromEntries(Object.keys(VEHICLE_MODS).map(k => [k, `PENTRA.VehicleMod.Effects.${k}`])),
         attackSkills: Object.fromEntries(PENTRA.attackSkills.map(k => [k, PENTRA.skills[k].label])),
+        poisons: PENTRA.poisons,
+        abilityKinds: PENTRA.abilityKinds,
+        resistances: PENTRA.resistances,
+        followResistances: { "": "PENTRA.None", ...PENTRA.resistances },
+        resistDifficulties: Object.fromEntries(PENTRA.resistanceDifficulties.map(k => [k, PENTRA.difficulties[k].label])),
         kitTypes: Object.fromEntries(PentraFieldKitModel.KIT_TYPES.map(k => [k, `PENTRA.KitType.${k}`])),
         hands: { 0: "PENTRA.Hands.mounted", 1: "PENTRA.Hands.one", 2: "PENTRA.Hands.two" },
         weaponSlots: { primary: "PENTRA.Weapon.Slot.primary", backup: "PENTRA.Weapon.Slot.backup", stowed: "PENTRA.Weapon.Slot.stowed" }
