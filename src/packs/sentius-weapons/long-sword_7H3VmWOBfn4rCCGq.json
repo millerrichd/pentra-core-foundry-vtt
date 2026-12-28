@@ -1,0 +1,39 @@
+{
+  "_id": "7H3VmWOBfn4rCCGq",
+  "_key": "!items!7H3VmWOBfn4rCCGq",
+  "name": "Long Sword",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A long sword that has only one real purpose: to slash people.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "every",
+    "range": "melee",
+    "hands": 1,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 8,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "swing"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

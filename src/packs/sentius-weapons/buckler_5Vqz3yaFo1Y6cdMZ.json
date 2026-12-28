@@ -1,0 +1,46 @@
+{
+  "_id": "5Vqz3yaFo1Y6cdMZ",
+  "_key": "!items!5Vqz3yaFo1Y6cdMZ",
+  "name": "Buckler",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>This small shield.</p><p>+1 AR (arms) while you declare you're blocking: use the shield toggle on the weapon row. It can also be used to bash with.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 0,
+    "increment": "odd",
+    "range": "melee",
+    "hands": 1,
+    "size": "small",
+    "legal": true,
+    "cost": {
+      "die": 4,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "swing"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "shield": {
+        "ar": 1,
+        "coverage": "A"
+      }
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

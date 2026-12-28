@@ -1,0 +1,57 @@
+{
+  "_id": "l1YpKrHUafNZDKOq",
+  "_key": "!actors!l1YpKrHUafNZDKOq",
+  "name": "Rowboat",
+  "type": "vehicle",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_water_orange@512.webp",
+  "system": {
+    "description": "<p>A small rowboat with a pair of oars to drive it through the water. Seats 4 comfortably.</p>",
+    "cost": {
+      "die": 6,
+      "multiplier": 2
+    },
+    "legal": true,
+    "category": "sea",
+    "speedClass": 1,
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 6
+    },
+    "ar": 1,
+    "heavyArmor": false,
+    "durability": {
+      "value": 8,
+      "max": 8
+    },
+    "handling": 0,
+    "mounts": 0,
+    "mountNotes": "",
+    "owner": "",
+    "crew": {
+      "driver": "",
+      "passengers": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "items": [],
+  "prototypeToken": {
+    "name": "Rowboat",
+    "actorLink": true,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_water_orange@512.webp"
+    },
+    "disposition": 0
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "_id": "hpWb69hk7bzERzxo",
+  "name": "Horse/Zebra",
+  "type": "npc",
+  "img": "icons/creatures/mammals/deer-movement-leap-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 1
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>Horses are used as mounts and beasts of burden throughout history. Wild ones tend to buck and attempt to bash people trying to tame them with their hooves.</p><p><strong>Talents:</strong></p><ul><li><strong>Faster movement:</strong> Can move Far/Very Far during combat, instead of Close/Far.</li></ul><p><strong>Attacks:</strong> Martial Arts 1; 1 Wound (odd) [hooves]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 11
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1300000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Horse/Zebra",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/deer-movement-leap-green.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!hpWb69hk7bzERzxo"
+}

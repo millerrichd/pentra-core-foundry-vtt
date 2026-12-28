@@ -1,0 +1,125 @@
+{
+  "_id": "uHHeMfMNAaFsqeXh",
+  "name": "Turtle",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/turtle-shell-glowing-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 4,
+      "awareness": 2,
+      "martial_arts": 1
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>Sea turtles born on land but that spend most of their lives in the sea.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Reduced movement on land:</strong> They can only move Very Close/Close on land.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Armor:</strong> AR 2 (T): a shell.</li><li><strong>Aquatic:</strong> Can swim Close/Far without a swimming check.</li></ul><p><strong>Attacks:</strong> Martial Arts 1; 1 Wound (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "8rUi3EoJIhY4c2FH",
+      "name": "Shell",
+      "type": "armor",
+      "img": "icons/commodities/leather/scales-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!uHHeMfMNAaFsqeXh.8rUi3EoJIhY4c2FH",
+      "system": {
+        "description": "<p>Natural armor.</p>",
+        "legal": true,
+        "ar": 2,
+        "coverage": {
+          "torso": true,
+          "arms": false,
+          "legs": false,
+          "head": false
+        },
+        "evasion": 0,
+        "size": "normal",
+        "cost": {
+          "die": 0,
+          "multiplier": 1
+        },
+        "layerable": true,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 2200000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Turtle",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/turtle-shell-glowing-green.webp"
+    }
+  },
+  "_key": "!actors!uHHeMfMNAaFsqeXh"
+}

@@ -19,7 +19,8 @@ PENTRA.difficulties = {
   nearImpossible: { label: "PENTRA.Difficulty.nearImpossible", tn: 30 }
 };
 /** Resistances can only be Routine or Stressed: nothing but advantage can be added to a resistance check. */
-PENTRA.resistanceDifficulties = ["routine", "stressed"];
+/** Resistances (core v0.15): Challenging and Advanced can be chosen, but only advantage can reach them (max 12 + d6). */
+PENTRA.resistanceDifficulties = ["routine", "stressed", "challenging", "advanced"];
 
 /** Assistance: each helper (1 Edge) adds their skill rank, to a combined maximum of +6. */
 PENTRA.maxAssistance = 6;

@@ -12,7 +12,7 @@
     "skill": "heavy_weapons",
     "wounds": 3,
     "increment": "odd",
-    "range": "veryClose",
+    "range": "close",
     "hands": 0,
     "size": "large",
     "legal": false,
@@ -22,7 +22,10 @@
     },
     "slot": "stowed",
     "underwater": "reduced",
-    "breaching": false
+    "breaching": false,
+    "splash": false,
+    "guided": false,
+    "chaseRange": "veryClose"
   },
   "effects": [],
   "folder": "FlI0nj7g6sqU6jHg",

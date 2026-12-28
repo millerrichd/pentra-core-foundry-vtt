@@ -1,0 +1,39 @@
+{
+  "_id": "FLYmniG9kzZbE8xO",
+  "_key": "!items!FLYmniG9kzZbE8xO",
+  "name": "Bow, Short",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_range_weapons_orange@512.webp",
+  "system": {
+    "description": "<p>This bow is designed for two-handed use. It's silent compared to guns.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "ranged",
+    "skill": "shooting",
+    "wounds": 1,
+    "increment": "odd",
+    "range": "far",
+    "hands": 2,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 4,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": "K4tPzrmWZRJ6ZlCr",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

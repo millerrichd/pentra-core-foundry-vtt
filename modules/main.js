@@ -7,7 +7,7 @@ import * as rules from "./rules.js";
 import * as Rolls from "./rolls.js";
 import * as Grapple from "./grapple.js";
 import {
-  PentraActor, PentraItem, PentraCombat, PentraCombatant, PentraTokenDocument, onUpdateCombat, onDeleteCombat, onRenderCombatTracker
+  PentraActor, PentraItem, PentraCombat, PentraCombatant, PentraTokenDocument, onUpdateCombat, onDeleteCombat, onRenderCombatTracker, onRenderAncestrySheet
 } from "./documents.js";
 import { PentraCharacterSheet, PentraNPCSheet } from "./sheets/actor-sheet.js";
 import { PentraItemSheet } from "./sheets/item-sheet.js";
@@ -23,16 +23,20 @@ import { PentraChaseApp, registerChaseSetting } from "./apps/chase-app.js";
 import { PentraClocksApp, registerClockSetting } from "./apps/clocks.js";
 import * as Underwater from "./underwater.js";
 import { onRenderCombatTrackerUnderwater } from "./underwater.js";
+import * as Settings from "./settings/index.js";
 
 const SYSTEM = "pentra-core-foundry-vtt";
 
 Hooks.once("init", () => {
   console.log("Pentra | Initializing the Five-Dice Engine");
+  // The world's setting (Edgeliner, Emberborn, Sentius, a module's, or none) changes the shared config first.
+  Settings.configure();
 
   CONFIG.PENTRA = PENTRA;
   // Partials the setting modules reuse in their own tabs.
   foundry.applications.handlebars.loadTemplates(["systems/pentra-core-foundry-vtt/templates/actor/npc-drain.hbs"]);
-  game.pentra = { config: PENTRA, rules, rolls: Rolls, vehicles: Vehicles, party: () => PentraPartyApp.open(), counters: () => PentraCountersApp.open(), chase: () => PentraChaseApp.open(), clocks: () => PentraClocksApp.open(), underwater: Underwater };
+  game.pentra = { config: PENTRA, rules, rolls: Rolls, vehicles: Vehicles, party: () => PentraPartyApp.open(), counters: () => PentraCountersApp.open(), chase: () => PentraChaseApp.open(), clocks: () => PentraClocksApp.open(), underwater: Underwater,
+    settings: Settings.registry, setting: Settings.registry.active };
 
   // Documents
   CONFIG.Actor.documentClass = PentraActor;
@@ -58,7 +62,9 @@ Hooks.once("init", () => {
     vehicle: models.PentraVehicleModel,
     vehiclemod: models.PentraVehicleModModel,
     disease: models.PentraDiseaseModel,
-    ability: models.PentraAbilityModel
+    ability: models.PentraAbilityModel,
+    // Settings' item types (cyberware, cyberdecks …), so their compendiums open in any world.
+    ...Settings.ITEM_MODELS
   });
 
   CONFIG.Actor.trackableAttributes = {
@@ -89,7 +95,11 @@ Hooks.once("init", () => {
   registerSettings();
   registerHandlebarsHelpers();
   registerRulers();
+  // The active setting's documents, sheets and hooks replace or add to the core's.
+  Settings.init();
 });
+
+Hooks.on("renderItemSheetV2", onRenderAncestrySheet);
 
 Hooks.once("i18nInit", () => {
   // Pre-localize status effect names so token HUD tooltips read nicely.
@@ -105,6 +115,7 @@ Hooks.once("ready", async () => {
     await Vehicles.migrateVehicleItems();
     await game.settings.set(SYSTEM, "vehiclesMigrated", true);
   }
+  Settings.ready();
 });
 
 /** Everyone a vehicle is linked to: its owner and crew. */

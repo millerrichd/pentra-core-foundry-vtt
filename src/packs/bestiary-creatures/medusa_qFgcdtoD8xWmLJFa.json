@@ -1,0 +1,208 @@
+{
+  "_id": "qFgcdtoD8xWmLJFa",
+  "name": "Medusa",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 2
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 1
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 1
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 3,
+      "martial_arts": 2,
+      "melee_weapons": 3
+    },
+    "languages": [
+      {
+        "name": "One of Choice",
+        "value": 4,
+        "native": false,
+        "free": false
+      }
+    ],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>Intelligent humanoids with snakes for hair possess the ability, if you look directly into their eyes, to turn you to stone, but not your possessions.</p><p><strong>Talents:</strong></p><ul><li><strong>Stone Sight:</strong> The Medusa turns a person to stone who looks directly into her eyes. This is resisted with a Routine Reflex check to avoid looking; on a failure, you must make a Stressed Fortitude check, or your flesh turns to stone at the end of your next turn. You get one additional Stressed Fortitude check to resist, or you have been petrified.</li></ul><p><strong>Attacks:</strong> Martial Arts 2; 1 Wound (even) [punch/snake hair bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 13
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "UMOAnRDkUGQmN4EO",
+      "name": "Leather Armor",
+      "type": "armor",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_medieval_armor_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!qFgcdtoD8xWmLJFa.UMOAnRDkUGQmN4EO",
+      "system": {
+        "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
+        "legal": true,
+        "ar": 2,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": false
+        },
+        "evasion": -1,
+        "size": "normal",
+        "cost": {
+          "die": 6,
+          "multiplier": 1
+        },
+        "layerable": false,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "hANRGwHa3hpf9mri",
+      "name": "Short Sword",
+      "type": "weapon",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!qFgcdtoD8xWmLJFa.hANRGwHa3hpf9mri",
+      "system": {
+        "description": "<p>A sword whose blade is about forearm length; often rusted or rotted.</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "melee_weapons",
+        "wounds": 1,
+        "increment": "even",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 0,
+        "reloadActions": 0,
+        "underwater": "swing",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    },
+    {
+      "_id": "dQOPgdIKDncVBkMU",
+      "name": "Stone Sight",
+      "type": "ability",
+      "img": "icons/creatures/eyes/lizard-single-slit-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 300000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!qFgcdtoD8xWmLJFa.dQOPgdIKDncVBkMU",
+      "system": {
+        "description": "<p>Anyone who looks directly into her eyes makes a Routine Reflex check to look away. On a failure: a Stressed Fortitude check, or their flesh turns to stone at the end of their next turn. They get one more Stressed Fortitude check to resist, or they have been petrified.</p>",
+        "kind": "resist",
+        "area": "Anyone who meets her gaze",
+        "resistance": "reflex",
+        "difficulty": "routine",
+        "wounds": 0,
+        "ignoreArmor": false,
+        "fire": false,
+        "failText": "looks directly into her eyes.",
+        "followResistance": "fortitude",
+        "followDifficulty": "stressed",
+        "followText": "their flesh starts turning to stone. At the end of their next turn they get one more Stressed Fortitude check, or they are petrified.",
+        "amount": 0
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Medusa",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp"
+    }
+  },
+  "_key": "!actors!qFgcdtoD8xWmLJFa"
+}

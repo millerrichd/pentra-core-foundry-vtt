@@ -1,0 +1,39 @@
+{
+  "_id": "kbWaHt2rwha6ZZ72",
+  "_key": "!items!kbWaHt2rwha6ZZ72",
+  "name": "Great Axe",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>An oversized axe that must be used two-handed.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 2,
+    "increment": "every",
+    "range": "melee",
+    "hands": 2,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 8,
+      "multiplier": 2
+    },
+    "slot": "stowed",
+    "underwater": "swing"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

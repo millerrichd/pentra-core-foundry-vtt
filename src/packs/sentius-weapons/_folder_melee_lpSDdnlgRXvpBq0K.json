@@ -1,0 +1,17 @@
+{
+  "_id": "lpSDdnlgRXvpBq0K",
+  "_key": "!folders!lpSDdnlgRXvpBq0K",
+  "name": "Melee",
+  "type": "Item",
+  "folder": null,
+  "description": "",
+  "sorting": "a",
+  "sort": 100000,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

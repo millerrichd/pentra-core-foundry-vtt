@@ -1,0 +1,86 @@
+{
+  "_id": "YFhZUYGEzas8ej7t",
+  "name": "Hawkbear",
+  "type": "npc",
+  "img": "icons/creatures/abilities/bear-roar-bite-brown-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 3
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 2
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 4,
+      "sneaking": 4
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>These creatures are a hybrid of a bird of prey and a bear. They are more dangerous than either of the original natural animals.</p><p><strong>Attacks:</strong> Martial Arts 4; 2 Wounds (odd) [bite/claw]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 15,
+      "max": 15
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Hawkbear",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/bear-roar-bite-brown-green.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!YFhZUYGEzas8ej7t"
+}

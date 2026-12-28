@@ -1,0 +1,84 @@
+{
+  "_id": "LvbEYFIXdMXx1mVk",
+  "name": "Alligator/Crocodile",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/lizard-iguana-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 2,
+      "martial_arts": 2,
+      "sneaking": 3
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>These are your average water-dwelling creatures with large snapping jaws. Larger ones live in more remote areas.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Reduced movement on land:</strong> They can only move Very Close/Close on land.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Aquatic:</strong> Can swim Close/Far without a swimming check.</li><li><strong>Rollover:</strong> They can grapple with their jaws, then roll over in the water. This causes 1 Wound (odd) for each successful grapple.</li></ul><p><strong>Attacks:</strong> Martial Arts 2; 1 Wound (even) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Alligator/Crocodile",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/lizard-iguana-green.webp"
+    }
+  },
+  "_key": "!actors!LvbEYFIXdMXx1mVk"
+}

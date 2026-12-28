@@ -1,0 +1,36 @@
+{
+  "_id": "wzhrq7kx3nM0EVqc",
+  "_key": "!items!wzhrq7kx3nM0EVqc",
+  "name": "Exoskeleton",
+  "type": "cyberware",
+  "img": "systems/pentra-core-foundry-vtt/assets/edgeliner/noun_cybernetic_orange@512.webp",
+  "system": {
+    "description": "<p>An exoskeleton is grafted to the body. Grants increased Strength Class by one level.</p>",
+    "cost": {
+      "die": 10,
+      "multiplier": 1
+    },
+    "legal": true,
+    "strain": 2,
+    "effect": "strength",
+    "attribute": "",
+    "resistance": "",
+    "location": "arms",
+    "skill": "",
+    "slotted": false,
+    "usage": null,
+    "disabled": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1350000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.4"
+  }
+}

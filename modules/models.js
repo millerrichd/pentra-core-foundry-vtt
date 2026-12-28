@@ -1,5 +1,5 @@
 import { PENTRA } from "./config.js";
-import { attributeStep, formatAttribute, stepDie, formatCost, strengthClass, stepSizeClass, WEAPON_SLOTS, VEHICLE_MODS, vehicleModStats, UNDERWATER_MODES } from "./rules.js";
+import { attributeStep, formatAttribute, stepDie, formatCost, strengthClass, stepSizeClass, WEAPON_SLOTS, VEHICLE_MODS, vehicleModStats, UNDERWATER_MODES, CHASE_WEAPON_BANDS } from "./rules.js";
 
 const { fields } = foundry.data;
 
@@ -345,12 +345,18 @@ export class PentraWeaponModel extends PentraItemBase {
       wounds: int(1, { min: 0 }),
       increment: new fields.StringField({ required: true, initial: "odd", choices: Object.keys(PENTRA.increments) }),
       range: new fields.StringField({ required: true, initial: "melee", choices: Object.keys(PENTRA.rangeBands) }),
+      /** Vehicle weapons: reach on the chase range band chart; blank uses the range above. */
+      chaseRange: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...CHASE_WEAPON_BANDS] }),
       hands: int(1, { min: 0, max: 2 }),
       heavy: new fields.BooleanField({ initial: false }),
       /** Breaching: gets through hardened armor (no extra damage). */
       breaching: new fields.BooleanField({ initial: false }),
       /** Burning (e.g. a flamethrower): a hit sets the target on fire. */
       burning: new fields.BooleanField({ initial: false }),
+      /** Guided (missiles, core v0.15): an action spent locking on gives the attack advantage; unlocked, it fires as a rocket. */
+      guided: new fields.BooleanField({ initial: false }),
+      /** Splash (bombs, rockets, missiles, core v0.15): a hit deals full damage to the target and half to everyone within Close. */
+      splash: new fields.BooleanField({ initial: false }),
       /** Poison: a hit makes the target resist (Routine Fortitude) or take 1–3 Wounds and become Poisoned. */
       poison: int(0, { min: 0, max: 3 }),
       reloadActions: int(0, { min: 0 }),

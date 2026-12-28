@@ -1,0 +1,86 @@
+{
+  "_id": "DCzFKLq5X2VDla4b",
+  "name": "Dire Wolf",
+  "type": "npc",
+  "img": "icons/creatures/mammals/wolf-shadow-black.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 3
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 4,
+      "awareness": 2,
+      "martial_arts": 5,
+      "sneaking": 3
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>These are dark forest-dwelling wolves that are larger and more powerful than standard wolves.</p><p><strong>Attacks:</strong> Martial Arts 5; 2 Wounds (even) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 8,
+      "max": 8
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 8
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Dire Wolf",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/wolf-shadow-black.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!DCzFKLq5X2VDla4b"
+}

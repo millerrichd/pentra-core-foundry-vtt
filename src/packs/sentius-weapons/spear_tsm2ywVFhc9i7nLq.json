@@ -1,0 +1,39 @@
+{
+  "_id": "tsm2ywVFhc9i7nLq",
+  "_key": "!items!tsm2ywVFhc9i7nLq",
+  "name": "Spear",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A stick with a point at the end, usually made of metal, but could be made of straight wood.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "every",
+    "range": "melee",
+    "hands": 2,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 1700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

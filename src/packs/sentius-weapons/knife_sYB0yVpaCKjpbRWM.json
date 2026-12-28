@@ -1,0 +1,39 @@
+{
+  "_id": "sYB0yVpaCKjpbRWM",
+  "_key": "!items!sYB0yVpaCKjpbRWM",
+  "name": "Knife",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A simple knife, a hand's width long, that you can use to stab and slice people.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "odd",
+    "range": "melee",
+    "hands": 1,
+    "size": "small",
+    "legal": true,
+    "cost": {
+      "die": 4,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

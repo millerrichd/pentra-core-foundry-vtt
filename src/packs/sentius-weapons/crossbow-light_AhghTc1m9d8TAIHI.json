@@ -1,0 +1,39 @@
+{
+  "_id": "AhghTc1m9d8TAIHI",
+  "_key": "!items!AhghTc1m9d8TAIHI",
+  "name": "Crossbow, Light",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_range_weapons_orange@512.webp",
+  "system": {
+    "description": "<p>This crossbow is designed for two-handed use. It's silent compared to guns. It packs a decent punch. 1 Extra Action to reload.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 1,
+    "category": "ranged",
+    "skill": "shooting",
+    "wounds": 2,
+    "increment": "odd",
+    "range": "close",
+    "hands": 2,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 4,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": "K4tPzrmWZRJ6ZlCr",
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

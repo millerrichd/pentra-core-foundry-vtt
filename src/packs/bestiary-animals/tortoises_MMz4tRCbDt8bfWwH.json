@@ -1,0 +1,125 @@
+{
+  "_id": "MMz4tRCbDt8bfWwH",
+  "name": "Tortoises",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/turtle-shell-glowing-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 1
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>Tortoises are large, slow-moving turtles that are typically found in the desert. They have thick armored shells.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Reduced movement on land:</strong> They can only move Very Close/Close on land.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Armor:</strong> AR 3 (T): a thick shell.</li></ul><p><strong>Attacks:</strong> Martial Arts 1; 1 Wound (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "3xCziMGtg980lBUC",
+      "name": "Shell",
+      "type": "armor",
+      "img": "icons/commodities/leather/scales-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!MMz4tRCbDt8bfWwH.3xCziMGtg980lBUC",
+      "system": {
+        "description": "<p>Natural armor.</p>",
+        "legal": true,
+        "ar": 3,
+        "coverage": {
+          "torso": true,
+          "arms": false,
+          "legs": false,
+          "head": false
+        },
+        "evasion": 0,
+        "size": "normal",
+        "cost": {
+          "die": 0,
+          "multiplier": 1
+        },
+        "layerable": true,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 2100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Tortoises",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/turtle-shell-glowing-green.webp"
+    }
+  },
+  "_key": "!actors!MMz4tRCbDt8bfWwH"
+}

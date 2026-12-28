@@ -1,0 +1,62 @@
+{
+  "_id": "tTVv8gOamJjp1y8a",
+  "_key": "!actors!tTVv8gOamJjp1y8a",
+  "name": "Cart",
+  "type": "vehicle",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_ground_orange@512.webp",
+  "system": {
+    "description": "<p>A two-wheeled wagon pulled by a team of oxen or horses. Seats 2 comfortably in the back, with 1 driver.</p>",
+    "cost": {
+      "die": 6,
+      "multiplier": 2
+    },
+    "legal": true,
+    "category": "land",
+    "speedClass": 1,
+    "health": {
+      "value": 4,
+      "max": 4
+    },
+    "evasion": {
+      "base": 5
+    },
+    "ar": 1,
+    "heavyArmor": false,
+    "durability": {
+      "value": 6,
+      "max": 6
+    },
+    "handling": 0,
+    "mounts": 0,
+    "mountNotes": "",
+    "owner": "",
+    "crew": {
+      "driver": "",
+      "passengers": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  },
+  "items": [],
+  "prototypeToken": {
+    "name": "Cart",
+    "actorLink": true,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_ground_orange@512.webp"
+    },
+    "disposition": 0
+  }
+}

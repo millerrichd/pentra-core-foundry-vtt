@@ -1,0 +1,169 @@
+{
+  "_id": "IELYDhIeosU60zGH",
+  "name": "Wyvern",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/dragon-winged-blue.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "acrobatics": 3,
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 3
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>These are lesser dragons who have a poison tail. Their arms are also their wings.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Single-minded Focus:</strong> Once the wyvern latches onto an idea, usually a meal, it does not let go of that idea.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Thick Hide:</strong> AR 2 (ALTH).</li><li><strong>Flight:</strong> The wyvern can fly up to Close/Far range.</li><li><strong>Poison tail:</strong> On a successful tail stab, injects poison into the target. The target makes a Routine Fortitude resistance check or takes 3 Wounds, and each additional round makes an additional Routine Fortitude resistance check or takes 1 Wound until resisted.</li></ul><p><strong>Attacks:</strong> Martial Arts 3; 1 Wound (even) [bite/claws/tail]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 10,
+      "max": 10
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 8
+    }
+  },
+  "items": [
+    {
+      "_id": "zpvW3nFfmnDEl3i6",
+      "name": "Thick Hide",
+      "type": "armor",
+      "img": "icons/commodities/leather/scales-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!IELYDhIeosU60zGH.zpvW3nFfmnDEl3i6",
+      "system": {
+        "description": "<p>Natural armor.</p>",
+        "legal": true,
+        "ar": 2,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": true
+        },
+        "evasion": 0,
+        "size": "normal",
+        "cost": {
+          "die": 0,
+          "multiplier": 1
+        },
+        "layerable": true,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "DYKtYTeXgFD1d6WW",
+      "name": "Poison Tail",
+      "type": "weapon",
+      "img": "icons/creatures/abilities/stinger-poison-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!IELYDhIeosU60zGH.DYKtYTeXgFD1d6WW",
+      "system": {
+        "description": "<p>A tail stab (deadly poison).</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "martial_arts",
+        "wounds": 1,
+        "increment": "even",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 3,
+        "reloadActions": 0,
+        "underwater": "reduced",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1800000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Wyvern",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/dragon-winged-blue.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!IELYDhIeosU60zGH"
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "DGR8Sw6wq31VFZBx",
+  "_key": "!items!DGR8Sw6wq31VFZBx",
+  "name": "Short Sword",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A sword whose blade is about forearm length; it sits between a knife and a long sword.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "even",
+    "range": "melee",
+    "hands": 1,
+    "size": "normal",
+    "legal": true,
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "swing"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 1600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

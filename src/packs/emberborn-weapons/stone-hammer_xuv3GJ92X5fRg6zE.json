@@ -1,0 +1,39 @@
+{
+  "_id": "xuv3GJ92X5fRg6zE",
+  "_key": "!items!xuv3GJ92X5fRg6zE",
+  "name": "Stone Hammer",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A heavy stone hammer mounted to a femur of a large creature.</p><p><strong>Requires:</strong> Tool Research: Stone Hammer. Nobody can make one until the clan has researched it.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "even",
+    "range": "melee",
+    "hands": 1,
+    "size": "normal",
+    "legal": true,
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

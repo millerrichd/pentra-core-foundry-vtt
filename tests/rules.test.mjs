@@ -238,6 +238,11 @@ test("chase: distance bands and weapon reach", () => {
   assert.equal(R.chaseReach({ category: "vehicle", range: "close" }), 2, "rockets");
   assert.equal(R.chaseReach({ category: "vehicle", range: "far" }), 3, "missiles");
   assert.equal(R.chaseReach({ category: "vehicle", range: "melee" }), 0, "bombs");
+  // The chase band overrides the tactical (equipment) range: missiles are Very Far on a battle map, Far in a chase.
+  assert.equal(R.chaseReach({ category: "vehicle", range: "veryFar", chaseRange: "far" }), 3, "missiles in a chase");
+  assert.equal(R.chaseReach({ category: "vehicle", range: "close", chaseRange: "driveBy" }), 0, "bombs in a chase");
+  assert.equal(R.chaseReach({ category: "vehicle", range: "veryFar", chaseRange: "close" }), 2, "rockets in a chase");
+  assert.equal(R.chaseReach({ category: "vehicle", range: "close", chaseRange: "" }), 2, "blank chase range uses the range");
 });
 
 test("chase: moving, the anchor shifting everyone, and escape", () => {
@@ -297,12 +302,13 @@ test("skill bonus is the full skill rank (core v0.7)", () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(skillBonus), [0, 1, 2, 3, 4, 5, 6]);
 });
 
-test("target numbers run 9 to 30 in steps of 3, open to any rank; resistances stay Routine or Stressed", async () => {
+test("target numbers run 9 to 30 in steps of 3, open to any rank; resistances go up to Advanced (core v0.15)", async () => {
   const { PENTRA } = await import("../modules/config.js");
   assert.deepEqual(Object.values(PENTRA.difficulties).map(d => d.tn), [9, 12, 15, 18, 21, 24, 27, 30]);
   for (const key of Object.keys(PENTRA.difficulties)) assert.ok(difficultyUnlocked(key, 0), key);
   assert.ok(difficultyUnlocked("stressed", 0, { resistance: true }));
-  assert.ok(!difficultyUnlocked("challenging", 6, { resistance: true }));
+  assert.ok(difficultyUnlocked("advanced", 0, { resistance: true }), "18: only reachable with advantage");
+  assert.ok(!difficultyUnlocked("hardcore", 6, { resistance: true }));
   assert.equal(difficultyForTN(27), "extraordinary");
   assert.equal(difficultyForTN(30), "nearImpossible");
 });

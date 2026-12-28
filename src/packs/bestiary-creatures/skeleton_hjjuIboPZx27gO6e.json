@@ -1,0 +1,167 @@
+{
+  "_id": "hjjuIboPZx27gO6e",
+  "name": "Skeleton",
+  "type": "npc",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 2,
+      "martial_arts": 0,
+      "melee_weapons": 2
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>Animated bones, powered by unlife. These skeletons typically wear rusted or rotted armor and carry rusted or rotted weapons.</p><p><strong>Talents:</strong></p><ul><li><strong>Unlife:</strong> Does not breathe and does not need to rest.</li></ul><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [punch]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 4
+    }
+  },
+  "items": [
+    {
+      "_id": "mI98OD8fhOVmb9Mg",
+      "name": "Leather Armor",
+      "type": "armor",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_medieval_armor_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!hjjuIboPZx27gO6e.mI98OD8fhOVmb9Mg",
+      "system": {
+        "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
+        "legal": true,
+        "ar": 2,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": false
+        },
+        "evasion": -1,
+        "size": "normal",
+        "cost": {
+          "die": 6,
+          "multiplier": 1
+        },
+        "layerable": false,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "47cNGXdG80796oTG",
+      "name": "Short Sword",
+      "type": "weapon",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!hjjuIboPZx27gO6e.47cNGXdG80796oTG",
+      "system": {
+        "description": "<p>A sword whose blade is about forearm length; often rusted or rotted.</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "melee_weapons",
+        "wounds": 1,
+        "increment": "even",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 0,
+        "reloadActions": 0,
+        "underwater": "swing",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1500000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Skeleton",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/svg/skull.svg"
+    }
+  },
+  "_key": "!actors!hjjuIboPZx27gO6e"
+}

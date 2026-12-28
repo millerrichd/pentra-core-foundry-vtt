@@ -1,0 +1,135 @@
+{
+  "_id": "rzmdWYqDHFYVAwGQ",
+  "name": "Manticore",
+  "type": "npc",
+  "img": "icons/creatures/abilities/stinger-poison-scorpion-brown.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 1
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 3
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 2
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 4,
+      "awareness": 2,
+      "martial_arts": 4,
+      "sneaking": 3
+    },
+    "languages": [
+      {
+        "name": "One of Choice",
+        "value": 4,
+        "native": false,
+        "free": false
+      }
+    ],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>The manticore is a mythical beast with the body of a lion, a humanoid face, and a scorpion tail. Some myths have them with large bat- or dragon-like wings.</p><p><strong>Talents:</strong></p><ul><li><strong>Poison tail:</strong> On a successful tail stab, injects poison into the target. The target makes a Routine Fortitude resistance check or takes 3 Wounds, and each additional round makes an additional Routine Fortitude resistance check or takes 1 Wound until resisted.</li></ul><p><strong>Attacks:</strong> Martial Arts 4; 2 Wounds (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 12,
+      "max": 12
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "NX1BC9KkOUWjdwDC",
+      "name": "Poison Tail",
+      "type": "weapon",
+      "img": "icons/creatures/abilities/stinger-poison-scorpion-brown.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!rzmdWYqDHFYVAwGQ.NX1BC9KkOUWjdwDC",
+      "system": {
+        "description": "<p>A scorpion-like tail stab (deadly poison).</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "martial_arts",
+        "wounds": 2,
+        "increment": "odd",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 3,
+        "reloadActions": 0,
+        "underwater": "reduced",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Manticore",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/stinger-poison-scorpion-brown.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!rzmdWYqDHFYVAwGQ"
+}

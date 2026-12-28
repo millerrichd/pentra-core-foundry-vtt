@@ -1,0 +1,28 @@
+{
+  "_id": "XAYSbgTwmTrsOyDB",
+  "_key": "!items!XAYSbgTwmTrsOyDB",
+  "name": "Tarnik (Orcs)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>A seafaring ancestry of the central islands, with small tusks jutting from the lower jaw. They are said to have no equal on the sea, conquering land as they come to it; aside from the portal, they have no neighbors.</p><p><strong>Features:</strong> Attribute Boost: Might.</p><p>Language: Arni at 4, and Eltarus at 3 (set when the ancestry is added).</p>",
+    "attributeBoost": "might",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "arni"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

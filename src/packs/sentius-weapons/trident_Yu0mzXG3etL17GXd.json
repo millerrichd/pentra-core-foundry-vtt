@@ -1,0 +1,39 @@
+{
+  "_id": "Yu0mzXG3etL17GXd",
+  "_key": "!items!Yu0mzXG3etL17GXd",
+  "name": "Trident",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A three-pronged spear, usable one-handed: a sign of the sea.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "even",
+    "range": "melee",
+    "hands": 1,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 6,
+      "multiplier": 2
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 1900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

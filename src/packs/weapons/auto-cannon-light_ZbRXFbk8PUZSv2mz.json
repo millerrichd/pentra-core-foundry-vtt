@@ -1,0 +1,37 @@
+{
+  "_id": "ZbRXFbk8PUZSv2mz",
+  "_key": "!items!ZbRXFbk8PUZSv2mz",
+  "name": "Auto-Cannon, Light",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>This is a large-caliber cannon that fires tank rounds.</p><p>Takes 1 mount spot. Bought separately from the vehicle; reloads at a hangar or garage but still requires a Reloading Kit.</p>",
+    "heavy": false,
+    "reloadActions": 0,
+    "category": "vehicle",
+    "skill": "heavy_weapons",
+    "wounds": 4,
+    "increment": "odd",
+    "range": "far",
+    "hands": 0,
+    "size": "large",
+    "legal": false,
+    "cost": {
+      "die": 10,
+      "multiplier": 2
+    },
+    "slot": "stowed",
+    "underwater": "none",
+    "breaching": true,
+    "splash": false,
+    "guided": false,
+    "chaseRange": "close"
+  },
+  "effects": [],
+  "folder": "FlI0nj7g6sqU6jHg",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

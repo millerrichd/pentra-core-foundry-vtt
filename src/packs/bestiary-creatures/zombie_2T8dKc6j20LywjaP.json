@@ -1,0 +1,83 @@
+{
+  "_id": "2T8dKc6j20LywjaP",
+  "name": "Zombie",
+  "type": "npc",
+  "img": "icons/creatures/magical/spirit-undead-ghost-tan-teal.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 1,
+      "martial_arts": 0
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>Slow, wandering undead that has flesh rotting on its bones.</p><p><strong>Talents:</strong></p><ul><li><strong>Unlife:</strong> Does not breathe and does not need to rest.</li></ul><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 8
+    },
+    "initiativeDie": {
+      "value": 4
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1900000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Zombie",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/magical/spirit-undead-ghost-tan-teal.webp"
+    }
+  },
+  "_key": "!actors!2T8dKc6j20LywjaP"
+}

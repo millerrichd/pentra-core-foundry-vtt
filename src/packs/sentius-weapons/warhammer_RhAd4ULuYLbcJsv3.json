@@ -1,0 +1,39 @@
+{
+  "_id": "RhAd4ULuYLbcJsv3",
+  "_key": "!items!RhAd4ULuYLbcJsv3",
+  "name": "Warhammer",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A heavy metal hammer, great for crushing skulls.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "every",
+    "range": "melee",
+    "hands": 1,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 8,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "swing"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 2000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

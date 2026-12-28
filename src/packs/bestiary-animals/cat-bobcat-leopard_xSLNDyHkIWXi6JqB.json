@@ -1,0 +1,84 @@
+{
+  "_id": "xSLNDyHkIWXi6JqB",
+  "name": "Cat, Bobcat/Leopard",
+  "type": "npc",
+  "img": "icons/creatures/abilities/cougar-pounce-stalk-black.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 1
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 2,
+      "martial_arts": 2,
+      "sneaking": 4
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>These are smaller wild cats that stalk prey.</p><p><strong>Talents:</strong></p><ul><li><strong>Pounce:</strong> The cat leaps on its prey, bringing its weight to bear on the target. If it succeeds on an Athletics check, it does +1 Wound with its claws.</li></ul><p><strong>Attacks:</strong> Martial Arts 2; 1 Wound (even) [bite/claw]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 11
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Cat, Bobcat/Leopard",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/cougar-pounce-stalk-black.webp"
+    }
+  },
+  "_key": "!actors!xSLNDyHkIWXi6JqB"
+}

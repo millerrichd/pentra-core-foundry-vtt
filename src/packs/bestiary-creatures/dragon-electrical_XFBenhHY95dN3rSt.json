@@ -1,0 +1,165 @@
+{
+  "_id": "XFBenhHY95dN3rSt",
+  "name": "Dragon, Electrical",
+  "type": "npc",
+  "img": "icons/creatures/abilities/dragon-breath-purple.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 1
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 2
+      },
+      "knowledge": {
+        "rank": 2
+      },
+      "might": {
+        "rank": 3
+      },
+      "power": {
+        "rank": 2
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 2
+      },
+      "mind": {
+        "rank": 1
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 5
+    },
+    "languages": [],
+    "size": "huge",
+    "strengthClass": "",
+    "notes": "<p>This dragon is as smart as its brethren and is aligned with electrical powers.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Hibernation:</strong> Dragons prefer to sleep long hours, up to days at a time, without waking.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Lightning Breath:</strong> Breathes a bolt of electrical energy in a straight line up to Close Range; everyone in the path is affected. 2 Wounds (even) [electrical].</li><li><strong>Flight:</strong> The dragon can fly up to Close/Far range.</li><li><strong>Tough Hide:</strong> AR 5 (ALTH); Hardened Armor.</li></ul><p><strong>Attacks:</strong> Martial Arts 5; 2 Wounds (even) [bite/claws]. Strength Class adds to this when rolled.</p><p><strong>Spells:</strong> Six Spells of Choice from Of Combined (Sentius): 20 Ranks total divided between. In Sentius, its Powers tab is already set to cast from Of Combined: put the ranks into its Of Combined skills (Stats tab, show all skills).</p>",
+    "health": {
+      "value": 24,
+      "max": 24
+    },
+    "evasion": {
+      "base": 11
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "A6s3Uj1ZURb8ZG7K",
+      "name": "Tough Hide",
+      "type": "armor",
+      "img": "icons/commodities/leather/scales-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!XFBenhHY95dN3rSt.A6s3Uj1ZURb8ZG7K",
+      "system": {
+        "description": "<p>Natural armor. Hardened Armor: only Breaching weapons get through.</p>",
+        "legal": true,
+        "ar": 5,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": true
+        },
+        "evasion": 0,
+        "size": "normal",
+        "cost": {
+          "die": 0,
+          "multiplier": 1
+        },
+        "layerable": true,
+        "heavy": false,
+        "hardened": true,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "rEuR3Q35oeHhS2Vp",
+      "name": "Lightning Breath",
+      "type": "ability",
+      "img": "icons/creatures/abilities/dragon-breath-purple.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!XFBenhHY95dN3rSt.rEuR3Q35oeHhS2Vp",
+      "system": {
+        "description": "<p>Breathes a bolt of electrical energy in a straight line. Everyone it reaches makes a Routine Reflex check; a failure takes 2 Wounds.</p>",
+        "kind": "resist",
+        "area": "Line: everyone in the path, up to Close",
+        "resistance": "reflex",
+        "difficulty": "routine",
+        "wounds": 2,
+        "ignoreArmor": false,
+        "fire": false,
+        "failText": "",
+        "followResistance": "",
+        "followDifficulty": "routine",
+        "followText": "",
+        "amount": 0
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "tradition": "combined"
+    }
+  },
+  "prototypeToken": {
+    "name": "Dragon, Electrical",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/dragon-breath-purple.webp"
+    },
+    "width": 3,
+    "height": 3
+  },
+  "_key": "!actors!XFBenhHY95dN3rSt"
+}

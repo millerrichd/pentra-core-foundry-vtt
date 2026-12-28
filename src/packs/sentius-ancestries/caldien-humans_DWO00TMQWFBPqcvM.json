@@ -1,0 +1,28 @@
+{
+  "_id": "DWO00TMQWFBPqcvM",
+  "_key": "!items!DWO00TMQWFBPqcvM",
+  "name": "Caldien (Humans)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>The Caldien were created by a backfiring magical spell that warped the Eltari into rounded features, plumper figures, and shorter lifespans. They are very social creatures, and have taken the plains the Eltari vacated as their home.</p><p><strong>Features:</strong> Attribute Boost: Charm.</p><p>Language: Eltarus at 4 (set when the ancestry is added).</p>",
+    "attributeBoost": "charm",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "eltarus"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

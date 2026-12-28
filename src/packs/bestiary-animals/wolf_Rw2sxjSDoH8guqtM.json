@@ -1,0 +1,86 @@
+{
+  "_id": "Rw2sxjSDoH8guqtM",
+  "name": "Wolf",
+  "type": "npc",
+  "img": "icons/creatures/mammals/wolf-howl-moon-gray.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 4,
+      "awareness": 2,
+      "martial_arts": 4,
+      "sneaking": 2
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>This is a large wolf canine, more powerful than a dog or coyote.</p><p><strong>Attacks:</strong> Martial Arts 4; 2 Wounds (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 2400000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Wolf",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/wolf-howl-moon-gray.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!Rw2sxjSDoH8guqtM"
+}

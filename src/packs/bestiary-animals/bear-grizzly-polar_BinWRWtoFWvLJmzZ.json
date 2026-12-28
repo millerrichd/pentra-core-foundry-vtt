@@ -1,0 +1,86 @@
+{
+  "_id": "BinWRWtoFWvLJmzZ",
+  "name": "Bear, Grizzly/Polar",
+  "type": "npc",
+  "img": "icons/creatures/abilities/bear-roar-bite-brown-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 2,
+      "sneaking": 2
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>This entry is for large bears like grizzlies or polar bears. As with their smaller cousins, the favorite tactic is to grapple, then bite.</p><p><strong>Attacks:</strong> Martial Arts 2; 1 Wound (even) [bite/claw]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Bear, Grizzly/Polar",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/bear-roar-bite-brown-green.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!BinWRWtoFWvLJmzZ"
+}

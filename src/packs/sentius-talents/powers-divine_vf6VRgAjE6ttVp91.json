@@ -1,0 +1,29 @@
+{
+  "_id": "vf6VRgAjE6ttVp91",
+  "_key": "!items!vf6VRgAjE6ttVp91",
+  "name": "Powers: Divine",
+  "type": "talent",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_talent_orange@512.webp",
+  "system": {
+    "description": "<p><strong>Restrictions:</strong> No other Powers talent.</p><p>You worship one of the deities and, as such, gain access to the Of Divine and Of Combined spell lists. Choose your deity on the Powers tab.</p>",
+    "trait": "",
+    "delta": 0,
+    "requires": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "power": "divine"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

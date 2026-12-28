@@ -1,0 +1,17 @@
+{
+  "_id": "K4tPzrmWZRJ6ZlCr",
+  "_key": "!folders!K4tPzrmWZRJ6ZlCr",
+  "name": "Ranged",
+  "type": "Item",
+  "folder": null,
+  "description": "",
+  "sorting": "a",
+  "sort": 200000,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

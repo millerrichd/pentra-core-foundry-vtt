@@ -1,0 +1,48 @@
+/* Pentra: Emberborn: the Clan window and the Clan panel on the character sheet (colours come from the core). */
+/* The window keeps its size; the clan body scrolls inside it. */
+.pentra.emberborn-clan .window-content { display: flex; flex-direction: column; overflow: hidden; }
+.pentra.emberborn-clan .clan-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.25rem; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.pentra.emberborn-clan .clan-body > * { flex-shrink: 0; }
+.pentra.emberborn-clan .clan-header { display: flex; align-items: center; gap: 0.5rem; }
+.pentra.emberborn-clan .clan-header h3 { flex: 1 1 0; margin: 0; }
+.pentra.emberborn-clan .clan-day,
+.pentra.emberborn-clan .clan-weather { font-weight: bold; color: var(--pentra-accent); white-space: nowrap; }
+.pentra.emberborn-clan .clan-stats { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.pentra.emberborn-clan .clan-stats label { display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.pentra.emberborn-clan .clan-stats input[type="number"] { width: 4rem; }
+.pentra.emberborn-clan .clan-flags { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; align-items: center; }
+.pentra.emberborn-clan .clan-flags label { display: flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+.pentra.emberborn-clan .clan-flags input[type="number"] { width: 3.5rem; }
+.pentra.emberborn-clan .clan-flags select,
+.pentra.emberborn-clan .clock-actions select { width: auto; }
+.pentra.emberborn-clan .clan-step { display: flex; flex-direction: column; gap: 0.35rem; }
+.pentra.emberborn-clan .clan-step.raid { border-color: var(--pentra-failure); }
+
+.pentra.emberborn-clan .clan-tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--pentra-border); }
+.pentra.emberborn-clan .clan-tabs .item { padding: 0.25rem 0.75rem; border-bottom: 2px solid transparent; }
+.pentra.emberborn-clan .clan-tabs .item.active { border-bottom-color: var(--pentra-accent); font-weight: bold; }
+
+.pentra.emberborn-clan .clan-hero { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.pentra.emberborn-clan .clan-hero img { width: 28px; height: 28px; border: none; border-radius: 3px; flex: 0 0 auto; }
+.pentra.emberborn-clan .clan-hero .name { font-weight: bold; min-width: 7rem; }
+.pentra.emberborn-clan .clan-hero select { flex: 1 1 8rem; width: auto; min-width: 0; }
+.pentra.emberborn-clan .clan-hero button { width: auto; flex: 0 0 auto; }
+.pentra.emberborn-clan .chosen.success,
+.pentra.emberborn-clan .tag.success { color: var(--pentra-success); }
+.pentra.emberborn-clan .chosen.failure { color: var(--pentra-failure); }
+
+.pentra.emberborn-clan .clan-project { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.pentra.emberborn-clan .clan-project .name { font-weight: bold; flex: 1 1 8rem; }
+.pentra.emberborn-clan .clan-catalog { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; border-top: 1px solid var(--pentra-border); }
+.pentra.emberborn-clan .clan-catalog:first-of-type { border-top: none; }
+.pentra.emberborn-clan .clan-catalog .main { flex: 1 1 0; min-width: 0; }
+.pentra.emberborn-clan .clan-catalog .name { font-weight: bold; }
+.pentra.emberborn-clan .clan-catalog.known .name { color: var(--pentra-success); }
+.pentra.emberborn-clan .clan-catalog button { width: auto; flex: 0 0 auto; }
+.pentra.emberborn-clan .clan-catalog .problem { flex: 0 0 auto; max-width: 40%; text-align: right; }
+
+.pentra.emberborn-clan .clan-attributes { width: 100%; border-collapse: collapse; text-align: center; }
+.pentra.emberborn-clan .clan-attributes td:first-child { text-align: left; }
+.pentra.emberborn-clan .clan-log { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.15rem; }
+
+.emberborn-clan-btn { flex: 1 1 auto; }

@@ -1,8 +1,8 @@
 {
   "id": "pentra-core-foundry-vtt",
   "title": "Pentra: Five-Dice Engine Core",
-  "description": "The core system for Pentra: Five-Dice Engine — a universal, classless, levelless roleplaying system built on d4 through d12.",
-  "version": "0.9.0",
+  "description": "Pentra: Five-Dice Engine, a universal, classless, levelless roleplaying system built on d4 through d12. Includes the book's three settings (Edgeliner, Emberborn and Sentius, picked per world) and the Bestiary.",
+  "version": "0.10.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -20,13 +20,31 @@
     "modules/main.js"
   ],
   "styles": [
-    "css/pentra.css"
+    "css/pentra.css",
+    "css/edgeliner.css",
+    "css/emberborn.css",
+    "css/sentius.css"
   ],
   "languages": [
     {
       "lang": "en",
       "name": "English",
       "path": "lang/en.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en-edgeliner.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en-emberborn.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en-sentius.json"
     }
   ],
   "documentTypes": {
@@ -94,6 +112,26 @@
         ]
       },
       "ability": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "cyberware": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "cyberdeck": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "deckmodule": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "deckprogram": {
         "htmlFields": [
           "description"
         ]
@@ -210,6 +248,237 @@
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
       }
+    },
+    {
+      "name": "bestiary-animals",
+      "label": "Bestiary: Animals",
+      "path": "packs/bestiary-animals",
+      "type": "Actor",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiary-creatures",
+      "label": "Bestiary: Fantastical Creatures",
+      "path": "packs/bestiary-creatures",
+      "type": "Actor",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-ancestries",
+      "label": "Edgeliner Ancestries",
+      "path": "packs/edgeliner-ancestries",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-hindrances",
+      "label": "Edgeliner Hindrances",
+      "path": "packs/edgeliner-hindrances",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-talents",
+      "label": "Edgeliner Talents",
+      "path": "packs/edgeliner-talents",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-armor",
+      "label": "Edgeliner Armor",
+      "path": "packs/edgeliner-armor",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-weapons",
+      "label": "Edgeliner Weapons",
+      "path": "packs/edgeliner-weapons",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-cybernetics",
+      "label": "Cybernetics",
+      "path": "packs/edgeliner-cybernetics",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-cyberdecks",
+      "label": "CyberDecks, Modules & Programs",
+      "path": "packs/edgeliner-cyberdecks",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-drones",
+      "label": "Drones",
+      "path": "packs/edgeliner-drones",
+      "type": "Actor",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "edgeliner-drone-mods",
+      "label": "Drone Modifications",
+      "path": "packs/edgeliner-drone-mods",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "emberborn-armor",
+      "label": "Emberborn Armor",
+      "path": "packs/emberborn-armor",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "emberborn-weapons",
+      "label": "Emberborn Weapons",
+      "path": "packs/emberborn-weapons",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "emberborn-field-kits",
+      "label": "Emberborn Field Kits",
+      "path": "packs/emberborn-field-kits",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sentius-ancestries",
+      "label": "Sentius Ancestries",
+      "path": "packs/sentius-ancestries",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sentius-talents",
+      "label": "Sentius Talents",
+      "path": "packs/sentius-talents",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sentius-armor",
+      "label": "Sentius Armor",
+      "path": "packs/sentius-armor",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sentius-weapons",
+      "label": "Sentius Weapons",
+      "path": "packs/sentius-weapons",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sentius-field-kits",
+      "label": "Sentius Field Kits",
+      "path": "packs/sentius-field-kits",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "sentius-vehicles",
+      "label": "Sentius Vehicles",
+      "path": "packs/sentius-vehicles",
+      "type": "Actor",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "emberborn-ancestries",
+      "label": "Emberborn Ancestries",
+      "path": "packs/emberborn-ancestries",
+      "type": "Item",
+      "system": "pentra-core-foundry-vtt",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -227,6 +496,51 @@
         "vehicles",
         "vehicle-mods",
         "npcs"
+      ]
+    },
+    {
+      "name": "Pentra Bestiary",
+      "sorting": "m",
+      "packs": [
+        "bestiary-animals",
+        "bestiary-creatures"
+      ]
+    },
+    {
+      "name": "Pentra Edgeliner",
+      "sorting": "m",
+      "packs": [
+        "edgeliner-ancestries",
+        "edgeliner-hindrances",
+        "edgeliner-talents",
+        "edgeliner-armor",
+        "edgeliner-weapons",
+        "edgeliner-cybernetics",
+        "edgeliner-cyberdecks",
+        "edgeliner-drones",
+        "edgeliner-drone-mods"
+      ]
+    },
+    {
+      "name": "Pentra Emberborn",
+      "sorting": "m",
+      "packs": [
+        "emberborn-ancestries",
+        "emberborn-armor",
+        "emberborn-weapons",
+        "emberborn-field-kits"
+      ]
+    },
+    {
+      "name": "Pentra Sentius",
+      "sorting": "m",
+      "packs": [
+        "sentius-ancestries",
+        "sentius-talents",
+        "sentius-armor",
+        "sentius-weapons",
+        "sentius-field-kits",
+        "sentius-vehicles"
       ]
     }
   ],

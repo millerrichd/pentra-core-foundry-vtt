@@ -22,7 +22,9 @@
     },
     "slot": "stowed",
     "underwater": "reduced",
-    "breaching": false
+    "breaching": false,
+    "splash": false,
+    "guided": false
   },
   "effects": [],
   "folder": "S696u7ghSYR924b3",

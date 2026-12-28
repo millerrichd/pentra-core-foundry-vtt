@@ -1,0 +1,28 @@
+{
+  "_id": "DbScEaIzbA9lu7vw",
+  "_key": "!items!DbScEaIzbA9lu7vw",
+  "name": "Eltari (Elves)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>A lithe, pointed-eared ancestry adept with bows. They once controlled much of the land, but over the past century have retreated to their ancestral home in the Thelnor Woods, forsaking contact with all other ancestries. Since their great spell backfired and created the Caldien, they have sought to cleanse their blood, exiling all Caldien and half-blood Calari from their land.</p><p><strong>Features:</strong> Attribute Boost: Finesse.</p><p>Language: Eltarus at 4 (set when the ancestry is added).</p>",
+    "attributeBoost": "finesse",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "eltarus"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

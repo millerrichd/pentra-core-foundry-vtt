@@ -302,7 +302,9 @@
       "Drunk": "Drunk or drugged",
       "OutOfBands": "{weapon} can't fire at {band}: it reaches only one band past {preferred}.",
       "CrowdDetected": "Counted from the map: Friendly and Hostile tokens touching you or the target. Dead, unconscious, defeated and hidden tokens don't count. Adjust if the scene says otherwise.",
-      "NotAdjacent": "{target} is not adjacent: {weapon} can only strike a target standing next to you."
+      "NotAdjacent": "{target} is not adjacent: {weapon} can only strike a target standing next to you.",
+      "LockedOn": "Locked on (advantage)",
+      "LockedOnHint": "Guided weapon: locking on takes an action before the attack."
     },
     "Damage": {
       "Title": "Damage",
@@ -407,7 +409,12 @@
       "Remove": "Remove ancestry (reverses its attribute boost)",
       "BoostEffect": "+1 rank, applied when added",
       "SizeHint": "Characters of this ancestry are this size. Size sets the attack modifier (smaller vs larger is easier to hit).",
-      "StrengthHint": "Leave on Matches Size unless the ancestry is stronger (or weaker) than its size."
+      "StrengthHint": "Leave on Matches Size unless the ancestry is stronger (or weaker) than its size.",
+      "ChooseTitle": "{name}: attribute boost",
+      "ChooseBoost": "{name} boosts one attribute of your choice. Which one?",
+      "ChoiceLabel": "Your choice: {choices}",
+      "Or": " or ",
+      "ChoiceHint": "The player picks one when this ancestry is added to a character; it then raises that attribute one rank. Choose an attribute here only to make it fixed."
     },
     "Hindrance": {
       "Hint": "Up to two at creation. Hindrances are permanent unless bought off with Karma."
@@ -470,8 +477,16 @@
       "Slotted": "{name} carried as: {slot}.",
       "StowedAttack": "{name} is stowed. Carry it as Primary or Backup to attack with it.",
       "Burning": "Burning",
-      "BurningHint": "A hit sets the target on fire: 1 wound at the end of each of their turns until the flames are put out or doused (remove the Burning status).",
-      "SetsOnFire": "Sets the target on fire (Burning) when the damage is applied."
+      "BurningHint": "A hit sets the target on fire: 1 wound at the end of each of their turns until the flames are put out or doused (remove the Burning status). Armor blocks it and makes its durability check, as for any hit.",
+      "SetsOnFire": "Sets the target on fire (Burning) when the damage is applied.",
+      "ChaseRange": "Chase range",
+      "ChaseRangeHint": "Reach on the vehicle combat range band chart. The range above is for tactical combat.",
+      "ChaseSame": "Same as range",
+      "Guided": "Guided",
+      "GuidedHint": "Missiles: spend an action locking on and the attack has advantage; without a lock it fires as a rocket.",
+      "Splash": "Splash",
+      "SplashHint": "Bombs, rockets and missiles: a hit deals full damage to the target and half to everyone within Close.",
+      "SplashNote": "Splash: everyone else within Close of the target takes half. Select them and use Apply half."
     },
     "Kit": {
       "Type": "Kit type",
@@ -1257,6 +1272,19 @@
       "Escaped": "{actor} breaks free.",
       "ApplyRestrain": "Apply Restrained",
       "ApplyFree": "Remove Restrained"
+    },
+    "Setting": {
+      "Name": "Setting",
+      "Hint": "The setting this world is played in. Edgeliner, Emberborn and Sentius add their skills, rules, sheets and tools to the core; Core only plays the generic rules. Every setting's compendiums stay available. Changing it reloads the world.",
+      "core": "Core only",
+      "coreHint": "The generic core rules.",
+      "edgeliner": "Edgeliner",
+      "edgelinerHint": "Dystopian cyberpunk-fantasy: cybernetics, CyberDecks, drones and three traditions of power.",
+      "emberborn": "Emberborn",
+      "emberbornHint": "Prehistoric survival: a clan searching for fire and a place to settle.",
+      "sentius": "Sentius",
+      "sentiusHint": "Classic fantasy: deities, spells and high adventure.",
+      "Missing": "This world's setting \"{id}\" comes from a module that isn't enabled, so the world is using Core only. Enable the module, or pick a setting in the system settings."
     }
   }
 }

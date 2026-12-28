@@ -1,0 +1,86 @@
+{
+  "_id": "nDt2hYIL2bhv27yg",
+  "name": "Saber-toothed Tiger",
+  "type": "npc",
+  "img": "icons/creatures/abilities/cougar-roar-rush-orange.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 1
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 4,
+      "sneaking": 5
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>These prehistoric tigers have large teeth that extend down from their upper jaw, as long as short swords.</p><p><strong>Talents:</strong></p><ul><li><strong>Pounce:</strong> The cat leaps on its prey, bringing its weight to bear on the target. If it succeeds on an Athletics check, it does +1 Wound with its claws.</li></ul><p><strong>Attacks:</strong> Martial Arts 4; 2 Wounds (odd) [bite/claws]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1400000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Saber-toothed Tiger",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/cougar-roar-rush-orange.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!nDt2hYIL2bhv27yg"
+}

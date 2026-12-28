@@ -1,0 +1,161 @@
+{
+  "_id": "OJfQxAAJcpm9wL0b",
+  "name": "Hydra",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/serpent-horned-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 3
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 2
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 5
+    },
+    "languages": [],
+    "size": "huge",
+    "strengthClass": "",
+    "notes": "<p>These dragon-like entities cannot fly but have five to seven heads that act independently. They also regenerate non-fire damage quickly and can even regrow severed heads.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Vulnerability to Fire:</strong> The hydra is afraid of fire and takes 1 Wound that does not heal from any source of fire.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Head Strikes:</strong> Each head that is alive gets to make its own attack on the initiative. Any additional actions from initiative are for the body.</li><li><strong>Regeneration:</strong> Able to regenerate 3 Wounds per round; can recover from any damage to full health, unless the damage was from a fire source.</li><li><strong>Tough Hide:</strong> AR 3 (ALTH); Heavy Armor.</li></ul><p><strong>Attacks:</strong> Martial Arts 5; 2 Wounds (even) [bite/claws]. Strength Class adds to this when rolled.</p><p><strong>Health:</strong> 18 (3 per head).</p>",
+    "health": {
+      "value": 18,
+      "max": 18
+    },
+    "evasion": {
+      "base": 11
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "9V9AeW3H9j3JXakk",
+      "name": "Tough Hide",
+      "type": "armor",
+      "img": "icons/commodities/leather/scales-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!OJfQxAAJcpm9wL0b.9V9AeW3H9j3JXakk",
+      "system": {
+        "description": "<p>Natural armor. Heavy Armor: its AR counts double.</p>",
+        "legal": true,
+        "ar": 3,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": true
+        },
+        "evasion": 0,
+        "size": "normal",
+        "cost": {
+          "die": 0,
+          "multiplier": 1
+        },
+        "layerable": true,
+        "heavy": true,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "RgTyyN5unhmYYSbt",
+      "name": "Regeneration",
+      "type": "ability",
+      "img": "icons/magic/life/heart-cross-strong-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!OJfQxAAJcpm9wL0b.RgTyyN5unhmYYSbt",
+      "system": {
+        "description": "<p>Regenerates 3 Wounds at the end of each of its turns and can recover from any damage to full health, unless the damage was from a fire source.</p>",
+        "kind": "regeneration",
+        "area": "",
+        "resistance": "",
+        "difficulty": "routine",
+        "wounds": 0,
+        "ignoreArmor": false,
+        "fire": false,
+        "failText": "",
+        "followResistance": "",
+        "followDifficulty": "routine",
+        "followText": "",
+        "amount": 3
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Hydra",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/serpent-horned-green.webp"
+    },
+    "width": 3,
+    "height": 3
+  },
+  "_key": "!actors!OJfQxAAJcpm9wL0b"
+}

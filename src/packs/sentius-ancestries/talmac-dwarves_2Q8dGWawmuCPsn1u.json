@@ -1,0 +1,28 @@
+{
+  "_id": "2Q8dGWawmuCPsn1u",
+  "_key": "!items!2Q8dGWawmuCPsn1u",
+  "name": "Talmac (Dwarves)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>In the northern mountains lives an ancestry proud of surviving harsh environments: master craftsmen whose steel cuts the toughest hides. Shorter than a Caldien but taller than a Palynid or Conzun, with thick beards. Only honored Talmacs may enter their underground kingdom; other ancestries trade and live in the above-ground cities outside its grand doors.</p><p><strong>Features:</strong> Attribute Boost: Intellect.</p><p>Language: Talmanen at 4, and Eltarus at 3 (set when the ancestry is added).</p>",
+    "attributeBoost": "intellect",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "talmanen"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_id": "nD5szAZbIsD9KFMH",
+  "name": "Snake, Constrictors",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/snake-poised-white.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 4,
+      "awareness": 2,
+      "martial_arts": 0,
+      "sneaking": 2
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>This is your python, boa constrictor, and other snakes that squeeze their foes.</p><p><strong>Talents:</strong></p><ul><li><strong>Constrict:</strong> On a successful grapple, does damage equal to 1 Wound (even).</li></ul><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1900000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Snake, Constrictors",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/snake-poised-white.webp"
+    }
+  },
+  "_key": "!actors!nD5szAZbIsD9KFMH"
+}

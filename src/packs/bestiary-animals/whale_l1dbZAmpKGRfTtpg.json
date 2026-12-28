@@ -1,0 +1,120 @@
+{
+  "_id": "l1dbZAmpKGRfTtpg",
+  "name": "Whale",
+  "type": "npc",
+  "img": "icons/creatures/fish/fish-bluefin-yellow-blue.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 2
+    },
+    "languages": [],
+    "size": "huge",
+    "strengthClass": "",
+    "notes": "<p>These large mammals that swim in the ocean can swallow someone whole without realizing it.</p><p><strong>Hindrances:</strong></p><ul><li><strong>No land movement:</strong> It cannot move on land.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Aquatic:</strong> Can swim Close/Far without a swimming check.</li><li><strong>Swallow Whole:</strong> On a successful bite, the target must make a Routine Reflex resistance check or be swallowed whole and be trapped inside the belly of the whale.</li></ul><p><strong>Attacks:</strong> Martial Arts 2; 1 Wound (even) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 12
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "dl6yeHxcuYnKHp62",
+      "name": "Swallow Whole",
+      "type": "ability",
+      "img": "icons/creatures/abilities/mouth-teeth-rows-white.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!l1dbZAmpKGRfTtpg.dl6yeHxcuYnKHp62",
+      "system": {
+        "description": "<p>Use after a successful bite: the target makes a Routine Reflex check or is swallowed whole and trapped inside the belly of the whale.</p>",
+        "kind": "resist",
+        "area": "The creature it just bit",
+        "resistance": "reflex",
+        "difficulty": "routine",
+        "wounds": 0,
+        "ignoreArmor": false,
+        "fire": false,
+        "failText": "is swallowed whole and trapped inside the belly of the whale.",
+        "followResistance": "",
+        "followDifficulty": "routine",
+        "followText": "",
+        "amount": 0
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 2300000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Whale",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/fish/fish-bluefin-yellow-blue.webp"
+    },
+    "width": 3,
+    "height": 3
+  },
+  "_key": "!actors!l1dbZAmpKGRfTtpg"
+}

@@ -1,0 +1,28 @@
+{
+  "_id": "Vxh7l5cj6sl76sWs",
+  "_key": "!items!Vxh7l5cj6sl76sWs",
+  "name": "Maupin (Tiger-folk)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>Tiger-folk and proud warriors. To be considered an adult, a Maupin goes into the woods and hunts an animal with nothing but wit and bare hands, then takes the name of the animal they killed. The strongest names become leaders of their communities.</p><p><strong>Features:</strong> Attribute Boost: Might.</p><p>Language: Maupinese at 4, and Eltarus at 3 (set when the ancestry is added).</p>",
+    "attributeBoost": "might",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "maupinese"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

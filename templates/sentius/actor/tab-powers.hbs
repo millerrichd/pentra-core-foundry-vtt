@@ -1,0 +1,116 @@
+{{#with sentius.powers as |p|}}
+<section class="tab powers-tab sentius-tab {{@root.tab.cssClass}}" data-group="primary" data-tab="powers">
+  <section class="panel power-panel">
+    <div class="power-summary">
+      <div class="stat">
+        <label>{{localize "SENTIUS.Power.Tradition"}}</label>
+        {{#if p.npc}}
+        <select class="tradition-select" {{#unless @root.editable}}disabled{{/unless}} data-tooltip="{{localize 'SENTIUS.Power.NpcTraditionTip'}}">
+          <option value="" {{#unless p.tradition}}selected{{/unless}}>—</option>
+          {{selectOptions p.traditions selected=p.tradition}}
+        </select>
+        {{else}}
+        <strong>{{#if p.traditionLabel}}{{p.traditionLabel}}{{else}}—{{/if}}</strong>
+        {{/if}}
+      </div>
+      <div class="stat">
+        <label>{{localize "PENTRA.Attribute.power"}}</label>
+        <strong>{{p.attribute}}</strong>
+        <span class="hint" data-tooltip="{{localize 'SENTIUS.Power.PABHint'}}">PAB {{p.pab}}</span>
+      </div>
+      <div class="stat">
+        <label>{{localize "PENTRA.Trait.drainDie"}}</label>
+        {{#if p.npc}}
+        <span class="drain-dice">
+          <select name="system.drainDie.value" data-dtype="Number" {{#unless @root.editable}}disabled{{/unless}}>{{selectOptions @root.npcPower.drainValues selected=@root.system.drainDie.value}}</select>
+          <span class="sep">/</span>
+          <select name="system.drainDie.max" data-dtype="Number" data-tooltip="{{localize 'PENTRA.Max'}}" {{#unless @root.editable}}disabled{{/unless}}>{{selectOptions @root.npcPower.drainMaxes selected=@root.system.drainDie.max}}</select>
+        </span>
+        {{else}}
+        <strong class="{{#if p.drain.empty}}warning{{/if}}">{{p.drain.value}} / {{p.drain.max}}</strong>
+        {{/if}}
+        <button type="button" class="icon-btn" data-action="center" {{#if p.drain.full}}disabled{{/if}} data-tooltip="{{localize 'PENTRA.Downtime.CenterHint'}}"><i class="fa-solid fa-spa"></i> {{localize "PENTRA.Downtime.Center"}}</button>
+        {{#if p.npc}}<button type="button" class="icon-btn" data-action="npcRest" {{#if p.drain.full}}disabled{{/if}} data-tooltip="{{localize 'PENTRA.NpcPowers.RestHint'}}"><i class="fa-solid fa-bed"></i> {{localize "PENTRA.NpcPowers.Rest"}}</button>{{/if}}
+      </div>
+    </div>
+    <p class="hint">{{localize "SENTIUS.Drain.RestHint"}}</p>
+  </section>
+
+  {{#unless p.tradition}}
+  <p class="notice"><i class="fa-solid fa-circle-info"></i> {{#if p.npc}}{{localize "SENTIUS.Power.NpcTraditionHint"}}{{else}}{{localize "SENTIUS.Power.NoTraditionHint"}}{{/if}}</p>
+  {{else}}
+
+  {{#if (eq p.tradition "divine")}}
+  <section class="item-section deity-section">
+    <header class="item-header">
+      <h3><i class="fa-solid fa-place-of-worship"></i> {{localize "SENTIUS.Deity.Label"}}</h3>
+      <select class="deity-select" {{#unless @root.editable}}disabled{{/unless}}>
+        <option value="" {{#unless p.deity}}selected{{/unless}}>{{localize "SENTIUS.Deity.Choose"}}</option>
+        {{selectOptions p.deities selected=p.deity}}
+      </select>
+    </header>
+    {{#if p.deityInfo}}
+    <p class="deity-titles">{{p.deityInfo.titles}}</p>
+    <ul class="deity-takeaways">{{#each p.deityInfo.takeaways}}<li>{{this}}</li>{{/each}}</ul>
+    {{else}}
+    <p class="hint warning">{{localize "SENTIUS.Deity.None"}}</p>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  <div class="button-row power-actions">
+    <span class="hint">{{localize "SENTIUS.Power.RatingHint"}}</span>
+    <button type="button" data-action="openCaster"><i class="fa-solid fa-hand-sparkles"></i> {{localize "SENTIUS.Caster.Open"}}</button>
+  </div>
+
+  {{#each p.lists as |list|}}
+  <section class="item-section power-list">
+    <header class="item-header"><h3>{{list.label}}</h3></header>
+    {{#each list.trained as |s|}}
+    <div class="power-skill">
+      <div class="power-skill-name"><strong>{{s.label}}</strong> <span class="rank-tag">{{s.rank}}</span></div>
+      <ol class="item-list">
+        {{#each s.powers as |pw|}}
+        <li class="item-row {{#if pw.locked}}locked{{/if}}" data-tooltip="{{pw.text}}">
+          <span class="item-name"><span class="rating">{{pw.rating}}</span> {{pw.name}}</span>
+          <span class="controls">
+            {{#if pw.locked}}<i class="fa-solid fa-lock" data-tooltip="{{localize 'SENTIUS.Caster.Locked'}}"></i>
+            {{else}}<a data-action="openCaster" data-skill="{{s.key}}" data-power="{{pw.id}}" data-tooltip="{{localize 'SENTIUS.Caster.Build'}}"><i class="fa-solid fa-hand-sparkles"></i></a>{{/if}}
+          </span>
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+    {{/each}}
+    {{#if list.untrained}}<p class="hint untrained">{{localize "SENTIUS.Power.Untrained"}}: {{list.untrained}}</p>{{/if}}
+  </section>
+  {{/each}}
+  {{#unless p.anyTrained}}<p class="hint">{{localize "SENTIUS.Power.TrainHint"}}</p>{{/unless}}
+
+  {{! Saved builds }}
+  <section class="item-section">
+    <header class="item-header">
+      <h3>{{localize "SENTIUS.Caster.Saved.Title"}}</h3>
+      <span class="col narrow">CP</span><span class="col narrow">TN</span><span class="col narrow">{{localize "SENTIUS.Drain.Short"}}</span>
+      <span class="controls"></span>
+    </header>
+    <ol class="item-list">
+      {{#each p.builds as |b|}}
+      <li class="item-row {{#if b.broken}}broken{{/if}}" data-build-id="{{b.id}}">
+        <a class="item-name" data-action="castBuild" data-tooltip="{{localize 'SENTIUS.Caster.Cast'}}"><i class="fa-solid fa-wand-sparkles"></i> {{b.name}} <span class="hint">{{b.power}}</span></a>
+        <span class="col narrow">{{b.cp}}</span>
+        <span class="col narrow">{{b.tn}}</span>
+        <span class="col narrow">1–{{b.drain}}</span>
+        <span class="controls">
+          <a data-action="editBuild" data-tooltip="{{localize 'PENTRA.Edit'}}"><i class="fa-solid fa-pen"></i></a>
+          {{#if @root.editable}}<a data-action="deleteBuild"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </span>
+      </li>
+      {{else}}
+      <li class="hint empty">{{localize "SENTIUS.Caster.Saved.None"}}</li>
+      {{/each}}
+    </ol>
+  </section>
+  {{/unless}}
+</section>
+{{/with}}

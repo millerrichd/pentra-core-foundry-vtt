@@ -1,0 +1,263 @@
+<div class="clan-body">
+  {{! ---------- The clan at a glance ---------- }}
+  <section class="panel clan-status">
+    <header class="clan-header">
+      <h3><i class="fa-solid fa-people-roof"></i> {{#if settlement}}{{localize "EMBERBORN.Phase.settlement"}}{{else}}{{localize "EMBERBORN.Phase.wilderness"}}{{/if}}</h3>
+      <span class="clan-day">{{dayLabel}}</span>
+      {{#if s.away}}<span class="tag">{{localize "EMBERBORN.Week.OnExpedition"}} ({{s.awayDays}}/7)</span>{{/if}}
+      {{#if isGM}}<a data-action="reset" data-tooltip="{{localize 'EMBERBORN.Clan.Reset'}}"><i class="fa-solid fa-rotate-left"></i></a>{{/if}}
+    </header>
+    {{#if conditionLost}}<p class="warning">{{localize "EMBERBORN.Condition.Lost"}}</p>{{/if}}
+    <div class="clan-stats">
+      <label data-tooltip="{{localize 'EMBERBORN.Clan.MembersHint'}}">{{localize "EMBERBORN.Clan.Members"}}
+        {{#if isGM}}<input type="number" min="0" value="{{s.members}}" data-clan-value="members">{{else}}<strong>{{s.members}}</strong>{{/if}}
+      </label>
+      <label data-tooltip="{{localize 'EMBERBORN.Clan.FoodHint'}}">{{localize "EMBERBORN.Clan.Food"}}
+        {{#if isGM}}<input type="number" value="{{s.food}}" data-clan-value="food">{{else}}<strong>{{s.food}}</strong>{{/if}}
+        <span class="hint">{{localize "EMBERBORN.Clan.Needs"}} {{foodNeeded}}</span>
+      </label>
+      <label>{{localize "EMBERBORN.Clan.Timber"}}
+        {{#if isGM}}<input type="number" min="0" value="{{s.timber}}" data-clan-value="timber">{{else}}<strong>{{s.timber}}</strong>{{/if}}
+      </label>
+      <label data-tooltip="{{localize 'EMBERBORN.Condition.Hint'}}">{{localize "EMBERBORN.Condition.Label"}}
+        {{#if isGM}}
+          <select data-clan-value="condition">{{#each conditionDice as |d|}}<option value="{{d.value}}" {{#if d.selected}}selected{{/if}}>{{d.label}}</option>{{/each}}</select>
+        {{else}}<strong>{{condition}}</strong>{{/if}}
+      </label>
+      <label data-tooltip="{{localize 'EMBERBORN.Fire.Hint'}}">{{localize "EMBERBORN.Fire.Label"}} <strong>{{fireStatus}}</strong></label>
+    </div>
+    {{#if isGM}}
+      <div class="clan-flags">
+        <label class="checkbox"><input type="checkbox" data-clan-fire="found" {{#if s.fire.found}}checked{{/if}}> {{localize "EMBERBORN.Fire.FoundFlag"}}</label>
+        <label class="checkbox"><input type="checkbox" data-clan-fire="carry" {{#if s.fire.carry}}checked{{/if}}> {{localize "EMBERBORN.Fire.CarryFlag"}}</label>
+        <label class="checkbox"><input type="checkbox" data-clan-fire="make" {{#if s.fire.make}}checked{{/if}}> {{localize "EMBERBORN.Fire.MakeFlag"}}</label>
+        <label class="checkbox"><input type="checkbox" data-clan-fire="lit" {{#if s.fire.lit}}checked{{/if}}> {{localize "EMBERBORN.Fire.LitFlag"}}</label>
+      </div>
+    {{/if}}
+  </section>
+
+  <nav class="clan-tabs">
+    <a class="item {{#if (eq tab 'clock')}}active{{/if}}" data-action="clanTab" data-tab="clock"><i class="fa-solid fa-sun"></i> {{#if wilderness}}{{localize "EMBERBORN.Tab.Wilderness"}}{{else}}{{localize "EMBERBORN.Tab.Settlement"}}{{/if}}</a>
+    <a class="item {{#if (eq tab 'projects')}}active{{/if}}" data-action="clanTab" data-tab="projects"><i class="fa-solid fa-hammer"></i> {{localize "EMBERBORN.Tab.Projects"}}</a>
+    <a class="item {{#if (eq tab 'log')}}active{{/if}}" data-action="clanTab" data-tab="log"><i class="fa-solid fa-scroll"></i> {{localize "EMBERBORN.Tab.Log"}}</a>
+  </nav>
+
+  {{#if (eq tab "clock")}}
+    {{#if wilderness}}
+      {{! ---------- Wilderness Clock ---------- }}
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-sun"></i> 1. {{localize "EMBERBORN.Step.dawn"}}</h3><span class="clan-weather">{{weatherLabel}}</span></header>
+        <p class="hint">{{#if s.weather}}{{weatherHint}}{{else}}{{localize "EMBERBORN.Dawn.Hint"}}{{/if}}</p>
+        {{#if flameDie}}<p class="hint">{{localize "EMBERBORN.Fire.Tending"}} {{flameDie}}</p>{{/if}}
+        {{#if isGM}}<div class="clock-actions"><button type="button" data-action="dawn"><i class="fa-solid fa-sun"></i> {{localize "EMBERBORN.Dawn.Button"}}</button></div>{{/if}}
+      </section>
+
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-list-check"></i> 2. {{localize "EMBERBORN.Step.duties"}}</h3></header>
+        <p class="hint">{{localize "EMBERBORN.Duty.Hint"}}{{#if s.scouted}} <strong>{{localize "EMBERBORN.Travel.ScoutedHere"}}</strong>{{/if}}</p>
+        {{#unless heroRows.length}}<p class="hint">{{localize "EMBERBORN.NoHeroes"}}</p>{{/unless}}
+        {{#each heroRows as |h|}}
+          <div class="clan-hero" data-actor-id="{{h.id}}">
+            <img src="{{h.img}}" alt="">
+            <span class="name">{{h.name}}</span>
+            {{#if h.chosen}}
+              <span class="chosen {{#if h.success}}success{{else}}failure{{/if}}">{{h.chosen}}</span>
+            {{else if h.owner}}
+              <select name="duty">{{#each ../dutyOptions as |o|}}<option value="{{o.key}}" title="{{o.hint}}">{{o.label}}</option>{{/each}}</select>
+              {{#if ../activeProjects.length}}<select name="project">{{#each ../activeProjects as |p|}}<option value="{{p.id}}">{{p.name}}</option>{{/each}}</select>{{/if}}
+              <button type="button" data-action="duty"><i class="fa-solid fa-dice-d12"></i> {{localize "EMBERBORN.Duty.Roll"}}</button>
+            {{else}}<span class="hint">{{localize "EMBERBORN.Duty.NotChosen"}}</span>{{/if}}
+          </div>
+        {{/each}}
+      </section>
+
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-route"></i> 3. {{localize "EMBERBORN.Step.travel"}}</h3><span class="clan-weather">{{terrainLabel}} · {{localize "EMBERBORN.Travel.Left"}} {{s.travelLeft}}</span></header>
+        <p class="hint">{{localize "EMBERBORN.Travel.Hint"}}{{#if s.scoutReady}} <strong>{{localize "EMBERBORN.Travel.ScoutReady"}}</strong>{{/if}}</p>
+        {{#if isGM}}
+          <div class="clock-actions">
+            <select name="travelTo">{{#each terrains as |t|}}<option value="{{t.key}}">{{t.label}} ({{t.cost}})</option>{{/each}}</select>
+            <button type="button" data-action="travel"><i class="fa-solid fa-person-hiking"></i> {{localize "EMBERBORN.Travel.Move"}}</button>
+          </div>
+          <div class="clan-flags">
+            <label>{{localize "EMBERBORN.Travel.Here"}} <select data-clan-terrain>{{#each terrains as |t|}}<option value="{{t.key}}" {{#if t.selected}}selected{{/if}}>{{t.label}}</option>{{/each}}</select></label>
+            <label>{{localize "EMBERBORN.Travel.Left"}} <input type="number" min="0" value="{{s.travelLeft}}" data-clan-value="travelLeft"></label>
+            <label class="checkbox"><input type="checkbox" data-clan-flag="scouted" {{#if s.scouted}}checked{{/if}}> {{localize "EMBERBORN.Travel.ScoutedFlag"}}</label>
+          </div>
+        {{/if}}
+      </section>
+
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-magnifying-glass"></i> 4. {{localize "EMBERBORN.Step.discovery"}}</h3><span class="clan-weather">{{discoveryDifficulty}}</span></header>
+        <p class="hint">{{localize "EMBERBORN.Discovery.Hint"}} {{#if s.discovered}}<strong>{{localize "EMBERBORN.Discovery.Done"}}</strong>{{/if}}</p>
+        {{#if isGM}}
+          <div class="clan-flags">
+            <label class="checkbox" data-tooltip="{{localize 'EMBERBORN.Discovery.ExceptionalHint'}}"><input type="checkbox" data-clan-flag="exceptional" {{#if s.exceptional}}checked{{/if}}> {{localize "EMBERBORN.Discovery.Exceptional"}}</label>
+            <label class="checkbox"><input type="checkbox" data-clan-flag="defensible" {{#if s.defensible}}checked{{/if}}> {{localize "EMBERBORN.Discovery.defensible"}}</label>
+            <label class="checkbox"><input type="checkbox" data-clan-flag="predator" {{#if s.predator}}checked{{/if}}> {{localize "EMBERBORN.Discovery.predator"}}</label>
+          </div>
+        {{/if}}
+        {{#unless s.discovered}}
+          <div class="clock-actions">
+            {{#each heroRows as |h|}}{{#if h.owner}}<button type="button" data-actor-id="{{h.id}}" data-action="discover"><i class="fa-solid fa-dice-d12"></i> {{h.name}}</button>{{/if}}{{/each}}
+          </div>
+        {{/unless}}
+      </section>
+
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-campground"></i> 5. {{localize "EMBERBORN.Step.camp"}}</h3>{{#if s.ate}}<span class="clan-weather"><i class="fa-solid fa-check"></i></span>{{/if}}</header>
+        <p class="hint">{{localize "EMBERBORN.Camp.Hint"}} {{#if s.campPrepared}}<strong>{{localize "EMBERBORN.Camp.Prepared"}}</strong>{{/if}}</p>
+        {{#if isGM}}
+          <div class="clock-actions">
+            <button type="button" data-action="camp" {{#if s.ate}}disabled{{/if}}><i class="fa-solid fa-drumstick-bite"></i> {{localize "EMBERBORN.Camp.Button"}} ({{foodNeeded}})</button>
+            <label class="checkbox"><input type="checkbox" data-clan-flag="campPrepared" {{#if s.campPrepared}}checked{{/if}}> {{localize "EMBERBORN.Camp.PreparedFlag"}}</label>
+          </div>
+        {{/if}}
+      </section>
+
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-moon"></i> 6. {{localize "EMBERBORN.Step.nightfall"}}</h3><span class="clan-weather">{{nightDie}} · 1–{{nightRange}}</span></header>
+        <p class="hint">{{localize "EMBERBORN.Night.Hint"}}</p>
+        {{#if isGM}}
+          <div class="clock-actions">
+            <button type="button" data-action="nightfall" {{#if s.nightDone}}disabled{{/if}}><i class="fa-solid fa-moon"></i> {{localize "EMBERBORN.Night.Button"}}</button>
+            <label>{{localize "EMBERBORN.Night.Die"}} <select data-clan-value="nightDie">{{#each nightDice as |d|}}<option value="{{d.value}}" {{#if d.selected}}selected{{/if}}>{{d.label}}</option>{{/each}}</select></label>
+          </div>
+        {{/if}}
+        {{#if s.lostMember}}
+          <p class="warning">{{localize "EMBERBORN.Search.Pending"}}</p>
+          <div class="clock-actions">{{#each heroRows as |h|}}{{#if h.owner}}<button type="button" data-actor-id="{{h.id}}" data-action="search"><i class="fa-solid fa-person-circle-question"></i> {{h.name}}</button>{{/if}}{{/each}}</div>
+        {{/if}}
+      </section>
+
+      {{#if settlement}}{{#if isGM}}
+        <div class="clock-actions"><button type="button" data-action="endExpedition"><i class="fa-solid fa-house"></i> {{localize "EMBERBORN.Week.EndExpedition"}}</button></div>
+      {{/if}}{{/if}}
+    {{else}}
+      {{! ---------- Settlement Clock ---------- }}
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-calendar-week"></i> {{localize "EMBERBORN.Week.Choices"}}</h3><span class="clan-weather">{{localize "EMBERBORN.Week.Crew"}} {{crew}} / {{s.members}}</span></header>
+        <p class="hint">{{localize "EMBERBORN.Week.Hint"}}</p>
+        {{#each heroRows as |h|}}
+          <div class="clan-hero" data-actor-id="{{h.id}}">
+            <img src="{{h.img}}" alt="">
+            <span class="name">{{h.name}}</span>
+            {{#if h.chosen}}
+              <span class="chosen {{#if h.success}}success{{else}}failure{{/if}}">{{h.chosen}}</span>
+            {{else if h.owner}}
+              <select name="duty">{{#each ../weeklyOptions as |o|}}<option value="{{o.key}}">{{o.label}}</option>{{/each}}</select>
+              {{#if ../activeProjects.length}}<select name="project">{{#each ../activeProjects as |p|}}<option value="{{p.id}}">{{p.name}} ({{localize "EMBERBORN.Week.Crew"}} {{p.crew}})</option>{{/each}}</select>{{/if}}
+              <button type="button" data-action="weekly"><i class="fa-solid fa-dice-d12"></i> {{localize "EMBERBORN.Duty.Roll"}}</button>
+            {{else}}<span class="hint">{{localize "EMBERBORN.Duty.NotChosen"}}</span>{{/if}}
+          </div>
+        {{/each}}
+        {{#if s.guards}}<p class="hint"><strong>{{localize "EMBERBORN.Week.GuardsActive"}}</strong></p>{{/if}}
+      </section>
+
+      <section class="panel clan-step">
+        <header class="clan-header"><h3><i class="fa-solid fa-wheat-awn"></i> {{localize "EMBERBORN.Week.EndTitle"}}</h3></header>
+        <p class="hint">{{localize "EMBERBORN.Week.FoodComing"}} <strong>{{weeklyFood}}</strong> · {{localize "EMBERBORN.Clan.Needs"}} {{foodNeeded}} · {{localize "EMBERBORN.Week.PopulationIn"}} {{populationIn}}</p>
+        <p class="hint">{{#if month.leave}}<strong class="warning">{{localize "EMBERBORN.Week.OwedNow"}} {{month.owed}}</strong>{{else}}{{localize "EMBERBORN.Week.MigrantsNow"}} {{month.join}} · {{localize "EMBERBORN.Week.HousingFree"}} {{housingFree}}{{/if}}</p>
+        {{#if isGM}}
+          <div class="clock-actions">
+            <button type="button" data-action="endWeek"><i class="fa-solid fa-forward-step"></i> {{localize "EMBERBORN.Week.End"}}</button>
+            <button type="button" data-action="expedition"><i class="fa-solid fa-compass"></i> {{localize "EMBERBORN.Week.Explore"}}</button>
+            <button type="button" data-action="nightfall"><i class="fa-solid fa-moon"></i> {{localize "EMBERBORN.Night.Button"}} ({{nightDie}} · 1–{{nightRange}})</button>
+          </div>
+        {{/if}}
+        {{#if s.lostMember}}
+          <p class="warning">{{localize "EMBERBORN.Search.Pending"}}</p>
+          <div class="clock-actions">{{#each heroRows as |h|}}{{#if h.owner}}<button type="button" data-actor-id="{{h.id}}" data-action="search"><i class="fa-solid fa-person-circle-question"></i> {{h.name}}</button>{{/if}}{{/each}}</div>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    {{! ---------- Night raid ---------- }}
+    {{#if raid}}
+      <section class="panel clan-step raid">
+        <header class="clan-header"><h3><i class="fa-solid fa-paw"></i> {{localize "EMBERBORN.Raid.Title"}}</h3><span class="clan-weather">{{raid.die}} · 1–{{raid.alive}}</span></header>
+        <p class="hint">{{localize "EMBERBORN.Raid.Hint"}}</p>
+        {{#if isGM}}
+          <div class="clock-actions">
+            <button type="button" data-action="raidRound"><i class="fa-solid fa-dice"></i> {{localize "EMBERBORN.Raid.RollNow"}}</button>
+            <button type="button" data-action="endRaid"><i class="fa-solid fa-flag-checkered"></i> {{localize "EMBERBORN.Raid.End"}}</button>
+          </div>
+        {{/if}}
+      </section>
+    {{else if canStartRaid}}
+      <div class="clock-actions"><button type="button" data-action="startRaid"><i class="fa-solid fa-paw"></i> {{localize "EMBERBORN.Raid.Start"}}</button></div>
+    {{/if}}
+  {{/if}}
+
+  {{#if (eq tab "projects")}}
+    {{! ---------- Settlement site ---------- }}
+    <section class="panel clan-step">
+      <header class="clan-header"><h3><i class="fa-solid fa-mountain-sun"></i> {{localize "EMBERBORN.Settlement.Title"}}</h3>{{#if settlementTerrainLabel}}<span class="clan-weather">{{settlementTerrainLabel}}</span>{{/if}}</header>
+      <table class="clan-attributes">
+        <thead><tr><th></th>{{#each currentAttributes as |a|}}<th>{{a.label}}</th>{{/each}}</tr></thead>
+        <tbody>
+          <tr><td>{{terrainLabel}} <span class="hint">({{localize "EMBERBORN.Settlement.Here"}})</span></td>{{#each currentAttributes as |a|}}<td>{{a.value}}</td>{{/each}}</tr>
+          {{#if settlementAttributes}}<tr><td>{{settlementTerrainLabel}} <span class="hint">({{localize "EMBERBORN.Settlement.Site"}})</span></td>{{#each settlementAttributes as |a|}}<td>{{a.value}}</td>{{/each}}</tr>{{/if}}
+        </tbody>
+      </table>
+      {{#unless settlement}}
+        <p class="hint">{{localize "EMBERBORN.Settlement.Hint"}} {{localize "EMBERBORN.Settlement.Housing"}} {{housing}} / {{housingNeeded}}</p>
+        {{#if isGM}}
+          <div class="clock-actions">
+            <button type="button" data-action="settleHere"><i class="fa-solid fa-flag"></i> {{localize "EMBERBORN.Settlement.SettleHere"}}</button>
+            <button type="button" data-action="beginSettlement" {{#unless settlementReady}}disabled{{/unless}}><i class="fa-solid fa-house-flag"></i> {{localize "EMBERBORN.Settlement.Begin"}}</button>
+          </div>
+        {{/if}}
+      {{else}}
+        <p class="hint">{{localize "EMBERBORN.Settlement.Housing"}} {{housing}} / {{housingNeeded}}</p>
+      {{/unless}}
+      {{#if buildings.length}}<p class="hint">{{localize "EMBERBORN.Settlement.Built"}} {{#each buildings as |b|}}{{b.name}}{{#if (gt b.count 1)}} ×{{b.count}}{{/if}}{{#unless @last}}, {{/unless}}{{/each}}</p>{{/if}}
+      {{#if known}}<p class="hint">{{localize "EMBERBORN.Settlement.Known"}} {{known}}</p>{{/if}}
+    </section>
+
+    {{! ---------- Projects under way ---------- }}
+    <section class="panel clan-step">
+      <header class="clan-header"><h3><i class="fa-solid fa-hammer"></i> {{localize "EMBERBORN.Project.UnderWayTitle"}}</h3></header>
+      <p class="hint">{{localize "EMBERBORN.Project.Hint"}}</p>
+      {{#unless activeProjects.length}}<p class="hint">{{localize "EMBERBORN.Project.NoneYet"}}</p>{{/unless}}
+      {{#each activeProjects as |p|}}
+        <div class="clan-project">
+          <span class="name">{{p.name}}</span>
+          <span class="tag">{{p.phaseLabel}} · {{p.skill}}</span>
+          <span>{{p.progressLabel}} → {{p.target}}</span>
+          <span class="hint">{{localize "EMBERBORN.Project.Days"}} {{p.days}}</span>
+          {{#if p.needsTimber}}<span class="warning">{{localize "EMBERBORN.Project.Waiting"}} {{p.timber}}</span>{{#if ../isGM}}<a data-action="payTimber" data-id="{{p.id}}" data-tooltip="{{localize 'EMBERBORN.Project.PayTimber'}}"><i class="fa-solid fa-tree"></i></a>{{/if}}{{/if}}
+          {{#if ../isGM}}<a data-action="removeProject" data-id="{{p.id}}" data-tooltip="{{localize 'EMBERBORN.Project.Remove'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </div>
+      {{/each}}
+    </section>
+
+    {{! ---------- Everything the clan can learn or build ---------- }}
+    {{#each groups as |g|}}
+      <section class="panel clan-step">
+        <header class="clan-header"><h3>{{g.label}}</h3></header>
+        {{#each g.projects as |p|}}
+          <div class="clan-catalog {{#if p.known}}known{{/if}}">
+            <div class="main">
+              <span class="name">{{p.name}}</span> <span class="tag">{{p.die}}</span>
+              {{#if p.timber}}<span class="tag">{{p.timber}} {{localize "EMBERBORN.Clan.Timber"}}</span>{{/if}}
+              {{#if p.researchOnly}}<span class="tag">{{localize "EMBERBORN.Project.ResearchOnly"}}</span>{{/if}}
+              {{#if p.built}}<span class="tag success">×{{p.built}}</span>{{/if}}
+              {{#if p.known}}<i class="fa-solid fa-check" data-tooltip="{{localize 'EMBERBORN.Project.Known'}}"></i>{{/if}}
+              <div class="hint">{{p.hint}}</div>
+            </div>
+            {{#if p.canStart}}<button type="button" data-action="startProject" data-key="{{p.key}}">{{localize "EMBERBORN.Project.Start"}}</button>
+            {{else if p.problem}}<span class="hint problem">{{p.problem}}</span>{{/if}}
+          </div>
+        {{/each}}
+      </section>
+    {{/each}}
+  {{/if}}
+
+  {{#if (eq tab "log")}}
+    <section class="panel clan-step">
+      {{#unless log.length}}<p class="hint">{{localize "EMBERBORN.Log.Empty"}}</p>{{/unless}}
+      <ol class="clan-log">{{#each log as |l|}}<li><span class="hint">{{l.dayLabel}}</span> {{l.text}}</li>{{/each}}</ol>
+    </section>
+  {{/if}}
+</div>

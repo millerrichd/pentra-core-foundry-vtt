@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Pentra: Sentius — additions to the core sheet and chat styles.
+   Uses the core's --pentra-* variables so light and dark themes both work.
+   ========================================================================== */
+
+.pentra.sentius,
+.pentra .sentius-tab,
+.pentra.chat-card.sentius {
+  --sentius-arcane: #8a63d2;
+  --sentius-arcane-soft: rgba(138, 99, 210, 0.14);
+}
+
+/* Module styles sit in a later cascade layer than the system's, so they beat the core's
+   ".tab:not(.active) { display: none }" whatever its specificity: only lay out the active tab. */
+.pentra .sentius-tab:not(.active) { display: none; }
+.pentra .sentius-tab.active { display: flex; flex-direction: column; gap: 0.6rem; }
+.pentra .sentius-tab .notice,
+.pentra.sentius .notice {
+  padding: 0.5rem 0.65rem;
+  border-left: 3px solid var(--sentius-arcane);
+  background: var(--sentius-arcane-soft);
+  border-radius: 3px;
+  margin: 0;
+}
+.pentra .sentius-tab .empty { padding: 0.35rem 0.25rem; list-style: none; }
+.pentra .rank-tag {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.3em;
+  text-align: center;
+  border-radius: 3px;
+  background: var(--pentra-panel);
+  font-size: var(--font-size-12, 12px);
+}
+.pentra .rating {
+  display: inline-block;
+  width: 1.4em;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 3px;
+  color: var(--sentius-arcane, #8a63d2);
+  border: 1px solid var(--sentius-arcane, #8a63d2);
+  font-size: var(--font-size-11, 11px);
+}
+.pentra .item-row.locked { opacity: 0.55; }
+
+/* ---------- Powers tab ---------- */
+
+.pentra .power-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.5rem;
+}
+.pentra .power-summary .stat { display: flex; flex-direction: column; gap: 0.15rem; }
+.pentra .power-summary .stat label { font-size: var(--font-size-11, 11px); text-transform: uppercase; color: var(--pentra-muted); }
+.pentra .power-summary .stat strong { font-size: var(--font-size-16, 16px); }
+.pentra .power-summary .icon-btn { align-self: flex-start; }
+.pentra .sentius-tab .power-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.pentra .sentius-tab .power-actions button { flex: 0 0 auto; width: auto; }
+.pentra .power-skill { margin-bottom: 0.4rem; }
+.pentra .power-skill-name { padding: 0.2rem 0; display: flex; gap: 0.4rem; align-items: center; }
+.pentra .power-list .untrained { margin: 0.2rem 0 0; }
+.pentra .deity-select { width: auto; flex: 0 0 auto; }
+.pentra .deity-titles { margin: 0.25rem 0; font-style: italic; color: var(--sentius-arcane); }
+.pentra .deity-takeaways { margin: 0; padding-left: 1.2rem; font-size: var(--font-size-12, 12px); }
+
+/* ---------- Core tabs: enchanted gear and shields ---------- */
+
+.pentra .sentius-enchanted { color: var(--sentius-arcane, #8a63d2); flex: 0 0 auto; padding: 0 0.25rem; }
+.pentra .sentius-enchanted[data-action] { cursor: pointer; }
+.pentra .sentius-block.active { color: var(--sentius-arcane, #8a63d2); }
+
+/* ---------- Power builder ---------- */
+
+.pentra.caster .window-content { padding: 0.6rem 0.75rem; }
+.pentra.caster .caster-body { display: flex; flex-direction: column; gap: 0.5rem; }
+.pentra.caster .form-fields select { flex: 1; min-width: 0; }
+.pentra.caster .power-card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+.pentra.caster .option-group {
+  border: 1px solid var(--pentra-border);
+  border-radius: 4px;
+  margin: 0.35rem 0;
+  padding: 0.25rem 0.5rem 0.35rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.1rem 0.6rem;
+}
+.pentra.caster .option-group legend { font-weight: bold; padding: 0 0.25rem; }
+.pentra.caster .option { display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+.pentra.caster .option .cp { margin-left: auto; color: var(--pentra-muted); font-size: var(--font-size-12, 12px); }
+.pentra.caster .option .cp::after { content: " CP"; }
+.pentra.caster .cast-preview {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background: var(--sentius-arcane-soft);
+}
+.pentra.caster .cast-preview div { display: flex; flex-direction: column; align-items: center; }
+.pentra.caster .cast-preview label { font-size: var(--font-size-11, 11px); text-transform: uppercase; color: var(--pentra-muted); }
+.pentra.caster .cast-preview strong { font-size: var(--font-size-16, 16px); }
+.pentra.caster footer.button-row { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+/* ---------- Chat ---------- */
+
+.pentra.chat-card.sentius .result.success { color: var(--pentra-success); font-weight: bold; }
+.pentra.chat-card.sentius .result.failure { color: var(--pentra-failure); font-weight: bold; }
+.pentra.chat-card.sentius .picks ul { list-style: none; margin: 0.25rem 0; padding: 0; font-size: var(--font-size-12, 12px); }
+.pentra.chat-card.sentius .picks li { display: flex; gap: 0.35rem; }
+.pentra.chat-card.sentius .picks li span:first-child { color: var(--pentra-muted); }
+.pentra.chat-card.sentius .effect-lines { margin: 0.3rem 0; padding-left: 1.1rem; }
+.pentra.chat-card.sentius .drain-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.3rem 0; }
+.pentra.chat-card.sentius .drain-line .dice-roll { flex: 1 0 100%; }
+.pentra.chat-card.sentius .card-buttons { display: flex; flex-direction: column; gap: 0.25rem; }

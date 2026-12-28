@@ -1,0 +1,120 @@
+{
+  "_id": "Xv368yeKyA5XsNkC",
+  "name": "Chimera",
+  "type": "npc",
+  "img": "icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 3
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>A fire-breathing hybrid monster with the front of a lion, a goat's head rising from its back, and a serpent for a tail.</p><p><strong>Talents:</strong></p><ul><li><strong>Fire Breath:</strong> Breathes fire in a cone in front of it; the cone reaches all adjacent within Close Range. 2 Wounds (even) [fire].</li></ul><p><strong>Attacks:</strong> Martial Arts 3; 1 Wound (even) [bite/claws]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 8,
+      "max": 8
+    },
+    "evasion": {
+      "base": 10
+    },
+    "initiativeDie": {
+      "value": 8
+    }
+  },
+  "items": [
+    {
+      "_id": "VPxSRGgWbdS3rlkK",
+      "name": "Fire Breath",
+      "type": "ability",
+      "img": "icons/creatures/abilities/dragon-fire-breath-orange.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!Xv368yeKyA5XsNkC.VPxSRGgWbdS3rlkK",
+      "system": {
+        "description": "<p>Breathes fire in a cone in front of it. Everyone it reaches makes a Routine Reflex check; a failure takes 2 Wounds and sets them Burning.</p>",
+        "kind": "resist",
+        "area": "Cone: all adjacent within Close",
+        "resistance": "reflex",
+        "difficulty": "routine",
+        "wounds": 2,
+        "ignoreArmor": false,
+        "fire": true,
+        "failText": "",
+        "followResistance": "",
+        "followDifficulty": "routine",
+        "followText": "",
+        "amount": 0
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Chimera",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/beast-horned-scaled-glowing-orange.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!Xv368yeKyA5XsNkC"
+}

@@ -1,0 +1,86 @@
+{
+  "_id": "vr4rfaM6DDWiES42",
+  "name": "Cat, Lion/Tiger",
+  "type": "npc",
+  "img": "icons/creatures/abilities/lion-roar-yellow.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 1
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 3,
+      "sneaking": 4
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>These are large cats that stalk prey in the prairies and forests.</p><p><strong>Talents:</strong></p><ul><li><strong>Pounce:</strong> The cat leaps on its prey, bringing its weight to bear on the target. If it succeeds on an Athletics check, it does +1 Wound with its claws.</li></ul><p><strong>Attacks:</strong> Martial Arts 3; 1 Wound (even) [bite/claw]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 11
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Cat, Lion/Tiger",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/abilities/lion-roar-yellow.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!vr4rfaM6DDWiES42"
+}

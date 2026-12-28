@@ -1,5 +1,5 @@
 import { PENTRA } from "../config.js";
-import { formatDie, VEHICLE_MODS } from "../rules.js";
+import { formatDie, VEHICLE_MODS, CHASE_WEAPON_BANDS } from "../rules.js";
 import { PentraFieldKitModel, PentraDiseaseModel } from "../models.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -59,6 +59,7 @@ export class PentraItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         traits: { "": "PENTRA.None", ...labelMap(PENTRA.traits) },
         increments: PENTRA.increments,
         ranges: PENTRA.rangeBands,
+        chaseRanges: { "": "PENTRA.Weapon.ChaseSame", ...Object.fromEntries(CHASE_WEAPON_BANDS.map(b => [b, `PENTRA.Chase.Band.${b}`])) },
         weaponCategories: PENTRA.weaponCategories,
         underwaterModes: PENTRA.underwater.modes,
         vehicleCategories: PENTRA.vehicleCategories,

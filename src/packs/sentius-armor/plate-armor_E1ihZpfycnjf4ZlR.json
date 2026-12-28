@@ -1,0 +1,40 @@
+{
+  "_id": "E1ihZpfycnjf4ZlR",
+  "_key": "!items!E1ihZpfycnjf4ZlR",
+  "name": "Plate Armor",
+  "type": "armor",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_medieval_armor_orange@512.webp",
+  "system": {
+    "description": "<p>Heavy plates fitted to a body: maximum protection for the most hindrance of movement.</p>",
+    "legal": true,
+    "ar": 5,
+    "size": "large",
+    "evasion": -3,
+    "cost": {
+      "die": 10,
+      "multiplier": 1
+    },
+    "layerable": false,
+    "heavy": false,
+    "durability": null,
+    "equipped": false,
+    "coverage": {
+      "torso": true,
+      "arms": true,
+      "legs": true,
+      "head": true
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

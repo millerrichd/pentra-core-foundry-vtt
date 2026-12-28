@@ -66,6 +66,13 @@
     <label>{{localize "PENTRA.Roll.Aim"}} (+2)</label>
     <input type="checkbox" name="aim">
   </div>
+  {{#if guided}}
+  <div class="form-group">
+    <label>{{localize "PENTRA.Roll.LockedOn"}}</label>
+    <input type="checkbox" name="lockedOn">
+  </div>
+  <p class="hint">{{localize "PENTRA.Roll.LockedOnHint"}}</p>
+  {{/if}}
   {{else}}
   <div class="form-group">
     <label>{{localize "PENTRA.Roll.AlliesOnTarget"}} (+1)</label>

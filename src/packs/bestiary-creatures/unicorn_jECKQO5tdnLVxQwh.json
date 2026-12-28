@@ -1,0 +1,85 @@
+{
+  "_id": "jECKQO5tdnLVxQwh",
+  "name": "Unicorn",
+  "type": "npc",
+  "img": "icons/creatures/mammals/unicorn-horned-white.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 1
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 1
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 2
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 1
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 3,
+      "martial_arts": 3
+    },
+    "languages": [],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>These magical horses with spiral horns are said to possess great magical potential.</p><p><strong>Talents:</strong></p><ul><li><strong>Faster movement:</strong> Can move Far/Very Far during combat, instead of Close/Far.</li><li><strong>Healing Horn:</strong> Anyone touched by the horn out of compassion heals half their missing wounds.</li></ul><p><strong>Attacks:</strong> Martial Arts 3; 1 Wound (even) [hooves/horn]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 11
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1700000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Unicorn",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/unicorn-horned-white.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!jECKQO5tdnLVxQwh"
+}

@@ -1,0 +1,40 @@
+{
+  "_id": "wqBFXqNnQMrdRHjF",
+  "_key": "!items!wqBFXqNnQMrdRHjF",
+  "name": "Breastplate Armor",
+  "type": "armor",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_medieval_armor_orange@512.webp",
+  "system": {
+    "description": "<p>Heavy plate formed to fit the torso; arms and legs are kept free for mobility.</p>",
+    "legal": true,
+    "ar": 4,
+    "size": "large",
+    "evasion": -2,
+    "cost": {
+      "die": 8,
+      "multiplier": 1
+    },
+    "layerable": false,
+    "heavy": false,
+    "durability": null,
+    "equipped": false,
+    "coverage": {
+      "torso": true,
+      "arms": false,
+      "legs": false,
+      "head": false
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 50000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.4"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_id": "8ubd8kPgJDcejHT6",
+  "_key": "!items!8ubd8kPgJDcejHT6",
+  "name": "Performance Kit",
+  "type": "fieldkit",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_field_kit_orange@512.webp",
+  "system": {
+    "description": "<p>Musical equipment to enable a performance, whether that be a lute, a flute, or a drum.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
+    "kitType": "performance",
+    "legal": true,
+    "size": "large",
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "usage": null,
+    "quantity": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

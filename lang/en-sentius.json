@@ -1,0 +1,199 @@
+{
+  "SENTIUS": {
+    "Skill": {
+      "arc_communication": "Communication",
+      "arc_creation": "Creation",
+      "arc_detection": "Detection",
+      "arc_illusion": "Illusion",
+      "arc_mechanisms": "Mechanisms",
+      "arc_movement": "Movement",
+      "arc_protection": "Protection",
+      "com_air": "Air",
+      "com_earth": "Earth",
+      "com_fire": "Fire",
+      "com_illumination": "Illumination",
+      "com_lore": "Lore",
+      "com_symbols": "Symbols",
+      "com_transformation": "Transformation",
+      "com_water": "Water",
+      "dei_body": "Body",
+      "dei_fauna": "Fauna",
+      "dei_flora": "Flora",
+      "dei_mind": "Mind",
+      "dei_paths": "Paths",
+      "dei_planar": "Planar",
+      "dei_spirit": "Spirit"
+    },
+    "Sheet": {
+      "Character": "Sentius Character Sheet",
+      "NPC": "Sentius NPC Sheet"
+    },
+    "List": {
+      "arcane": "Of Arcane",
+      "combined": "Of Combined",
+      "deity": "Of Divine"
+    },
+    "Tradition": {
+      "arcane": "Arcane",
+      "divine": "Divine",
+      "combined": "Combined only"
+    },
+    "Language": {
+      "arni": "Arni",
+      "eltarus": "Eltarus",
+      "lynid": "Lynid",
+      "maupinese": "Maupinese",
+      "panmin": "Panmin",
+      "plisk": "Plisk",
+      "talmanen": "Talmanen"
+    },
+    "Unit": {
+      "round": "round",
+      "rounds": "rounds",
+      "minute": "minute",
+      "minutes": "minutes",
+      "hour": "hour",
+      "hours": "hours",
+      "day": "day",
+      "days": "days",
+      "week": "week",
+      "weeks": "weeks",
+      "month": "month",
+      "months": "months"
+    },
+    "Power": {
+      "Tradition": "Tradition",
+      "OnlyOne": "{name} can't be taken: {other} is already this character's Power talent (only one is allowed).",
+      "SkillLocked": "{skill} is an {list} skill: this character's Power talent doesn't open it.",
+      "SkillNeedsTalent": "{skill} is an {list} skill: take Powers: Arcane or Powers: Divine first.",
+      "NoTraditionHint": "Take a Power talent to unlock powers: Powers: Arcane opens the Of Arcane and Of Combined skills; Powers: Divine opens Of Divine and Of Combined.",
+      "PABHint": "Power Attribute Bonus: durations (and how far back Mind's Lore reaches) are multiplied by it. At d12+0 duration powers have no effect.",
+      "RatingHint": "Skill rank 1 unlocks A-rated powers, rank 2 A–B … rank 6 A–F.",
+      "TrainHint": "Put ranks into a Power skill on the Skills tab to use its powers.",
+      "Untrained": "Not yet trained",
+      "NpcTraditionHint": "Choose this creature's tradition to cast: Arcane (Of Arcane and Of Combined), Divine (Of Divine and Of Combined) or Combined only (Of Combined, like the Bestiary's dragons). Then put ranks into its Power skills on the Stats tab (show all skills).",
+      "NpcTraditionTip": "An NPC has no Power talent: its tradition is set here."
+    },
+    "Deity": {
+      "Label": "Deity",
+      "Choose": "Choose a deity…",
+      "None": "Powers: Divine: choose the deity this character worships."
+    },
+    "Drain": {
+      "Short": "Drain",
+      "RestHint": "A night of rest (Camp, or a Day of rest on the Downtime tab) recovers all lost Drain.",
+      "RestNote": "Also ends enchantments made until dawn."
+    },
+    "Caster": {
+      "Title": "Power Builder",
+      "TitleFor": "Power Builder: {name}",
+      "Open": "Build a Power",
+      "Build": "Build and cast",
+      "Locked": "skill rank too low",
+      "Cast": "Cast",
+      "Save": "Save build",
+      "Update": "Save changes",
+      "SaveNew": "Save as new",
+      "BuildName": "Build name",
+      "Roll": "Roll",
+      "Odds": "Odds",
+      "OnDie": "on",
+      "NothingKnown": "No power available: train a Power skill first.",
+      "SavedNote": "Saved {name} to the Powers tab.",
+      "UpdatedNote": "Updated the saved power “{name}”.",
+      "Saved": {
+        "Title": "Saved builds",
+        "None": "Save a build from the Power Builder to cast it here with one click."
+      }
+    },
+    "Cast": {
+      "NoPower": "That power isn't available.",
+      "NoTradition": "{name} has no Power talent.",
+      "WrongTradition": "{name}'s Power talent doesn't open {power}.",
+      "Untrained": "{name} needs at least one rank in the skill for {power}.",
+      "RatingLocked": "{name}'s skill rank is too low for {power}.",
+      "Drained": "{name}'s Drain Die is spent: no powers until they rest or center.",
+      "Note": "{cp} CP · TN {tn} · Drain 1–{drain}",
+      "Success": "Success",
+      "Failure": "Failure",
+      "Build": "Build",
+      "DrainCheck": "usage check, drains on 1–{top}:",
+      "NoDrain": "no drain",
+      "ApplyDamage": "Apply {wounds} wounds",
+      "ApplyDirect": "Apply {wounds} wounds (ignores armor)",
+      "ApplyHeal": "Heal {n} wounds",
+      "ApplyCauterize": "Heal {n} wounds, then 1 wound",
+      "Resist": "Resist: {resistance}",
+      "ResistLabel": "{power}: resist with {resistance}"
+    },
+    "Effect": {
+      "Targets": "Targets: {n}",
+      "Self": "Target: the caster",
+      "Radius": "Radius: {band}",
+      "Duration": "Lasts {amount} {unit}.",
+      "NoDuration": "Power d12+0: duration powers have no effect.",
+      "UntilDestroyed": "Lasts until destroyed.",
+      "Back": "Reaches back {amount} {unit}.",
+      "Wall": "Wall: {size}.",
+      "Pace": "Flies up to {band} a move.",
+      "Armor": "+{ar} AR{heavy}.",
+      "Heavy": "heavy",
+      "Heal": "Heals {n} wounds.",
+      "Cauterize": "Heals {n} wounds, then burns for 1 wound.",
+      "Stats": "Attributes and resistances: {stats}.",
+      "SkillBonus": "Skill rank: {n}.",
+      "Usage": "Usage die: {die}.",
+      "Resist": "Resisted with {resistance} at {mod} against TN {tn}.",
+      "AnyResistance": "the resistance the GM names",
+      "Damage": "Deals {wounds} wounds: {profile}",
+      "Weapon": "Its attack: {profile}.",
+      "IgnoresArmor": "Ignores armor.",
+      "Hardened": "hardened",
+      "HardenedNote": "Hardened: only Breaching weapons get through it."
+    },
+    "Enchant": {
+      "Button": "Enchant an item",
+      "DowntimeHint": "Work on a Project: an unskilled Power roll enchants a weapon (+1 to hit) or armor (+1 AR) until dawn, or for good at the cost of a level of Power.",
+      "Title": "Enchant an item: {name}",
+      "Hint": "Roll an unskilled Power check against the standard target number. On a success the item is enchanted until the next dawn.",
+      "Item": "Item",
+      "MakePermanent": "Make it permanent",
+      "PermanentHint": "Permanent: on a success the caster sacrifices one level of Power (now {power}).",
+      "Roll": "Roll Power",
+      "RollLabel": "Enchant {item}",
+      "RollNote": "Unskilled Power check · until dawn",
+      "RollNotePermanent": "Unskilled Power check · permanent (costs a level of Power)",
+      "Kind": {
+        "hit": "+1 to hit",
+        "ar": "+1 AR"
+      },
+      "Label": {
+        "hit": "+{bonus} to hit, {when}",
+        "ar": "+{bonus} AR, {when}"
+      },
+      "UntilDawn": "until dawn",
+      "Permanent": "permanent",
+      "Done": "{name} enchants {item}: {effect}.",
+      "DonePermanent": "{name} enchants {item} for good ({effect}), giving up a level of Power (now {power}).",
+      "Failed": "{name} fails to enchant {item}.",
+      "Faded": "Dawn breaks: the enchantment fades from {name}'s {items}.",
+      "HitPart": "Enchanted ({name})",
+      "RemoveHint": "click to remove the enchantment (GM)",
+      "NotCaster": "{name} needs Powers: Arcane or Powers: Divine to enchant.",
+      "NoItems": "{name} has no weapon or armor that can be enchanted.",
+      "WrongItem": "Only weapons and armor can be enchanted.",
+      "Already": "{item} is already enchanted for good.",
+      "AlreadyToday": "{item} is already enchanted until dawn. Choose Make it permanent to make it last.",
+      "NoPowerToGive": "{name}'s Power is d12+0: there is no level left to sacrifice."
+    },
+    "Shield": {
+      "Block": "Block: +{ar} AR on {locations}",
+      "Blocking": "Blocking: +{ar} AR on {locations} (click to stop)"
+    }
+  },
+  "PENTRA": {
+    "Tab": {
+      "powers": "Powers"
+    }
+  }
+}

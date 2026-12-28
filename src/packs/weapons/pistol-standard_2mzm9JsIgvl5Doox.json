@@ -1,0 +1,41 @@
+{
+  "_id": "2mzm9JsIgvl5Doox",
+  "_key": "!items!2mzm9JsIgvl5Doox",
+  "name": "Pistol, Standard",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_range_weapons_orange@512.webp",
+  "system": {
+    "description": "<p>This pistol is designed for one-handed use. The standard model does acceptable damage to lightly armored people.</p>",
+    "heavy": false,
+    "reloadActions": 0,
+    "category": "ranged",
+    "skill": "shooting",
+    "wounds": 1,
+    "increment": "even",
+    "range": "close",
+    "hands": 1,
+    "size": "normal",
+    "legal": false,
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "slot": "stowed",
+    "underwater": "reduced",
+    "breaching": false,
+    "splash": false,
+    "guided": false
+  },
+  "effects": [],
+  "folder": "S696u7ghSYR924b3",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.1.0"
+  }
+}

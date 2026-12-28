@@ -1,0 +1,86 @@
+{
+  "_id": "lQWk1lnZxFZq0DZc",
+  "name": "Cat, House",
+  "type": "npc",
+  "img": "icons/creatures/mammals/cat-hunched-glowing-red.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 1
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 2,
+      "martial_arts": 0,
+      "sneaking": 4
+    },
+    "languages": [],
+    "size": "tiny",
+    "strengthClass": "",
+    "notes": "<p>This is your more traditional house cat that would be kept as a pet.</p><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [bite/claw]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 12
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Cat, House",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/cat-hunched-glowing-red.webp"
+    },
+    "width": 0.5,
+    "height": 0.5
+  },
+  "_key": "!actors!lQWk1lnZxFZq0DZc"
+}

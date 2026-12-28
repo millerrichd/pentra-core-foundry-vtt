@@ -1,0 +1,32 @@
+{
+  "_id": "eYAbcYLQ9Wo2sMsk",
+  "_key": "!items!eYAbcYLQ9Wo2sMsk",
+  "name": "Calari (Half-Elves)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>The half-breed ancestry between Caldien and Eltari; they have features of both. They find it easier to live with the Caldien, especially since the Eltari have exiled them from their lands.</p><p><strong>Features:</strong> Attribute Boost: your choice of Charm or Finesse (asked when the ancestry is added).</p><p>Language: Eltarus at 4 (set when the ancestry is added).</p>",
+    "attributeBoost": "",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "eltarus",
+      "boostChoice": [
+        "charm",
+        "finesse"
+      ]
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

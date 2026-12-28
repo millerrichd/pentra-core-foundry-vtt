@@ -1,0 +1,31 @@
+{
+  "_id": "OX2kNujfNPYhCgqV",
+  "_key": "!items!OX2kNujfNPYhCgqV",
+  "name": "Damage Boost, Basic",
+  "type": "deckmodule",
+  "img": "systems/pentra-core-foundry-vtt/assets/edgeliner/noun_cyberdeck_module_orange@512.webp",
+  "system": {
+    "description": "<p>A CyberDeck module. Only one module of each kind (basic or superior) can be installed in a deck at a time.</p>",
+    "cost": {
+      "die": 6,
+      "multiplier": 2
+    },
+    "legal": true,
+    "slot": "damage",
+    "value": 1,
+    "range": "close",
+    "installedIn": ""
+  },
+  "effects": [],
+  "folder": "ecGEQkenQ0X8J5F4",
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.1"
+  }
+}

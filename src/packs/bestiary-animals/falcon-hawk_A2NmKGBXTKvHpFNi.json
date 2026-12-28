@@ -1,0 +1,84 @@
+{
+  "_id": "A2NmKGBXTKvHpFNi",
+  "name": "Falcon/Hawk",
+  "type": "npc",
+  "img": "icons/creatures/birds/raptor-owl-flying-moon.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 1
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 1,
+      "awareness": 3,
+      "martial_arts": 1,
+      "sneaking": 2
+    },
+    "languages": [],
+    "size": "small",
+    "strengthClass": "",
+    "notes": "<p>Smaller birds of prey that hunt the small game.</p><p><strong>Hindrances:</strong></p><ul><li><strong>Reduced movement on land:</strong> They can only move Very Close/Close on land.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Flight:</strong> The falcon/hawk can fly up to Close/Far range.</li></ul><p><strong>Attacks:</strong> Martial Arts 1; 1 Wound (odd) [claws]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 12
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Falcon/Hawk",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/birds/raptor-owl-flying-moon.webp"
+    }
+  },
+  "_key": "!actors!A2NmKGBXTKvHpFNi"
+}

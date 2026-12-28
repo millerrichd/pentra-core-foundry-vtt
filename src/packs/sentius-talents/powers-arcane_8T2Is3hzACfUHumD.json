@@ -1,0 +1,29 @@
+{
+  "_id": "8T2Is3hzACfUHumD",
+  "_key": "!items!8T2Is3hzACfUHumD",
+  "name": "Powers: Arcane",
+  "type": "talent",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_talent_orange@512.webp",
+  "system": {
+    "description": "<p><strong>Restrictions:</strong> No other Powers talent.</p><p>You took the studious route to magic, and as such unlock the power of arcane. You gain access to the Of Arcane and Of Combined spell lists.</p>",
+    "trait": "",
+    "delta": 0,
+    "requires": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "power": "arcane"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

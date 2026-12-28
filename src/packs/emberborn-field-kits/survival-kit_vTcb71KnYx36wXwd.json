@@ -1,0 +1,31 @@
+{
+  "_id": "vTcb71KnYx36wXwd",
+  "_key": "!items!vTcb71KnYx36wXwd",
+  "name": "Survival Kit",
+  "type": "fieldkit",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_field_kit_orange@512.webp",
+  "system": {
+    "description": "<p>Shelter, fire, food/water basics, and navigation.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
+    "kitType": "survival",
+    "legal": true,
+    "size": "normal",
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "usage": null,
+    "quantity": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

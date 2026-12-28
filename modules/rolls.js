@@ -308,7 +308,8 @@ async function promptCheck(actor, { label, tn, isAttack, canSpendEdge, penalty, 
       [k, `${loc(v.label)} (${v.modifier >= 0 ? "+" : ""}${v.modifier})`])),
     cover: PENTRA.situationalModifiers.cover.options,
     light: PENTRA.situationalModifiers.light.options,
-    isRanged: weapon && weapon.system.category !== "melee"
+    isRanged: weapon && weapon.system.category !== "melee",
+    guided: !!weapon?.system.guided
   });
   return DialogV2.wait({
     window: { title: fmt("PENTRA.Roll.DialogTitle", { label }), icon: "fa-solid fa-dice-d12" },
@@ -451,6 +452,8 @@ export async function rollCheck(actor, spec) {
       if (k === "cover") rangeCover += v;
     }
     if (opts.aim) { modifier += 2; parts.push(`${loc("PENTRA.Roll.Aim")} +2`); }
+    // Guided (core v0.15): a lock-on (an action spent beforehand) gives advantage.
+    if (opts.lockedOn && spec.weapon?.system.guided) parts.push(loc("PENTRA.Roll.LockedOn"));
     const add = (value, label) => { if (value) { modifier += value; parts.push(`${label} ${value > 0 ? "+" : ""}${value}`); } };
     if (isRanged && opts.band && RANGE_BANDS.includes(opts.band)) {
       const { range, inMelee } = rangePenalty(preferred, opts.band) ?? { range: 0, inMelee: 0 };
@@ -480,7 +483,8 @@ export async function rollCheck(actor, spec) {
   // Advantage: dialog choice plus optionally spending 2 Edge, which counts as one more source of advantage.
   const choice = Number(opts.advantage) || 0;
   const spendEdge = isCharacter && opts.spendEdge && actor.system.edge.value >= 2;
-  const adv = netAdvantage((choice > 0 ? 1 : 0) + (spendEdge ? 1 : 0) + ctx.advantages, (choice < 0 ? 1 : 0) + ctx.disadvantages);
+  const lockedOn = isAttack && !!opts.lockedOn && !!spec.weapon?.system.guided;
+  const adv = netAdvantage((choice > 0 ? 1 : 0) + (spendEdge ? 1 : 0) + (lockedOn ? 1 : 0) + ctx.advantages, (choice < 0 ? 1 : 0) + ctx.disadvantages);
 
   // Target number: the chosen difficulty tier (a resistance only allows Routine or Stressed); otherwise the number given.
   let difficultyLabel = null;
@@ -557,6 +561,8 @@ export async function rollCheck(actor, spec) {
         + (strong.bonus ? ` · ${fmt("PENTRA.Strength.DamageNote", { cls: loc(PENTRA.creatureSizes[strong.cls]), bonus: `${strong.bonus > 0 ? "+" : ""}${strong.bonus}` })}` : ""),
       // Burning weapons (flamethrowers) set what they hit on fire.
       burning: !!spec.weapon?.system.burning,
+      // Splash (core v0.15): everyone within Close of the target takes half.
+      splash: !!spec.weapon?.system.splash,
       // Poisoned weapons (a venomous bite or tail): the target resists or is poisoned.
       poison: spec.weapon?.system.poison ?? 0,
       weapon: spec.weapon?.name ?? null,
@@ -747,14 +753,16 @@ async function locationEffect(actor, location) {
 }
 
 /**
- * End-of-turn lingering damage. Burning: 1 wound unless the flames are out (remove the status). Poisoned: a
- * Fortitude check first; a success ends the poison, a failure deals 1 wound. Both ignore armor. Called once, on the active GM's client.
+ * End-of-turn lingering damage. Burning: 1 wound unless the flames are out (remove the status); armor blocks it and
+ * makes its durability check as for any hit (core v0.15). Poisoned: a Fortitude check first; a success ends the poison,
+ * a failure deals 1 wound, which ignores armor. Called once, on the active GM's client.
  */
 export async function lingeringDamage(actor) {
   // Nothing more to lose at 0 Health (the dying count is already running).
   if (!actor?.system.health || actor.system.health.value <= 0 || actor.statuses.has("dead")) return;
   if (actor.statuses.has("burning")) {
-    await applyWounds(actor, 1, "torso", { direct: true, fire: true, source: loc("PENTRA.Status.burning") });
+    // Not a weapon, so hardened armor counts as ordinary armor (the breaching flag).
+    await applyWounds(actor, 1, "torso", { fire: true, breaching: true, source: loc("PENTRA.Status.burning") });
   }
   if (actor.statuses.has("poisoned") && actor.system.resistances && !actor.statuses.has("dead")) {
     const msg = await rollCheck(actor, {

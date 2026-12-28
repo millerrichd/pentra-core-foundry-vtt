@@ -1,0 +1,28 @@
+<div class="pentra chat-card sentius power-card-chat">
+  <header class="card-header">
+    <h3><i class="fa-solid fa-hand-sparkles"></i> {{title}}</h3>
+    <span class="hint"><span class="rating">{{rating}}</span> {{skill}}</span>
+  </header>
+  <p class="result {{#if success}}success{{else}}failure{{/if}}">{{#if success}}{{localize "SENTIUS.Cast.Success"}}{{else}}{{localize "SENTIUS.Cast.Failure"}}{{/if}} · CP {{cp}} · TN {{tn}}</p>
+  <details class="picks"><summary>{{localize "SENTIUS.Cast.Build"}}</summary>
+    <ul>{{#each picks}}<li><span>{{group}}</span> <strong>{{option}}</strong> <span class="hint">{{cp}}</span></li>{{/each}}</ul>
+    <p class="hint">{{text}}</p>
+  </details>
+  {{#if success}}{{#if lines.length}}<ul class="effect-lines">{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/if}}{{/if}}
+  <div class="drain-line">
+    <strong>{{localize "PENTRA.Trait.drainDie"}}</strong> {{localize "SENTIUS.Cast.DrainCheck" top=drain.top}}
+    {{{drain.rollHTML}}}
+    {{#if drain.drained}}<span class="warning">{{drain.from}} → {{drain.to}}</span>{{else}}<span>{{localize "SENTIUS.Cast.NoDrain"}}</span>{{/if}}
+  </div>
+  <div class="card-buttons">
+    {{#if damage}}
+      {{#if damage.direct}}
+      <button type="button" data-sentius-action="apply-direct"><i class="fa-solid fa-burst"></i> {{localize "SENTIUS.Cast.ApplyDirect" wounds=damage.wounds}}</button>
+      {{else}}
+      <button type="button" data-pentra-action="apply-damage"><i class="fa-solid fa-burst"></i> {{localize "SENTIUS.Cast.ApplyDamage" wounds=damage.wounds}}</button>
+      {{/if}}
+    {{/if}}
+    {{#if healing}}<button type="button" data-sentius-action="apply-heal"><i class="fa-solid fa-heart-pulse"></i> {{#if cauterize}}{{localize "SENTIUS.Cast.ApplyCauterize" n=healing}}{{else}}{{localize "SENTIUS.Cast.ApplyHeal" n=healing}}{{/if}}</button>{{/if}}
+    {{#each resist}}<button type="button" data-sentius-action="resist" data-resistance="{{key}}"><i class="fa-solid fa-shield-halved"></i> {{localize "SENTIUS.Cast.Resist" resistance=label}} ({{pentraSigned ../resistMod}})</button>{{/each}}
+  </div>
+</div>

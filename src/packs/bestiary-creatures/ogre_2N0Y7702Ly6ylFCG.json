@@ -1,0 +1,176 @@
+{
+  "_id": "2N0Y7702Ly6ylFCG",
+  "name": "Ogre",
+  "type": "npc",
+  "img": "icons/creatures/magical/humanoid-silhouette-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 2
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 2,
+      "martial_arts": 0,
+      "melee_weapons": 2
+    },
+    "languages": [
+      {
+        "name": "One of Choice",
+        "value": 4,
+        "native": false,
+        "free": false
+      }
+    ],
+    "size": "large",
+    "strengthClass": "",
+    "notes": "<p>A large, bulbous humanoid that is super strong and typically green or pale-skinned.</p><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [punch]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 10,
+      "max": 10
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 4
+    }
+  },
+  "items": [
+    {
+      "_id": "lmR0b6g8mZA6rS9j",
+      "name": "Leather Armor",
+      "type": "armor",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_medieval_armor_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!2N0Y7702Ly6ylFCG.lmR0b6g8mZA6rS9j",
+      "system": {
+        "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
+        "legal": true,
+        "ar": 2,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": false
+        },
+        "evasion": -1,
+        "size": "normal",
+        "cost": {
+          "die": 6,
+          "multiplier": 1
+        },
+        "layerable": false,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "8NyEr6FqpnkRGZ8j",
+      "name": "Club",
+      "type": "weapon",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!2N0Y7702Ly6ylFCG.8NyEr6FqpnkRGZ8j",
+      "system": {
+        "description": "<p>A heavy wooden club.</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "melee_weapons",
+        "wounds": 1,
+        "increment": "odd",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 0,
+        "reloadActions": 0,
+        "underwater": "swing",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Ogre",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/magical/humanoid-silhouette-green.webp"
+    },
+    "width": 2,
+    "height": 2
+  },
+  "_key": "!actors!2N0Y7702Ly6ylFCG"
+}

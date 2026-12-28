@@ -628,10 +628,15 @@ export const chaseDistance = (a, b) => Math.min(Math.abs(a - b), CHASE_ESCAPE);
  * How far a weapon reaches in a chase, in bands. Personal weapons (and bombs) work only at Drive-by; mounted machine
  * guns out to Very Close, rockets/torpedoes to Close, guided missiles to Far.
  */
-export function chaseReach({ category, range } = {}) {
+export function chaseReach({ category, range, chaseRange } = {}) {
   if (category !== "vehicle") return 0;
+  // The range band chart, not the equipment range (that is for tactical combat): chaseRange when set.
+  if (chaseRange && CHASE_BANDS.includes(chaseRange)) return Math.min(CHASE_BANDS.indexOf(chaseRange), 4);
   return { melee: 0, veryClose: 1, close: 2, far: 3, veryFar: 4 }[range] ?? 0;
 }
+
+/** Bands a vehicle weapon's chase reach can be set to (Impact/Drive-by to Very Far). */
+export const CHASE_WEAPON_BANDS = ["driveBy", "veryClose", "close", "far", "veryFar"];
 
 /**
  * Move a vehicle `bands` along its facing (up = toward Escape top). The anchor never leaves its row: when it moves,

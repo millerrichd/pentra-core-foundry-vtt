@@ -1,0 +1,218 @@
+{
+  "_id": "7FXRKn202ABqijnc",
+  "name": "Hill Giant",
+  "type": "npc",
+  "img": "icons/creatures/magical/humanoid-giant-forest-blue.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 3
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 2,
+      "melee_weapons": 3,
+      "thrown": 2
+    },
+    "languages": [
+      {
+        "name": "One of Choice",
+        "value": 4,
+        "native": false,
+        "free": false
+      }
+    ],
+    "size": "huge",
+    "strengthClass": "",
+    "notes": "<p>These towering humanoids usually carry clubs. They are low on intelligence and like the taste of humanoid flesh.</p><p><strong>Attacks:</strong> Martial Arts 2; 1 Wound (even) [punch]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 20,
+      "max": 20
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 4
+    }
+  },
+  "items": [
+    {
+      "_id": "drTXmpGgoy9c03zI",
+      "name": "Leather Armor",
+      "type": "armor",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_medieval_armor_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!7FXRKn202ABqijnc.drTXmpGgoy9c03zI",
+      "system": {
+        "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
+        "legal": true,
+        "ar": 2,
+        "coverage": {
+          "torso": true,
+          "arms": true,
+          "legs": true,
+          "head": false
+        },
+        "evasion": -1,
+        "size": "normal",
+        "cost": {
+          "die": 6,
+          "multiplier": 1
+        },
+        "layerable": false,
+        "heavy": false,
+        "hardened": false,
+        "durability": 8,
+        "equipped": true
+      }
+    },
+    {
+      "_id": "0VKyHHBbvUzEXUou",
+      "name": "Club",
+      "type": "weapon",
+      "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!7FXRKn202ABqijnc.0VKyHHBbvUzEXUou",
+      "system": {
+        "description": "<p>A heavy wooden club.</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "melee_weapons",
+        "wounds": 1,
+        "increment": "odd",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 0,
+        "reloadActions": 0,
+        "underwater": "swing",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    },
+    {
+      "_id": "8zUiSptznfuuvj7H",
+      "name": "Rocks",
+      "type": "weapon",
+      "img": "icons/commodities/stone/boulder-grey.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 300000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!7FXRKn202ABqijnc.8zUiSptznfuuvj7H",
+      "system": {
+        "description": "<p>Large rocks hurled at a foe.</p>",
+        "legal": true,
+        "category": "ranged",
+        "skill": "thrown",
+        "wounds": 2,
+        "increment": "odd",
+        "range": "close",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 0,
+        "reloadActions": 0,
+        "underwater": "reduced",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Hill Giant",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/magical/humanoid-giant-forest-blue.webp"
+    },
+    "width": 3,
+    "height": 3
+  },
+  "_key": "!actors!7FXRKn202ABqijnc"
+}

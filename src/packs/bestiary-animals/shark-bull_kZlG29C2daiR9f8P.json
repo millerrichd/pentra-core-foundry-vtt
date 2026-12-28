@@ -1,0 +1,84 @@
+{
+  "_id": "kZlG29C2daiR9f8P",
+  "name": "Shark, Bull",
+  "type": "npc",
+  "img": "icons/creatures/fish/fish-shark-swimming.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 1,
+      "sneaking": 2
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>This covers smaller bull sharks and white tips.</p><p><strong>Hindrances:</strong></p><ul><li><strong>No land movement:</strong> It cannot move on land.</li></ul><p><strong>Talents:</strong></p><ul><li><strong>Aquatic:</strong> Can swim Close/Far without a swimming check.</li></ul><p><strong>Attacks:</strong> Martial Arts 1; 1 Wound (odd) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 12
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1700000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Shark, Bull",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/fish/fish-shark-swimming.webp"
+    }
+  },
+  "_key": "!actors!kZlG29C2daiR9f8P"
+}

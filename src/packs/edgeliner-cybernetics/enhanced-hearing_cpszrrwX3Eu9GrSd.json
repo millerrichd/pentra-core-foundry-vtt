@@ -1,0 +1,36 @@
+{
+  "_id": "cpszrrwX3Eu9GrSd",
+  "_key": "!items!cpszrrwX3Eu9GrSd",
+  "name": "Enhanced Hearing",
+  "type": "cyberware",
+  "img": "systems/pentra-core-foundry-vtt/assets/edgeliner/noun_cybernetic_orange@512.webp",
+  "system": {
+    "description": "<p>Modification allows the character to pick up whispers up to 200 yards away. Grants advantage on hearing checks (choose advantage in the roll dialog).</p>",
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "legal": true,
+    "strain": 1,
+    "effect": "none",
+    "attribute": "",
+    "resistance": "",
+    "location": "arms",
+    "skill": "",
+    "slotted": false,
+    "usage": null,
+    "disabled": 0
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.1"
+  }
+}

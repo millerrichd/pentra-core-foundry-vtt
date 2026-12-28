@@ -1,0 +1,118 @@
+{
+  "_id": "ftcemvmOzECMkO2i",
+  "name": "Ooze",
+  "type": "npc",
+  "img": "icons/creatures/slimes/slime-movement-pseudopods-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 1
+      },
+      "mind": {
+        "rank": 1
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 2,
+      "awareness": 1,
+      "martial_arts": 0
+    },
+    "languages": [],
+    "size": "medium",
+    "strengthClass": "",
+    "notes": "<p>A slime with enough awareness to move and consume; it always hungers and is not subtle.</p><p><strong>Talents:</strong></p><ul><li><strong>Split:</strong> When attacked with a slashing weapon, it splits into two slimes; each has the health total it had after the attack.</li><li><strong>Resistance:</strong> For any physical attack it resists, it takes half the wound count, rounded down.</li></ul><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [pseudopod]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 10,
+      "max": 10
+    },
+    "evasion": {
+      "base": 8
+    },
+    "initiativeDie": {
+      "value": 4
+    }
+  },
+  "items": [
+    {
+      "_id": "AYp2DI2XrIDRcKQI",
+      "name": "Resistance",
+      "type": "ability",
+      "img": "icons/creatures/slimes/slime-bubble-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!ftcemvmOzECMkO2i.AYp2DI2XrIDRcKQI",
+      "system": {
+        "description": "<p>For any physical attack it resists, it takes half the wound count, rounded down.</p>",
+        "kind": "halveWounds",
+        "area": "",
+        "resistance": "",
+        "difficulty": "routine",
+        "wounds": 0,
+        "ignoreArmor": false,
+        "fire": false,
+        "failText": "",
+        "followResistance": "",
+        "followDifficulty": "routine",
+        "followText": "",
+        "amount": 0
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 1300000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Ooze",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/slimes/slime-movement-pseudopods-green.webp"
+    }
+  },
+  "_key": "!actors!ftcemvmOzECMkO2i"
+}

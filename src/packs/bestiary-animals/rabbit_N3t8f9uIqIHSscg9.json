@@ -1,0 +1,86 @@
+{
+  "_id": "N3t8f9uIqIHSscg9",
+  "name": "Rabbit",
+  "type": "npc",
+  "img": "icons/creatures/mammals/rabbit-movement-glowing-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 0
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 1,
+      "awareness": 2,
+      "martial_arts": 0,
+      "sneaking": 5
+    },
+    "languages": [],
+    "size": "tiny",
+    "strengthClass": "",
+    "notes": "<p>Small game that is typically eaten in the wild.</p><p><strong>Attacks:</strong> Martial Arts 0; 1 Wound (odd) [kick]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 9
+    },
+    "initiativeDie": {
+      "value": 4
+    }
+  },
+  "items": [],
+  "effects": [],
+  "folder": null,
+  "sort": 1600000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Rabbit",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/mammals/rabbit-movement-glowing-green.webp"
+    },
+    "width": 0.5,
+    "height": 0.5
+  },
+  "_key": "!actors!N3t8f9uIqIHSscg9"
+}

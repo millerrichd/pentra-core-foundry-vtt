@@ -1,0 +1,42 @@
+{
+  "_id": "EGsyx0RWc23XYeqQ",
+  "_key": "!items!EGsyx0RWc23XYeqQ",
+  "name": "Machine Gun, Standard",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>This machine gun is designed to eat through armored people.</p><p>Takes 1 mount spot. Bought separately from the vehicle; reloads at a hangar or garage but still requires a Reloading Kit.</p>",
+    "heavy": false,
+    "reloadActions": 0,
+    "category": "vehicle",
+    "skill": "heavy_weapons",
+    "wounds": 3,
+    "increment": "even",
+    "range": "close",
+    "hands": 0,
+    "size": "large",
+    "legal": false,
+    "cost": {
+      "die": 8,
+      "multiplier": 2
+    },
+    "slot": "stowed",
+    "underwater": "reduced",
+    "breaching": false,
+    "splash": false,
+    "guided": false,
+    "chaseRange": "veryClose"
+  },
+  "effects": [],
+  "folder": "FlI0nj7g6sqU6jHg",
+  "sort": 0,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.1.0"
+  }
+}

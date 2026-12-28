@@ -15,6 +15,36 @@ const SYSTEM = "pentra-core-foundry-vtt";
 const loc = key => game.i18n.localize(key);
 const fmt = (key, data) => game.i18n.format(key, data);
 
+/** Ask which attribute an ancestry's choice boost goes to. */
+async function chooseBoost(name, choices) {
+  return foundry.applications.api.DialogV2.wait({
+    window: { title: fmt("PENTRA.Ancestry.ChooseTitle", { name }) },
+    content: `<p>${foundry.utils.escapeHTML(fmt("PENTRA.Ancestry.ChooseBoost", { name }))}</p>`,
+    buttons: choices.map((key, i) => ({
+      action: key, label: loc(PENTRA.attributes[key]), default: i === 0, callback: () => key
+    })),
+    rejectClose: false
+  });
+}
+
+/**
+ * An ancestry with a choice of boost keeps its boost blank until it's added to a character, so the item sheet would
+ * read "None": show the choice instead (the blank option still means "ask when added").
+ */
+export function onRenderAncestrySheet(sheet, element) {
+  const item = sheet.document;
+  if (item?.type !== "ancestry" || item.system.attributeBoost) return;
+  const choices = item.getFlag(SYSTEM, "boostChoice") ?? [];
+  if (!choices.length) return;
+  const label = fmt("PENTRA.Ancestry.ChoiceLabel", {
+    choices: choices.map(k => loc(PENTRA.attributes[k])).join(loc("PENTRA.Ancestry.Or"))
+  });
+  const option = element.querySelector('select[name="system.attributeBoost"] option[value=""]');
+  if (option) option.textContent = label;
+  const hint = option?.closest(".form-group")?.querySelector(".hint");
+  if (hint) hint.textContent = loc("PENTRA.Ancestry.ChoiceHint");
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Actor                                                                     */
 /* -------------------------------------------------------------------------- */
@@ -422,6 +452,15 @@ export class PentraItem extends Item {
       return false;
     }
     if (actor.type !== "character") return;
+    // An ancestry with a choice of boost (Sentius's Calari, Emberborn's Human) asks which, and becomes that boost.
+    if (this.type === "ancestry" && !this.system.attributeBoost) {
+      const choices = this.getFlag(SYSTEM, "boostChoice") ?? [];
+      if (choices.length) {
+        const boost = await chooseBoost(this.name, choices);
+        if (!boost) return false;
+        this.updateSource({ "system.attributeBoost": boost });
+      }
+    }
     if (PURCHASED_TYPES.includes(this.type)) {
       if (!options.pentraBypass && (await this.#acquire(actor, user)) === false) return false;
       if (this.type === "weapon") this.#assignWeaponSlot(actor);

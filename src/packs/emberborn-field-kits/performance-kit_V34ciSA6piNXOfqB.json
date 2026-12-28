@@ -1,0 +1,31 @@
+{
+  "_id": "V34ciSA6piNXOfqB",
+  "_key": "!items!V34ciSA6piNXOfqB",
+  "name": "Performance Kit",
+  "type": "fieldkit",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_field_kit_orange@512.webp",
+  "system": {
+    "description": "<p>Musical equipment to enable a performance, whether that be a guitar, a portable keyboard, or a drum.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
+    "kitType": "performance",
+    "legal": true,
+    "size": "large",
+    "cost": {
+      "die": 6,
+      "multiplier": 1
+    },
+    "usage": null,
+    "quantity": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

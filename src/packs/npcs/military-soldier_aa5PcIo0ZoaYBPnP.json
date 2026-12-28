@@ -132,11 +132,11 @@
     },
     {
       "_id": "wzabIFYthyJZlahG",
-      "name": "Rifle, Medium",
+      "name": "Rifle, Standard",
       "type": "weapon",
       "img": "icons/weapons/guns/rifle-assault-bayonet.webp",
       "system": {
-        "description": "<p>This rifle is designed for two-handed use. The medium model is designed to punch through light armor.</p>",
+        "description": "<p>This rifle is designed for two-handed use. The standard model is designed to punch through light armor.</p>",
         "heavy": false,
         "reloadActions": 0,
         "category": "ranged",

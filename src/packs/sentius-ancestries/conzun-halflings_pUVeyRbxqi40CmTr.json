@@ -1,0 +1,28 @@
+{
+  "_id": "pUVeyRbxqi40CmTr",
+  "_key": "!items!pUVeyRbxqi40CmTr",
+  "name": "Conzun (Halflings)",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>These pint-sized sea captains live along a desolate plain and must serve six years in the royal navy before becoming citizens. Their standing military escorts wood shipments from far away to the sea for shipbuilding. They are the best sailors west of the main continent, matched only by the Tarnik of the east.</p><p><strong>Features:</strong> Attribute Boost: Finesse.</p><p>Language: Panmin at 4, and Eltarus at 3 (set when the ancestry is added).</p>",
+    "attributeBoost": "finesse",
+    "size": "small"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "panmin"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

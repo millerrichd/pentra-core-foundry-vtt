@@ -1,0 +1,39 @@
+{
+  "_id": "mcRS9MWXtNq1Ev6r",
+  "_key": "!items!mcRS9MWXtNq1Ev6r",
+  "name": "Pike",
+  "type": "weapon",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_melee_weapon_orange@512.webp",
+  "system": {
+    "description": "<p>A very long spear designed to stop cavalry charges.</p><p>It adds reach, letting you strike Very Close instead of only Melee.</p>",
+    "heavy": false,
+    "burning": false,
+    "reloadActions": 0,
+    "category": "melee",
+    "skill": "melee_weapons",
+    "wounds": 1,
+    "increment": "odd",
+    "range": "veryClose",
+    "hands": 2,
+    "size": "large",
+    "legal": true,
+    "cost": {
+      "die": 6,
+      "multiplier": 2
+    },
+    "slot": "stowed",
+    "underwater": "reduced"
+  },
+  "effects": [],
+  "folder": "lpSDdnlgRXvpBq0K",
+  "sort": 1500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}

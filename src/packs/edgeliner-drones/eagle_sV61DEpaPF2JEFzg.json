@@ -1,0 +1,67 @@
+{
+  "_id": "sV61DEpaPF2JEFzg",
+  "_key": "!actors!sV61DEpaPF2JEFzg",
+  "name": "Eagle",
+  "type": "vehicle",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_air_orange@512.webp",
+  "prototypeToken": {
+    "name": "Eagle",
+    "actorLink": true,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "systems/pentra-core-foundry-vtt/assets/noun_vehicle_air_orange@512.webp"
+    },
+    "disposition": 1
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "drone": true
+    }
+  },
+  "system": {
+    "description": "<p>A large flying drone with four rotors and a mounted weapon slot. Normal-sized.</p><p><em>A drone: drag it onto its operator's sheet to buy it like a vehicle; it becomes an actor you can place on the scene. Take control from the Cyber tab: it needs a Data Jack and a CyberDeck in use running a Drone Control program. The rulebook gives drones no Speed Class; it is set to 1.</em></p>",
+    "cost": {
+      "die": 8,
+      "multiplier": 1
+    },
+    "legal": true,
+    "category": "air",
+    "speedClass": 1,
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 9
+    },
+    "ar": 3,
+    "heavyArmor": false,
+    "durability": {
+      "value": 6,
+      "max": 6
+    },
+    "handling": 1,
+    "mounts": 1,
+    "mountNotes": "",
+    "size": "medium",
+    "owner": "",
+    "crew": {
+      "driver": "",
+      "passengers": []
+    }
+  },
+  "effects": [],
+  "folder": "xgHxwA6TB4H3FirU",
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.1"
+  },
+  "items": []
+}

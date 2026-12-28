@@ -1,0 +1,126 @@
+{
+  "_id": "TeveJjFDLy2TUfRu",
+  "name": "Snake, Venomous",
+  "type": "npc",
+  "img": "icons/creatures/reptiles/snake-fangs-bite-green.webp",
+  "system": {
+    "attributes": {
+      "charm": {
+        "rank": 0
+      },
+      "finesse": {
+        "rank": 0
+      },
+      "intellect": {
+        "rank": 0
+      },
+      "knowledge": {
+        "rank": 0
+      },
+      "might": {
+        "rank": 1
+      },
+      "power": {
+        "rank": 0
+      }
+    },
+    "resistances": {
+      "fortitude": {
+        "rank": 0
+      },
+      "mind": {
+        "rank": 0
+      },
+      "reflex": {
+        "rank": 0
+      }
+    },
+    "skills": {
+      "athletics": 3,
+      "awareness": 2,
+      "martial_arts": 3,
+      "sneaking": 2
+    },
+    "languages": [],
+    "size": "small",
+    "strengthClass": "",
+    "notes": "<p>This is your viper, cobras, and other poisonous snakes.</p><p><strong>Talents:</strong></p><ul><li><strong>Poison bite:</strong> On a successful bite, injects poison into the target. The target makes a Routine Fortitude resistance check or takes 2 Wounds, and each additional round makes an additional Routine Fortitude resistance check or takes 1 Wound until resisted.</li></ul><p><strong>Attacks:</strong> Martial Arts 3; 1 Wound (even) [bite]. Strength Class adds to this when rolled.</p>",
+    "health": {
+      "value": 6,
+      "max": 6
+    },
+    "evasion": {
+      "base": 12
+    },
+    "initiativeDie": {
+      "value": 6
+    }
+  },
+  "items": [
+    {
+      "_id": "bet2NvnRB4HnTT0A",
+      "name": "Poison Bite",
+      "type": "weapon",
+      "img": "icons/creatures/abilities/fang-tooth-poison-green.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14",
+        "systemId": "pentra-core-foundry-vtt",
+        "systemVersion": "0.6.0"
+      },
+      "_key": "!actors.items!TeveJjFDLy2TUfRu.bet2NvnRB4HnTT0A",
+      "system": {
+        "description": "<p>A venomous bite (moderate poison).</p>",
+        "legal": true,
+        "category": "melee",
+        "skill": "martial_arts",
+        "wounds": 1,
+        "increment": "even",
+        "range": "melee",
+        "hands": 1,
+        "heavy": false,
+        "breaching": false,
+        "burning": false,
+        "poison": 2,
+        "reloadActions": 0,
+        "underwater": "reduced",
+        "size": "normal",
+        "cost": {
+          "die": 4,
+          "multiplier": 1
+        },
+        "slot": "primary"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 2000000,
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.6.0"
+  },
+  "flags": {},
+  "prototypeToken": {
+    "name": "Snake, Venomous",
+    "actorLink": false,
+    "disposition": -1,
+    "bar1": {
+      "attribute": "health"
+    },
+    "texture": {
+      "src": "icons/creatures/reptiles/snake-fangs-bite-green.webp"
+    }
+  },
+  "_key": "!actors!TeveJjFDLy2TUfRu"
+}

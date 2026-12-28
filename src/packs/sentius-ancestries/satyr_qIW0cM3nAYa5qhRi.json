@@ -1,0 +1,28 @@
+{
+  "_id": "qIW0cM3nAYa5qhRi",
+  "_key": "!items!qIW0cM3nAYa5qhRi",
+  "name": "Satyr",
+  "type": "ancestry",
+  "img": "systems/pentra-core-foundry-vtt/assets/noun_ancestry_orange@512.webp",
+  "system": {
+    "description": "<p>Goat legs and a human body with goat horns. Master musicians and storytellers who escaped their original homeland, consumed by a demonic host in ancient times remembered only in song, to join the Palynid. No one ventures toward their old home, and those who do are never heard from again.</p><p><strong>Features:</strong> Attribute Boost: Knowledge.</p><p>Language: Plisk at 4, and Eltarus at 3 (set when the ancestry is added).</p>",
+    "attributeBoost": "knowledge",
+    "size": "medium"
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "pentra-core-foundry-vtt": {
+      "language": "plisk"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14",
+    "systemId": "pentra-core-foundry-vtt",
+    "systemVersion": "0.5.3"
+  }
+}
