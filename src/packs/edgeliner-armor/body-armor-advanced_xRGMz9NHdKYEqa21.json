@@ -6,7 +6,6 @@
   "img": "systems/pentra-core-foundry-vtt/assets/noun_modern_armor_orange@512.webp",
   "system": {
     "description": "<p>This full suit of armor offers the heaviest protection available, at the cost of mobility.</p>",
-    "legal": false,
     "ar": 6,
     "size": "large",
     "evasion": -4,

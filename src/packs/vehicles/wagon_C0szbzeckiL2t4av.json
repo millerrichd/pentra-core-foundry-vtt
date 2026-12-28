@@ -10,7 +10,6 @@
       "die": 8,
       "multiplier": 2
     },
-    "legal": true,
     "category": "land",
     "speedClass": 1,
     "health": {

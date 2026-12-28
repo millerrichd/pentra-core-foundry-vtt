@@ -28,7 +28,6 @@
     "Description": "Description",
     "Notes": "Notes",
     "Cost": "Cost",
-    "Legal": "Legal",
     "Quantity": "Qty",
     "Effect": "Effect",
     "Requires": "Requires",
@@ -806,7 +805,6 @@
       "ResetEdge": "Reset Edge for selected",
       "NoneSelected": "Select at least one character."
     },
-    "Illegal": "Illegal",
     "VehicleMod": {
       "Title": "Modifications",
       "Effect": "Effect",

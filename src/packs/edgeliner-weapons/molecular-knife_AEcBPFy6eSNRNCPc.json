@@ -16,7 +16,6 @@
     "range": "melee",
     "hands": 1,
     "size": "small",
-    "legal": false,
     "cost": {
       "die": 6,
       "multiplier": 2

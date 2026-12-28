@@ -76,7 +76,6 @@
       "_key": "!actors.items!W39QQG8D3v6byKOZ.WULIHFwnHy9HaNue",
       "system": {
         "description": "<p>Natural armor. Hardened Armor: only Breaching weapons get through.</p>",
-        "legal": true,
         "ar": 5,
         "coverage": {
           "torso": true,

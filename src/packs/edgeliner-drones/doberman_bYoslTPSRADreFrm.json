@@ -26,7 +26,6 @@
       "die": 8,
       "multiplier": 1
     },
-    "legal": true,
     "category": "land",
     "speedClass": 1,
     "health": {

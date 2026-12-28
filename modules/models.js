@@ -30,7 +30,6 @@ const costField = () => new fields.SchemaField({
 
 const physicalFields = (size = "normal") => ({
   size: new fields.StringField({ required: true, initial: size, choices: Object.keys(PENTRA.sizes) }),
-  legal: new fields.BooleanField({ initial: true }),
   cost: costField()
 });
 
@@ -416,7 +415,6 @@ export class PentraVehicleModel extends PentraItemBase {
     return {
       ...super.defineSchema(),
       cost: costField(),
-      legal: new fields.BooleanField({ initial: true }),
       category: new fields.StringField({ required: true, initial: "land", choices: Object.keys(PENTRA.vehicleCategories) }),
       speedClass: int(2, { min: 0, max: 5 }),
       health: new fields.SchemaField({ value: int(5, { min: 0 }), max: int(5, { min: 0 }) }),

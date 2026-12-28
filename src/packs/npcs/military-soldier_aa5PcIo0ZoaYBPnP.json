@@ -60,7 +60,6 @@
       "img": "icons/equipment/chest/bullet-proof-vest-kevlar.webp",
       "system": {
         "description": "<p>An armored vest that protects the vitals in the torso. Is wearable under a Leather Jacket or Leather Long Coat.</p>",
-        "legal": true,
         "ar": 1,
         "coverage": {
           "torso": true,
@@ -109,7 +108,6 @@
         "range": "close",
         "hands": 1,
         "size": "normal",
-        "legal": true,
         "cost": {
           "die": 4,
           "multiplier": 1
@@ -146,7 +144,6 @@
         "range": "far",
         "hands": 2,
         "size": "large",
-        "legal": false,
         "cost": {
           "die": 8,
           "multiplier": 1
@@ -175,7 +172,6 @@
       "system": {
         "description": "<p>Trauma treatment and routine medical supplies. Needed to heal wounds with a Medicine check (ranks 0–3 heal 1, 4–5 heal 2, 6 heals 3).</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
         "kitType": "trauma",
-        "legal": true,
         "size": "normal",
         "cost": {
           "die": 6,

@@ -7,7 +7,6 @@
   "system": {
     "description": "<p>Mechanical repair and diagnostics.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
     "kitType": "technical",
-    "legal": true,
     "size": "large",
     "cost": {
       "die": 6,

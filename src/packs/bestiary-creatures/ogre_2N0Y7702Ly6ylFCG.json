@@ -84,7 +84,6 @@
       "_key": "!actors.items!2N0Y7702Ly6ylFCG.lmR0b6g8mZA6rS9j",
       "system": {
         "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
-        "legal": true,
         "ar": 2,
         "coverage": {
           "torso": true,
@@ -125,7 +124,6 @@
       "_key": "!actors.items!2N0Y7702Ly6ylFCG.8NyEr6FqpnkRGZ8j",
       "system": {
         "description": "<p>A heavy wooden club.</p>",
-        "legal": true,
         "category": "melee",
         "skill": "melee_weapons",
         "wounds": 1,

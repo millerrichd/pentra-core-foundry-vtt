@@ -84,7 +84,6 @@
       "_key": "!actors.items!qFgcdtoD8xWmLJFa.UMOAnRDkUGQmN4EO",
       "system": {
         "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
-        "legal": true,
         "ar": 2,
         "coverage": {
           "torso": true,
@@ -125,7 +124,6 @@
       "_key": "!actors.items!qFgcdtoD8xWmLJFa.hANRGwHa3hpf9mri",
       "system": {
         "description": "<p>A sword whose blade is about forearm length; often rusted or rotted.</p>",
-        "legal": true,
         "category": "melee",
         "skill": "melee_weapons",
         "wounds": 1,

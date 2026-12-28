@@ -76,7 +76,6 @@
       "_key": "!actors.items!MMz4tRCbDt8bfWwH.3xCziMGtg980lBUC",
       "system": {
         "description": "<p>Natural armor.</p>",
-        "legal": true,
         "ar": 3,
         "coverage": {
           "torso": true,

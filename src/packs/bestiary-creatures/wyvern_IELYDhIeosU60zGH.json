@@ -77,7 +77,6 @@
       "_key": "!actors.items!IELYDhIeosU60zGH.zpvW3nFfmnDEl3i6",
       "system": {
         "description": "<p>Natural armor.</p>",
-        "legal": true,
         "ar": 2,
         "coverage": {
           "torso": true,
@@ -118,7 +117,6 @@
       "_key": "!actors.items!IELYDhIeosU60zGH.DYKtYTeXgFD1d6WW",
       "system": {
         "description": "<p>A tail stab (deadly poison).</p>",
-        "legal": true,
         "category": "melee",
         "skill": "martial_arts",
         "wounds": 1,

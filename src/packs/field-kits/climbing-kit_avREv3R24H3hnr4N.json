@@ -7,7 +7,6 @@
   "system": {
     "description": "<p>Ropes, anchors, harnesses, and ascent/descent assistance.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
     "kitType": "climbing",
-    "legal": true,
     "size": "normal",
     "cost": {
       "die": 6,

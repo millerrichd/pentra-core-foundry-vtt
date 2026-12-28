@@ -84,7 +84,6 @@
       "_key": "!actors.items!rzmdWYqDHFYVAwGQ.NX1BC9KkOUWjdwDC",
       "system": {
         "description": "<p>A scorpion-like tail stab (deadly poison).</p>",
-        "legal": true,
         "category": "melee",
         "skill": "martial_arts",
         "wounds": 2,

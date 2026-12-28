@@ -10,7 +10,6 @@
       "die": 6,
       "multiplier": 2
     },
-    "legal": true,
     "slot": "memory",
     "value": 1,
     "range": "close",

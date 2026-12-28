@@ -7,7 +7,6 @@
   "system": {
     "description": "<p>Locks, alarms, physical bypass, and covert entry.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
     "kitType": "infiltration",
-    "legal": false,
     "size": "normal",
     "cost": {
       "die": 6,

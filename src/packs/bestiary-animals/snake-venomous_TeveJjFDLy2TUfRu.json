@@ -77,7 +77,6 @@
       "_key": "!actors.items!TeveJjFDLy2TUfRu.bet2NvnRB4HnTT0A",
       "system": {
         "description": "<p>A venomous bite (moderate poison).</p>",
-        "legal": true,
         "category": "melee",
         "skill": "martial_arts",
         "wounds": 1,

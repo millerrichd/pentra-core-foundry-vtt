@@ -7,7 +7,6 @@
   "system": {
     "description": "<p>Musical equipment to enable a performance, whether that be a guitar, a portable keyboard, or a drum.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
     "kitType": "performance",
-    "legal": true,
     "size": "large",
     "cost": {
       "die": 6,

@@ -15,7 +15,6 @@
     "range": "far",
     "hands": 2,
     "size": "large",
-    "legal": false,
     "cost": {
       "die": 8,
       "multiplier": 1

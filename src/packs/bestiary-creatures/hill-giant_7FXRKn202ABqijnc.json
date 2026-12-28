@@ -85,7 +85,6 @@
       "_key": "!actors.items!7FXRKn202ABqijnc.drTXmpGgoy9c03zI",
       "system": {
         "description": "<p>Soft leather hides woven into a tunic and leggings that protect the body from harm.</p>",
-        "legal": true,
         "ar": 2,
         "coverage": {
           "torso": true,
@@ -126,7 +125,6 @@
       "_key": "!actors.items!7FXRKn202ABqijnc.0VKyHHBbvUzEXUou",
       "system": {
         "description": "<p>A heavy wooden club.</p>",
-        "legal": true,
         "category": "melee",
         "skill": "melee_weapons",
         "wounds": 1,
@@ -167,7 +165,6 @@
       "_key": "!actors.items!7FXRKn202ABqijnc.8zUiSptznfuuvj7H",
       "system": {
         "description": "<p>Large rocks hurled at a foe.</p>",
-        "legal": true,
         "category": "ranged",
         "skill": "thrown",
         "wounds": 2,

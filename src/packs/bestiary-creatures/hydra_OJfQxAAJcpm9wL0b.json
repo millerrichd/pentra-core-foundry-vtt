@@ -76,7 +76,6 @@
       "_key": "!actors.items!OJfQxAAJcpm9wL0b.9V9AeW3H9j3JXakk",
       "system": {
         "description": "<p>Natural armor. Heavy Armor: its AR counts double.</p>",
-        "legal": true,
         "ar": 3,
         "coverage": {
           "torso": true,

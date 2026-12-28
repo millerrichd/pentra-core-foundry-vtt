@@ -60,7 +60,6 @@
       "img": "icons/equipment/chest/bullet-proof-vest-kevlar.webp",
       "system": {
         "description": "<p>An armored vest that protects the vitals in the torso. Is wearable under a Leather Jacket or Leather Long Coat.</p>",
-        "legal": true,
         "ar": 1,
         "coverage": {
           "torso": true,
@@ -109,7 +108,6 @@
         "range": "close",
         "hands": 1,
         "size": "normal",
-        "legal": true,
         "cost": {
           "die": 4,
           "multiplier": 1
@@ -138,7 +136,6 @@
       "system": {
         "description": "<p>Routine ammunition and weapon maintenance. After combat, make a usage check with range 1–2, plus 1 for every 5 rounds of combat fired.</p><p>All kits use the owner's Durability Die as their starting usage die.</p>",
         "kitType": "reloading",
-        "legal": true,
         "size": "normal",
         "cost": {
           "die": 6,
